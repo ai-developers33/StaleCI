@@ -1,0 +1,5 @@
+# Preserve the exact bytes used by the replication checksums.
+* -text
+*.zip binary
+*.gz binary
+*.pdf binary
