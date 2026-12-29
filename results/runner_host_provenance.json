@@ -1,0 +1,11 @@
+{
+  "benchmark_host_cpu_model": "Intel(R) Xeon(R) Platinum 8481C",
+  "visible_cpu_ids": [0, 1],
+  "visible_cpu_count": 2,
+  "cgroup_cpu_max": "unavailable",
+  "python_version": "3.11.2",
+  "pytest_version": "9.2.0",
+  "git_version": "git version 2.39.5",
+  "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "warm_condition_definition": "One uncached warm-up pass (cache=False) warming Git worktree and OS page cache prior to timed uncached pass (cache=False), distinct from in-memory AST caching (cache=True)."
+}

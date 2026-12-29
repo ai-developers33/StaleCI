@@ -1,0 +1,22 @@
+test_agg (test_suite.TestQueryVault.test_agg) ... ok
+test_cache (test_suite.TestQueryVault.test_cache) ... ok
+test_codec (test_suite.TestQueryVault.test_codec) ... ok
+test_eviction (test_suite.TestQueryVault.test_eviction) ... ok
+test_filter (test_suite.TestQueryVault.test_filter) ... ok
+test_planner (test_suite.TestQueryVault.test_planner) ... FAIL
+
+======================================================================
+FAIL: test_planner (test_suite.TestQueryVault.test_planner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 21, in test_planner
+    self.assertEqual(choose_scan(1000, 0.15), 'index_scan')
+AssertionError: 'seq_scan' != 'index_scan'
+- seq_scan
++ index_scan
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)

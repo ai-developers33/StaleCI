@@ -1,0 +1,44 @@
+cohort_group,repo,triples,rebuilt,exact_replays,comparable_replays,excluded_replays,excl_timeout,excl_both_exit_2,excl_exit_2_to_0,excl_id_or_skip_changed,excl_other_empty,verified_recoveries,recovery_patches,pass_both_times,unresolved,natural_new_failures,bp_validated_rows,bp_validated_line_cfg_eligible,bp_validated_patches
+cohort_a_historical_4pkg,Kozea/tinycss2,46,29,29,28,1,0,0,1,0,0,27,8,0,1,0,28,28,8
+cohort_a_historical_4pkg,Python-Markdown/markdown,65,59,59,50,9,9,0,0,0,0,41,10,9,0,0,41,41,10
+cohort_a_historical_4pkg,executablebooks/markdown-it-py,65,65,65,60,5,5,0,0,0,0,45,10,15,0,0,45,45,10
+cohort_a_historical_4pkg,python-hyper/h11,69,45,45,45,0,0,0,0,0,0,24,7,21,0,0,24,24,7
+cohort_b_historical_4pkg,Kozea/cssselect2,20,16,16,15,1,0,1,0,0,0,10,2,5,0,0,10,10,2
+cohort_b_historical_4pkg,Textualize/rich,72,67,67,62,5,5,0,0,0,0,44,9,18,0,0,44,44,9
+cohort_b_historical_4pkg,pyparsing/pyparsing,70,60,60,51,9,9,0,0,0,0,39,10,9,3,0,41,41,10
+cohort_b_historical_4pkg,pytoolz/toolz,72,59,59,41,18,0,16,0,2,0,10,2,9,22,0,10,10,2
+cohort_c_historical_4pkg,pypa/packaging,73,67,67,62,5,0,0,5,0,0,43,9,19,0,0,43,41,9
+cohort_c_historical_4pkg,python-hyper/rfc3986,72,50,50,50,0,0,0,0,0,0,43,11,7,0,0,43,43,11
+cohort_c_historical_4pkg,python-hyper/wsproto,75,45,45,45,0,0,0,0,0,0,10,2,9,26,0,10,10,2
+cohort_c_historical_4pkg,theskumar/python-dotenv,68,60,60,53,7,0,7,0,0,0,29,6,24,0,0,29,29,6
+cohort_d_fresh_prospective_4pkg,aerkalov/ebooklib,50,49,36,5,31,0,0,0,0,31,5,1,0,0,0,5,0,1
+cohort_d_fresh_prospective_4pkg,mahmoud/boltons,45,44,44,44,0,0,0,0,0,0,44,10,0,0,0,44,25,10
+cohort_d_fresh_prospective_4pkg,niklasf/python-chess,50,39,27,27,0,0,0,0,0,0,13,5,14,0,0,24,12,5
+cohort_d_fresh_prospective_4pkg,pdfminer/pdfminer.six,46,35,35,35,0,0,0,0,0,0,13,3,22,0,0,13,0,3
+dev_20_historical,andialbrecht/sqlparse,81,73,73,68,5,5,0,0,0,0,58,14,10,0,0,58,58,14
+dev_20_historical,astanin/python-tabulate,108,86,86,86,0,0,0,0,0,0,36,9,43,7,0,30,29,7
+dev_20_historical,facelessuser/soupsieve,24,20,20,20,0,0,0,0,0,0,15,3,5,0,0,15,15,3
+dev_20_historical,hukkin/tomli,61,51,51,51,0,0,0,0,0,0,34,9,17,0,0,0,0,0
+dev_20_historical,jawah/charset_normalizer,78,78,74,74,0,0,0,0,0,0,55,12,19,0,0,0,0,0
+dev_20_historical,jd/tenacity,87,65,65,13,52,4,48,0,0,0,3,1,10,0,0,2,2,1
+dev_20_historical,jmespath/jmespath.py,110,91,91,7,84,0,84,0,0,0,4,1,0,3,0,4,4,1
+dev_20_historical,jpadilla/pyjwt,132,105,105,105,0,0,0,0,0,0,75,16,30,0,0,0,0,0
+dev_20_historical,keleshev/schema,91,60,60,22,38,0,38,0,0,0,11,3,11,0,0,11,11,3
+dev_20_historical,kjd/idna,135,98,97,95,2,0,2,0,0,0,44,13,51,0,0,0,0,0
+dev_20_historical,marshmallow-code/marshmallow,132,115,115,115,0,0,0,0,0,0,75,18,40,0,0,0,0,0
+dev_20_historical,more-itertools/more-itertools,26,22,21,19,2,2,0,0,0,0,16,6,3,0,0,14,14,5
+dev_20_historical,pallets-eco/blinker,45,30,30,30,0,0,0,0,0,0,12,4,18,0,0,0,0,0
+dev_20_historical,pallets/click,87,74,74,71,3,3,0,0,0,0,39,14,29,0,3,0,0,0
+dev_20_historical,pallets/flask,33,26,26,10,16,0,13,0,0,3,0,0,10,0,0,0,0,0
+dev_20_historical,pallets/itsdangerous,45,26,26,2,24,0,20,4,0,0,0,0,2,0,0,0,0,0
+dev_20_historical,pallets/jinja,136,119,119,49,70,0,0,0,0,70,31,7,5,13,0,0,0,0
+dev_20_historical,psf/requests,61,55,55,55,0,0,0,0,0,0,10,4,45,0,0,0,0,0
+dev_20_historical,pytest-dev/pluggy,135,102,102,79,23,0,0,0,0,23,75,20,4,0,0,0,0,0
+dev_20_historical,sdispater/tomlkit,80,76,76,76,0,0,0,0,0,0,71,17,5,0,0,71,71,17
+dev_20_historical,SUBTOTAL (20 pkgs),1687,1372,1366,1047,319,14,205,4,0,96,664,171,357,23,3,205,204,51
+cohort_a_historical_4pkg,SUBTOTAL (4 pkgs),245,198,198,183,15,14,0,1,0,0,137,35,45,1,0,138,138,35
+cohort_b_historical_4pkg,SUBTOTAL (4 pkgs),234,202,202,169,33,14,17,0,2,0,103,23,41,25,0,105,105,23
+cohort_c_historical_4pkg,SUBTOTAL (4 pkgs),288,222,222,210,12,0,7,5,0,0,125,28,59,26,0,125,123,28
+cohort_d_fresh_prospective_4pkg,SUBTOTAL (4 pkgs),191,167,142,111,31,0,0,0,0,31,75,19,36,0,0,86,37,19
+all_32_historical_total,TOTAL HISTORICAL (32 pkgs),2454,1994,1988,1609,379,42,229,10,2,96,1029,257,502,75,3,573,570,137
+all_36_packages_grand_total,GRAND TOTAL (36 pkgs),2645,2161,2130,1720,410,42,229,10,2,127,1104,276,538,75,3,659,607,156

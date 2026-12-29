@@ -1,0 +1,40 @@
+Validation on December 26, 2026
+
+Environment
+Debian GNU/Linux 13, CPython 3.12.16, Git 2.56.1, NumPy 2.3.5, pandas 2.2.3, Matplotlib 3.10.8
+
+The archived timing values used six workers for the local replays. This follow-up check used eight workers and compared all non-timing fields, including the source hashes, diagnostic exit statuses, real Git results, policy decisions, failed-test identities and messages. Historical comparisons used three workers. Agent outputs are frozen. Generation was not repeated by the verification script.
+
+Command
+python3 -Bu code/verify.py --full --workers 8 --keep fresh
+
+Recorded verification output, with only the machine-specific destination removed
+
+Pinned public inputs passed
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.647s
+
+OK
+Reconstructed all 86 timing decisions and budget comparisons
+control_validation.csv 141 done
+control.csv 500
+control.csv 1000
+control.csv 1500
+control.csv 2000
+control.csv 2242 done
+agents_validation.csv 108 done
+agents.csv 500
+agents.csv 1000
+agents.csv 1500
+agents.csv 2000
+agents.csv 2500
+agents.csv 3000
+agents.csv 3500
+agents.csv 4000
+agents.csv 4308 done
+Reconstruction and application Counter({('changed', 'changed'): 155, ('conflict', 'not_tested'): 24, ('noop', 'changed'): 1, ('error', 'not_tested'): 1})
+All 108 authored diffs match sources, checksums and base validation records
+Matched the controlled baseline, main comparisons, extra inputs and historical stages
+Reports built for 82 workloads. 388 paired contrasts.
+Analysis and figures rebuilt. All checked non-timing results agree.

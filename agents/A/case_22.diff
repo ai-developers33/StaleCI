@@ -1,0 +1,11 @@
+diff --git a/quota.py b/quota.py
+index 2fa56b7..3b7855a 100644
+--- a/quota.py
++++ b/quota.py
+@@ -1,5 +1,5 @@
+ def fits_quota(used: int, req: int, limit: int) -> bool:
+-    return used + req < limit
++    return used + req <= limit
+ 
+ def headroom(used: int, limit: int) -> int:
+     return max(0, limit - used)

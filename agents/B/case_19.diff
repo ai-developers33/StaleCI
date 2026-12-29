@@ -1,0 +1,11 @@
+diff --git a/breaker.py b/breaker.py
+index 9c85679..39254f9 100644
+--- a/breaker.py
++++ b/breaker.py
+@@ -1,5 +1,5 @@
+ def should_trip(failures: int, threshold: int = 5) -> bool:
+-    return failures > threshold
++    return failures >= threshold
+ 
+ def cooldown_ms(attempt: int) -> int:
+     return min(30000, 1000 * (2 ** attempt))

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this version of the StaleCI replication package if you use its software or data."
+type: software
+title: "StaleCI — Code and data for screening and scheduling repairs from earlier build failures"
+authors:
+  - family-names: Thadishetti
+    given-names: Ravi Shanker
+    affiliation: University of the Cumberlands
+    orcid: "https://orcid.org/0009-0000-7088-0531"
+version: "20.0.0"
+date-released: 2026-12-29
+repository-code: "https://github.com/ai-developers33/StaleCI"
+doi: "10.5281/zenodo.25767274"
+keywords:
+  - continuous integration
+  - software testing
+  - program repair
+  - coding agents
+  - repository replay

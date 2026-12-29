@@ -1,0 +1,37 @@
+test_00 (test_suite.Cases.test_00) ... ok
+test_01 (test_suite.Cases.test_01) ... FAIL
+test_02 (test_suite.Cases.test_02) ... ok
+test_03 (test_suite.Cases.test_03) ... ok
+test_04 (test_suite.Cases.test_04) ... ok
+test_05 (test_suite.Cases.test_05) ... ok
+test_06 (test_suite.Cases.test_06) ... ok
+test_07 (test_suite.Cases.test_07) ... ok
+test_08 (test_suite.Cases.test_08) ... ok
+test_09 (test_suite.Cases.test_09) ... ok
+test_10 (test_suite.Cases.test_10) ... ok
+test_11 (test_suite.Cases.test_11) ... ok
+test_12 (test_suite.Cases.test_12) ... ok
+
+======================================================================
+FAIL: test_01 (test_suite.Cases.test_01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 8, in test_01
+    self.assertEqual(quicksort(*[[3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3]]), [1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 8, 9, 9, 9])
+AssertionError: Lists differ: [1, 2, 3, 4, 5, 6, 7, 8, 9] != [1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 8, 9, 9, 9]
+
+First differing element 1:
+2
+1
+
+Second list contains 7 additional elements.
+First extra element 9:
+5
+
+- [1, 2, 3, 4, 5, 6, 7, 8, 9]
++ [1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 8, 9, 9, 9]
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+FAILED (failures=1)

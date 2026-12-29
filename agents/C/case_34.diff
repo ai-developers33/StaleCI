@@ -1,0 +1,11 @@
+diff --git a/filter_ops.py b/filter_ops.py
+index 14eeb19..8041ced 100644
+--- a/filter_ops.py
++++ b/filter_ops.py
+@@ -1,5 +1,5 @@
+ def filter_rows(rows: list, col: str, min_val: int) -> list:
+-    return [r for r in rows if r.get(col, 0) > min_val]
++    return [r for r in rows if r.get(col, 0) >= min_val]
+ 
+ def project_cols(rows: list, cols: list) -> list:
+     return [{c: r.get(c) for c in cols} for r in rows]

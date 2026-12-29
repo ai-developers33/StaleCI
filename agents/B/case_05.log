@@ -1,0 +1,27 @@
+test_audit (test_suite.TestLedgerFlow.test_audit) ... ok
+test_exporter (test_suite.TestLedgerFlow.test_exporter) ... ok
+test_fee (test_suite.TestLedgerFlow.test_fee) ... FAIL
+test_reconciler (test_suite.TestLedgerFlow.test_reconciler) ... FAIL
+test_tax (test_suite.TestLedgerFlow.test_tax) ... ok
+test_validator (test_suite.TestLedgerFlow.test_validator) ... ok
+
+======================================================================
+FAIL: test_fee (test_suite.TestLedgerFlow.test_fee)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 12, in test_fee
+    self.assertEqual(compute_fee(100.0, 0.025), 250)
+AssertionError: 251 != 250
+
+======================================================================
+FAIL: test_reconciler (test_suite.TestLedgerFlow.test_reconciler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 21, in test_reconciler
+    self.assertEqual(net_settlement_cents(100.0, 0.025, 0.08), 8950)
+AssertionError: 8949 != 8950
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=2)

@@ -1,0 +1,35 @@
+test_00 (test_suite.Cases.test_00) ... FAIL
+test_01 (test_suite.Cases.test_01) ... ok
+test_02 (test_suite.Cases.test_02) ... FAIL
+test_03 (test_suite.Cases.test_03) ... ok
+test_04 (test_suite.Cases.test_04) ... ok
+test_05 (test_suite.Cases.test_05) ... FAIL
+
+======================================================================
+FAIL: test_00 (test_suite.Cases.test_00)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 6, in test_00
+    self.assertEqual(rpn_eval(*[[3.0, 5.0, '+', 2.0, '/']]), 4.0)
+AssertionError: 0.25 != 4.0
+
+======================================================================
+FAIL: test_02 (test_suite.Cases.test_02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 10, in test_02
+    self.assertEqual(rpn_eval(*[[7.0, 4.0, '+', 3.0, '-']]), 8.0)
+AssertionError: -8.0 != 8.0
+
+======================================================================
+FAIL: test_05 (test_suite.Cases.test_05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 16, in test_05
+    self.assertEqual(rpn_eval(*[[5.0, 1.0, 2.0, '+', 4.0, '*', '+', 3.0, '-']]), 14.0)
+AssertionError: -14.0 != 14.0
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=3)

@@ -1,0 +1,6 @@
+omitted_repo,remaining_cases,recoverable_cases,recoverable_patches,five_tier_costrate_fixes_300s,five_tier_costrate_patches_300s,shortest_first_fixes_300s,shortest_first_patches_300s,strict_first_no_dur_fixes_300s,strict_first_no_dur_patches_300s
+none,146,144,34,127,30,127,30,72,34
+facelessuser/soupsieve,131,129,31,127,30,127,30,127,31
+sdispater/tomlkit,75,73,17,63,16,63,15,52,17
+andialbrecht/sqlparse,88,86,20,78,19,78,19,57,20
+jd/tenacity,144,144,34,129,31,129,31,75,34

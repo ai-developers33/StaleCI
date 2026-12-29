@@ -1,0 +1,6 @@
+policy,tests,fixes,patches,new_failures,elapsed_s,stopped,net_utility
+five_tier_costrate_pooled,129,127,30,0,298.433,0,126.5
+shortest_first_pooled,129,127,30,0,298.118,0,126.5
+strict_first_no_duration_pooled,74,72,34,0,299.966,0,71.5
+one_attempt_per_patch_per_round_costrate,79,77,34,0,299.219,0,76.5
+one_earliest_lag_per_patch_costrate,35,34,34,0,140.423,0,33.75

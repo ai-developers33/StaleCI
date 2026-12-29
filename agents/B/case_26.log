@@ -1,0 +1,16 @@
+test_00 (test_suite.Cases.test_00) ... ok
+test_01 (test_suite.Cases.test_01) ... ok
+test_02 (test_suite.Cases.test_02) ... FAIL
+
+======================================================================
+FAIL: test_02 (test_suite.Cases.test_02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 10, in test_02
+    self.assertEqual(is_valid_parenthesization(*['((']), False)
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (failures=1)

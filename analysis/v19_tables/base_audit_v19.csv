@@ -1,0 +1,16 @@
+split,queue,base_exit,rows,unique_patches,bp_validated_rows,tip_recoveries,tip_pass_to_pass,tip_unresolved,tip_excluded
+v10_4repo,all_reconstructed_234,0,28,6,0,0,28,0,0
+v10_4repo,all_reconstructed_234,1,146,35,146,144,2,0,0
+v10_4repo,all_reconstructed_234,2,55,13,0,3,0,0,52
+v10_4repo,all_reconstructed_234,124,5,1,0,0,0,0,5
+v10_4repo,ordinary_tip_H_177,0,28,6,0,0,28,0,0
+v10_4repo,ordinary_tip_H_177,1,146,35,146,144,2,0,0
+v10_4repo,ordinary_tip_H_177,2,3,1,0,3,0,0,0
+v10_4repo,paired_BP_validated_146,1,146,35,146,144,2,0,0
+v9_4repo,all_reconstructed_259,0,72,18,0,9,57,4,2
+v9_4repo,all_reconstructed_259,1,62,17,59,58,1,3,0
+v9_4repo,all_reconstructed_259,2,125,29,0,0,0,3,122
+v9_4repo,retro_comparable_134,0,70,18,0,9,57,4,0
+v9_4repo,retro_comparable_134,1,61,17,58,58,0,3,0
+v9_4repo,retro_comparable_134,2,3,1,0,0,0,3,0
+v9_4repo,paired_BP_validated_59,1,59,16,59,55,1,3,0

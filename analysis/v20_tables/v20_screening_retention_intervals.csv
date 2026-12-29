@@ -1,0 +1,61 @@
+cohort_key,cohort_label,method,screen_a,screen_b,retained_a,retained_b,denominator,patches,delta_pp,lower_95,upper_95,net_positive_patches,net_negative_patches
+dev_20_non_overlapping,Development 20 Packages,within_repo_patch_cluster,v20_admit,symmetric_hybrid_admit,477,343,653,170,20.52,15.53,25.73,51,0
+dev_20_non_overlapping,Development 20 Packages,v19_pooled_patch_cluster,v20_admit,symmetric_hybrid_admit,477,343,653,170,20.52,15.11,26.29,51,0
+dev_20_non_overlapping,Development 20 Packages,within_repo_patch_cluster,v20_admit,direct_imports_b_admit,477,305,653,170,26.34,21.31,31.57,73,0
+dev_20_non_overlapping,Development 20 Packages,v19_pooled_patch_cluster,v20_admit,direct_imports_b_admit,477,305,653,170,26.34,21.0,31.95,73,0
+dev_20_non_overlapping,Development 20 Packages,within_repo_patch_cluster,v20_admit,direct_imports_union_admit,477,305,653,170,26.34,21.31,31.57,73,0
+dev_20_non_overlapping,Development 20 Packages,v19_pooled_patch_cluster,v20_admit,direct_imports_union_admit,477,305,653,170,26.34,21.0,31.95,73,0
+dev_20_non_overlapping,Development 20 Packages,within_repo_patch_cluster,v20_admit,v18_selective_admit,477,444,653,170,5.05,2.35,8.23,12,0
+dev_20_non_overlapping,Development 20 Packages,v19_pooled_patch_cluster,v20_admit,v18_selective_admit,477,444,653,170,5.05,2.23,8.36,12,0
+dev_20_non_overlapping,Development 20 Packages,within_repo_patch_cluster,v20_admit,v19_selective_admit,477,477,653,170,0.0,0.0,0.0,0,0
+dev_20_non_overlapping,Development 20 Packages,v19_pooled_patch_cluster,v20_admit,v19_selective_admit,477,477,653,170,0.0,0.0,0.0,0,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),within_repo_patch_cluster,v20_admit,symmetric_hybrid_admit,122,105,137,35,12.41,3.42,23.08,6,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),v19_pooled_patch_cluster,v20_admit,symmetric_hybrid_admit,122,105,137,35,12.41,3.36,23.62,6,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),within_repo_patch_cluster,v20_admit,direct_imports_b_admit,122,100,137,35,16.06,8.33,24.63,11,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),v19_pooled_patch_cluster,v20_admit,direct_imports_b_admit,122,100,137,35,16.06,7.81,25.33,11,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),within_repo_patch_cluster,v20_admit,direct_imports_union_admit,122,100,137,35,16.06,8.33,24.63,11,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),v19_pooled_patch_cluster,v20_admit,direct_imports_union_admit,122,100,137,35,16.06,7.81,25.33,11,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),within_repo_patch_cluster,v20_admit,v18_selective_admit,122,117,137,35,3.65,0.0,9.15,2,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),v19_pooled_patch_cluster,v20_admit,v18_selective_admit,122,117,137,35,3.65,0.0,9.24,2,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),within_repo_patch_cluster,v20_admit,v19_selective_admit,122,122,137,35,0.0,0.0,0.0,0,0
+cohort_a_non_overlapping,Prior Holdout Cohort A (4 pkgs),v19_pooled_patch_cluster,v20_admit,v19_selective_admit,122,122,137,35,0.0,0.0,0.0,0,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),within_repo_patch_cluster,v20_admit,symmetric_hybrid_admit,90,79,103,23,10.68,3.33,19.0,6,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),v19_pooled_patch_cluster,v20_admit,symmetric_hybrid_admit,90,79,103,23,10.68,3.09,19.42,6,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),within_repo_patch_cluster,v20_admit,direct_imports_b_admit,90,53,103,23,35.92,23.58,48.65,15,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),v19_pooled_patch_cluster,v20_admit,direct_imports_b_admit,90,53,103,23,35.92,23.08,49.52,15,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),within_repo_patch_cluster,v20_admit,direct_imports_union_admit,90,53,103,23,35.92,23.58,48.65,15,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),v19_pooled_patch_cluster,v20_admit,direct_imports_union_admit,90,53,103,23,35.92,23.08,49.52,15,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),within_repo_patch_cluster,v20_admit,v18_selective_admit,90,84,103,23,5.83,0.88,12.38,3,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),v19_pooled_patch_cluster,v20_admit,v18_selective_admit,90,84,103,23,5.83,0.0,13.21,3,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),within_repo_patch_cluster,v20_admit,v19_selective_admit,90,90,103,23,0.0,0.0,0.0,0,0
+cohort_b_non_overlapping,Prior Holdout Cohort B (4 pkgs),v19_pooled_patch_cluster,v20_admit,v19_selective_admit,90,90,103,23,0.0,0.0,0.0,0,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),within_repo_patch_cluster,v20_admit,symmetric_hybrid_admit,109,72,125,28,29.6,17.19,42.31,13,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),v19_pooled_patch_cluster,v20_admit,symmetric_hybrid_admit,109,72,125,28,29.6,16.53,43.41,13,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),within_repo_patch_cluster,v20_admit,direct_imports_b_admit,109,75,125,28,27.2,12.12,43.51,8,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),v19_pooled_patch_cluster,v20_admit,direct_imports_b_admit,109,75,125,28,27.2,11.57,44.07,8,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),within_repo_patch_cluster,v20_admit,direct_imports_union_admit,109,75,125,28,27.2,12.12,43.51,8,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),v19_pooled_patch_cluster,v20_admit,direct_imports_union_admit,109,75,125,28,27.2,11.57,44.07,8,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),within_repo_patch_cluster,v20_admit,v18_selective_admit,109,97,125,28,9.6,0.0,19.17,3,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),v19_pooled_patch_cluster,v20_admit,v18_selective_admit,109,97,125,28,9.6,0.0,21.14,3,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),within_repo_patch_cluster,v20_admit,v19_selective_admit,109,109,125,28,0.0,0.0,0.0,0,0
+cohort_c_non_overlapping,Recent Historical Cohort C (4 pkgs),v19_pooled_patch_cluster,v20_admit,v19_selective_admit,109,109,125,28,0.0,0.0,0.0,0,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),within_repo_patch_cluster,v20_admit,symmetric_hybrid_admit,30,23,75,19,9.33,0.0,20.27,3,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),v19_pooled_patch_cluster,v20_admit,symmetric_hybrid_admit,30,23,75,19,9.33,0.0,20.51,3,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),within_repo_patch_cluster,v20_admit,direct_imports_b_admit,30,28,75,19,2.67,0.0,7.5,1,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),v19_pooled_patch_cluster,v20_admit,direct_imports_b_admit,30,28,75,19,2.67,0.0,8.33,1,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),within_repo_patch_cluster,v20_admit,direct_imports_union_admit,30,28,75,19,2.67,0.0,7.5,1,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),v19_pooled_patch_cluster,v20_admit,direct_imports_union_admit,30,28,75,19,2.67,0.0,8.33,1,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),within_repo_patch_cluster,v20_admit,v18_selective_admit,30,30,75,19,0.0,0.0,0.0,0,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),v19_pooled_patch_cluster,v20_admit,v18_selective_admit,30,30,75,19,0.0,0.0,0.0,0,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),within_repo_patch_cluster,v20_admit,v19_selective_admit,30,30,75,19,0.0,0.0,0.0,0,0
+cohort_d_fresh_prospective,Fresh Cohort D (4 pkgs),v19_pooled_patch_cluster,v20_admit,v19_selective_admit,30,30,75,19,0.0,0.0,0.0,0,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),within_repo_patch_cluster,v20_admit,symmetric_hybrid_admit,798,599,1018,256,19.55,15.67,23.55,76,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),v19_pooled_patch_cluster,v20_admit,symmetric_hybrid_admit,798,599,1018,256,19.55,15.38,23.97,76,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),within_repo_patch_cluster,v20_admit,direct_imports_b_admit,798,533,1018,256,26.03,21.93,30.3,107,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),v19_pooled_patch_cluster,v20_admit,direct_imports_b_admit,798,533,1018,256,26.03,21.56,30.59,107,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),within_repo_patch_cluster,v20_admit,direct_imports_union_admit,798,533,1018,256,26.03,21.93,30.3,107,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),v19_pooled_patch_cluster,v20_admit,direct_imports_union_admit,798,533,1018,256,26.03,21.56,30.59,107,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),within_repo_patch_cluster,v20_admit,v18_selective_admit,798,742,1018,256,5.5,3.28,7.99,20,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),v19_pooled_patch_cluster,v20_admit,v18_selective_admit,798,742,1018,256,5.5,3.13,8.13,20,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),within_repo_patch_cluster,v20_admit,v19_selective_admit,798,798,1018,256,0.0,0.0,0.0,0,0
+pool_32_historical_aggregate,All 32 Historical Packages (Pooled Sensitivity),v19_pooled_patch_cluster,v20_admit,v19_selective_admit,798,798,1018,256,0.0,0.0,0.0,0,0

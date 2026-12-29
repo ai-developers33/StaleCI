@@ -1,0 +1,11 @@
+diff --git a/codec.py b/codec.py
+index 4414ab2..b45fa8f 100644
+--- a/codec.py
++++ b/codec.py
+@@ -1,5 +1,5 @@
+ def encode_key(ns: str, key: str) -> str:
+-    return f'{ns}-{key}'
++    return f'{ns}:{key}'
+ 
+ def decode_key(raw: str) -> tuple:
+     ns, key = raw.split(':', 1)

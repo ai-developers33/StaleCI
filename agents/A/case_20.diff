@@ -1,0 +1,13 @@
+diff --git a/reconciler.py b/reconciler.py
+index 1bdd7f8..f96919d 100644
+--- a/reconciler.py
++++ b/reconciler.py
+@@ -4,7 +4,7 @@ from rounding import round_cents
+ 
+ def net_settlement_cents(amount: float, rate: float = 0.025, tax_pct: float = 0.08) -> int:
+     gross = round_cents(amount)
+-    return gross + compute_fee(amount, rate) - compute_tax(amount, tax_pct)
++    return gross - compute_fee(amount, rate) - compute_tax(amount, tax_pct)
+ 
+ def batch_total(amounts: list) -> int:
+     return sum(round_cents(a) for a in amounts if a > 0)

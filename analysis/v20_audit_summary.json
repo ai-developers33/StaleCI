@@ -1,0 +1,70 @@
+{
+  "corpus_totals_36_packages": {
+    "fresh_cohort_d_packages": 4,
+    "historical_packages": 32,
+    "total_comparable_replays": 1720,
+    "total_exact_replays": 2130,
+    "total_excluded_replays": 410,
+    "total_junit_ledger_records_9_ledgers": 4672,
+    "total_packages": 36,
+    "total_pinned_blob_files_8_manifests": 3206,
+    "total_recovery_patches": 276,
+    "total_triples": 2645,
+    "total_verified_recoveries": 1104
+  },
+  "frozen_policy_digests": {
+    "code/frozen_adaptive_v10.py": "0c2e55535e3511af3f57901237df270de4d7a4f8d05b925096e3ee57a3998bb1",
+    "code/frozen_adaptive_v9.py": "095397382cf28342ed8da979be94056b093fe703680c76df98e019e3dcd8110d",
+    "code/frozen_policies_v6.py": "e20b1e888842955a334f86965f8c54de6673933a11853b1d113800666577b42b",
+    "code/frozen_v15_onepass_holdout.py": "b007b6cb2d52e4c397eb395fd80696f6419dbc55964182a9080a938397d195f3",
+    "code/frozen_v18_policies.py": "10e17529894c353d5d10b44179dd4b284398efd599e1eeca7dfec4eb8dddae4c",
+    "code/frozen_v19_policies.py": "7b1bdd7fea57b4a0486002ffb78e83f004c5d253f95c9f15bfcc06a1343d3a53",
+    "code/frozen_v20_policies.py": "5c094e89c9300a5b6d2bdebdd318dcdfb26ee5c1fb68bde37b45e47a2358ee64",
+    "code/gate.py": "55e9919a24c2be3efd648b44571135bd344c789cdc783ac944143ae090e8a14a"
+  },
+  "generated_v20_table_count": 22,
+  "priority1_correctness_and_provenance": {
+    "archived_control_suites_rescored": 10,
+    "cohort_d_8_collisions_v20_admitted": 0,
+    "cohort_d_8_harmless_controls_v20_retained": 6,
+    "edge_matrix_cases": 17,
+    "historical_50_collisions_provenance": {
+      "exact_reexecution_on_pinned_commit": 17,
+      "exact_source_and_tree_hash_matched_ledger_verified": 17,
+      "exact_source_rescreened_archived_outcome": 16
+    },
+    "historical_50_collisions_v20_admitted": 0,
+    "historical_exact_replay_flips_vs_v19": 0,
+    "multidefect_96_policy_changes_v20_vs_v19": 8,
+    "new_import_regression_cases": 3
+  },
+  "priority2_primary_cohort_d_180s": {
+    "budget_sec": "180.0",
+    "cost_mode": "single_worker_alternating_total_cost",
+    "delta_patches": "0",
+    "delta_recoveries": "0",
+    "distinct_patches_in_queue": "19",
+    "line_cfg_eligible_rows": "37",
+    "patches_ci95_hi": "0",
+    "patches_ci95_lo": "0",
+    "qs_in_flight_at_deadline": "0",
+    "qs_new_failures": "0",
+    "qs_patches": "10",
+    "qs_recoveries": "32",
+    "qs_runner_used_sec": "105.5621",
+    "qs_unfinished": "0",
+    "queue": "cohort_d_prospective_bp_90",
+    "recoveries_ci95_hi": "0",
+    "recoveries_ci95_lo": "0",
+    "role": "PRIMARY_PRESPECIFIED_PROSPECTIVE_UNRESTRICTED",
+    "sf_in_flight_at_deadline": "0",
+    "sf_new_failures": "0",
+    "sf_patches": "10",
+    "sf_recoveries": "32",
+    "sf_runner_used_sec": "105.5621",
+    "sf_unfinished": "0",
+    "total_drain_sec": "105.5621",
+    "total_rows": "90"
+  },
+  "version": "20.0.0"
+}

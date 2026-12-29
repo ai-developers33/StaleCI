@@ -1,0 +1,11 @@
+diff --git a/lease.py b/lease.py
+index 8e90738..0b483f2 100644
+--- a/lease.py
++++ b/lease.py
+@@ -1,5 +1,5 @@
+ def lease_expired(now_s: int, issued_s: int, ttl_s: int = 30) -> bool:
+-    return (now_s - issued_s) > ttl_s
++    return (now_s - issued_s) >= ttl_s
+ 
+ def renew_deadline(now_s: int, ttl_s: int = 30) -> int:
+     return now_s + ttl_s

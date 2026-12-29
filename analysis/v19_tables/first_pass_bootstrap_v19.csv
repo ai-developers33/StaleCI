@@ -1,0 +1,11 @@
+first_policy,reference_policy,metric,difference,ci95_lo,ci95_hi,win_frac,tie_frac,loss_frac
+pass_short,rr_weighted,cases,31,27.0,35.0,1.0,0.0,0.0
+pass_short,rr_weighted,patches,0,0.0,0.0,0.0,1.0,0.0
+pass_short,pooled_short,cases,-19,-22.0,-10.0,0.0,0.0005,0.9995
+pass_short,pooled_short,patches,4,2.0,6.0,0.9999,0.0001,0.0
+pass_short,strict,cases,36,31.0,42.0,1.0,0.0,0.0
+pass_short,strict,patches,0,0.0,0.0,0.0,1.0,0.0
+rr_weighted,strict,cases,5,2.0,9.0,0.9941,0.0024,0.0035
+rr_weighted,strict,patches,0,0.0,0.0,0.0,1.0,0.0
+pooled_weighted,rr_weighted,cases,50,38.0,54.0,1.0,0.0,0.0
+pooled_weighted,rr_weighted,patches,-4,-5.0,-2.0,0.0,0.0001,0.9999

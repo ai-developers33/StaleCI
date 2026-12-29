@@ -1,0 +1,7 @@
+policy,eligible_failing_entries,retest_admissions,id_verified_recoveries,still_failing,new_failed_ids
+Line-Only (-U0),414,405,392,13,0
+File-Overlap,414,197,193,4,0
+Line + Direct-Imports,414,178,178,0,0
+Symmetric-Hybrid (-U0),414,210,202,8,0
+Strict-2Hop-Bind,414,120,120,0,0
+Method-Only (Exploratory),414,309,296,13,0

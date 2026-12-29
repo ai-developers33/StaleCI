@@ -1,0 +1,66 @@
+repo,max_patches,patch_commit,in_archived_manifest,in_selected_test_only,in_selected_with_subject_regex,touched_tests,matched_fixed_subject_regex,subject
+andialbrecht/sqlparse,18,1a3bfbd50b82c05d9adcc51bacba059671dc1bc7,True,True,True,True,True,Fix handling of semicolons inside BEGIN...END blocks (fixes #809).
+andialbrecht/sqlparse,18,20caed831605ec341ed670302f6b0f17685f156d,True,True,True,True,True,Prevent CLI from truncating files on format errors
+andialbrecht/sqlparse,18,2f9c7ec38f98c004ee8c328ed24ba49bd19951bc,True,True,False,True,False,"[feature] deleting envs from .gitignore, creating test for SQL-Hints"
+andialbrecht/sqlparse,18,31903e09db518ee3969110073427196ef9cd46c3,True,True,True,True,True,Add pre-commit hook support (fixes #537)
+andialbrecht/sqlparse,18,40ed3aa958657fa4a82055927fa9de70ab903360,True,True,False,True,True,Add hard limits for grouping to prevent DoS attacks.
+andialbrecht/sqlparse,18,53ff44b53e27cff78259acc1af015506fea60f63,True,True,True,True,False,Escape backslashes in output formatters.
+andialbrecht/sqlparse,18,5ca50a2ee9b39e9efeea33e01f132d628144fb69,True,True,True,True,True,Fix splitting of BEGIN TRANSACTION statements (fixes #826).
+andialbrecht/sqlparse,18,73c8ba3ae88b608d39740c0776fb15064232258e,True,True,True,True,False,bugfix ISSUE_801; Remove all comments when only comments
+andialbrecht/sqlparse,18,8eb778ca73c4b297b9319488835df295ef815e7e,True,True,False,True,True,[fix] issue262 adding comment and tests
+andialbrecht/sqlparse,18,91149dffdf691945dc5e20d9c9623390d9b96ffb,True,True,True,True,False,Merge branch 'pr-937'
+andialbrecht/sqlparse,18,939b129e24c0ad5d51368b1aa72fffcaca76f06f,False,False,True,False,True,set group value from child tokens to avoid quadratic grouping
+andialbrecht/sqlparse,18,a194d3187b04b0aed7a935c3401f068236fb6264,True,True,True,True,False,Keep keyword before leading-dot float literal (issue601)
+andialbrecht/sqlparse,18,a51df6d9e2d31b44be9adb6bc8732517db6bf96b,False,False,True,False,True,Measure reindent offsets backwards to avoid quadratic CPU use
+andialbrecht/sqlparse,18,ac3b9e0b25627feb42a7053074b6549df81dcfaf,True,True,True,True,False,Recognize MATERIALIZED as a keyword (issue752)
+andialbrecht/sqlparse,18,be3b7a68d07af5a22b49765e26d2541be640999f,True,True,True,True,True,Fix quadratic format DoS in newline splitting
+andialbrecht/sqlparse,18,cd4c1b66cb0a148b40f742d435c527f27cf0a9fb,True,True,True,True,True,Merge branch 'Osamaali313-fix-ctas-lowercase-as-function-grouping'
+andialbrecht/sqlparse,18,da67ac16b8fa2c5041458bee728c8a914bed2d37,True,True,True,True,True,Enhance DoS protection by raising SQLParseError for exceeded grouping limits (fixes #827).
+andialbrecht/sqlparse,18,df8e28495a87954a9d52de70c33ef7225c53b28f,True,True,True,True,True,Merge branch 'apoorvdarshan-fix-alter-table-row-format-keyword-773'
+andialbrecht/sqlparse,18,e92a032c81d51a6645b4f8c32470481894818ba0,True,True,True,True,True,Fix handling of IF EXISTS statements in BEGIN...END blocks (fixes #812).
+andialbrecht/sqlparse,18,ef2012a5eeb491e604dea2b00d516904a3830c87,False,False,True,False,True,Fix quadratic DoS in group_comments (GHSA-f2ff-p2ww-7p4p)
+andialbrecht/sqlparse,18,f66d12c245412f28c58f045b646eb53c0e691b8b,True,True,True,True,True,Fix get_real_name for names with more than two dotted parts (#332)
+facelessuser/soupsieve,6,57e7d7213eaad71b1a16ae6073f1887e8a468672,True,True,True,True,True,Merge pull request #400 from 123yoshi/fix/default-namespace-ancestor-compounds
+facelessuser/soupsieve,6,a016df5300afb6bc510d23eee7552c25776792bb,True,True,True,True,False,"Update changelog, tests, and docstrings"
+facelessuser/soupsieve,6,ac7d8706f41bf634d370e56895b6e3a38b43897f,True,True,True,True,True,Merge pull request #401 from tm-droid/fix/disabled-through-non-html
+facelessuser/soupsieve,6,cb9fe6ab7871028c5c512e8d46ed15faf1eafa2e,True,True,True,True,True,Fix `:-soup-contains()` parsing invalid values as a selector (#397)
+facelessuser/soupsieve,6,ced509e903afd12710f602b52320cc9592886b5e,True,True,True,True,True,Merge pull request #396 from guocn/fix/detached-form-controls
+facelessuser/soupsieve,6,d523a809fbb98a204b522782d992ca4585685045,True,True,True,True,True,Merge advisory fix for GHSA-5c98-gc4v-vm2w
+jd/tenacity,18,0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed,True,True,False,True,True,"Fix ordinal suffix generation for numbers ending in 11, 12, 13 (#556)"
+jd/tenacity,18,1106b9a168c561a5a8b50d97ba6a997ad4483d39,True,True,True,True,False,feat: deprecate `initial` in favor of `multiplier` in `wait_exponential_jitter` (#629)
+jd/tenacity,18,124e3a67c7a9b68f46df39d2a7b1a5e8d15270c1,True,True,True,True,False,feat: add async context manager support to AttemptManager (#605)
+jd/tenacity,18,1b2b4efa5bc472ba83c7cf4f74d423b5ad6cfebf,True,True,False,True,True,fix: resolve tornado mypy errors instead of suppressing them (#568)
+jd/tenacity,18,213446e8f5f73ca0d20e22ec8ee38b1f75a45434,True,True,True,True,True,fix: guard against None seconds_since_start in after_log (#591)
+jd/tenacity,18,29d398bd21af492abeecd9fc9d33c48dc4d5fc08,True,True,True,True,True,Avoid unnecessary exponential wait computation (#654)
+jd/tenacity,18,3233040287fb03391c0ad1a5ad7404d359f8a98d,True,True,True,True,False,feat: add `min` param and `timedelta` support to `wait_exponential_jitter` (#628)
+jd/tenacity,18,40fad186bae14796567ea6786d8701bdd9d79312,True,True,True,True,False,Accept empty message in retry_if_exception_message (#651)
+jd/tenacity,18,42b70f90790e1a3203e3dc61ad2648579c3709db,True,True,True,True,True,fix: initialize delay_since_first_attempt in statistics on begin() (#603)
+jd/tenacity,18,4ee186c10924ef9125f2464f2ad608d3de32ced0,True,True,True,True,True,wait_chain: reject empty strategy list with ValueError instead of IndexError (#646)
+jd/tenacity,18,6a2a08bf1ff1edd29677683ae6c556724f787803,False,False,True,False,True,fix: add missing space in type annotation (#617)
+jd/tenacity,18,6be363b0439bd213dd5ea4cb0c0c184bf616232a,False,False,True,False,True,docs: fix typos in docstrings (#590)
+jd/tenacity,18,7a73c9330df0005d5ba517a80e2201ea6c039a32,True,True,True,True,False,refactor: enable additional ruff rule categories (#620)
+jd/tenacity,18,7c3c45cf57a3f10f6ee1334b137d607ead4974c1,True,True,True,True,True,fix: annotate wait_base.__radd__ as taking the int seed from sum() (#677)
+jd/tenacity,18,949dcfa6c0a4f0109dbbd019ff58208a580d185b,True,True,True,True,True,fix: read the tornado global live instead of an import-time snapshot (#696)
+jd/tenacity,18,a02b51a20fbda8fcc9051b10bad4a728882a631c,True,True,True,True,True,fix: restore plain function composition with retry_base via | and & (#606)
+jd/tenacity,18,a2af454834c6bb5a1e39d67334031cdaf0f475b5,True,True,True,True,True,Fix static typing of @retry decorated instance methods (fixes #532) (#668)
+jd/tenacity,18,b3c5a9f9212187aaf96353378daa9a9ebd800742,True,True,True,True,True,fix: stop hanging on cyclic exception __cause__ chains (#660)
+jd/tenacity,18,c650fb45204635f07910948d5fc59a8c551ffdda,True,True,True,True,True,Fix exponential wait threshold underflow (#656)
+jd/tenacity,18,e5179bdab9939a748dc3e88ff21309e12e5361e0,True,True,True,True,True,fix: reraise underlying exception when TryAgain wraps a cause (#640)
+sdispater/tomlkit,18,064a44ce916b205e18c6d66a7bcae5fb79e132d6,True,True,True,True,False,Keep the last line separate when sorting TOML keys (#748)
+sdispater/tomlkit,18,0bfd751461c52701425905bda7ad28d5a806dd7f,True,True,True,True,True,Reject non-ASCII digits in numbers (#728)
+sdispater/tomlkit,18,2eacdcbfb8efaf013e8b819ab94083bb2730dc71,True,True,True,True,True,Allow table setdefault calls without an explicit default (#710)
+sdispater/tomlkit,18,38ef24895ffc04b7c51bbd14c663ac2c42f4b885,True,True,True,True,False,Route emptied AoT fallbacks to deepest enclosing header table (#749)
+sdispater/tomlkit,18,3cbff92ce475dbf130bfd15ca4bb5609fac9d70d,True,True,True,True,False,Start a value appended after a trailing array comment on a new line (#755)
+sdispater/tomlkit,18,3cdcbde4f35afd83010fcd0a29e5f3665d674628,True,True,True,True,False,Speed up parsing of comments by scanning the comment text in bulk (#723)
+sdispater/tomlkit,18,543fcef39c6aceb4f5ebca15ec0def00d5568386,True,True,True,True,False,Sort parsed documents recursively with sort_keys (#617)
+sdispater/tomlkit,18,63853a9b7618ec985e9c5511fc6abf1b7353cac0,True,True,True,True,True,Reject non-table array-of-tables assignments before mutation (#712)
+sdispater/tomlkit,18,7133174ab7cc38bcab4d65d81a0e4d7d59edc0bf,True,True,True,True,False,Speed up key lookups and replacements in tables (#704)
+sdispater/tomlkit,18,759ca3f2ba252ae28fc4e653054e1921ac4cac83,True,True,True,True,True,fix(parser): reject non-TOML whitespace after numbers (#744)
+sdispater/tomlkit,18,7bf7284dbd622557d9909f8fee017a4cb169a139,True,True,True,True,False,Keep sorted TOML arrays in sync with serialized values (#644)
+sdispater/tomlkit,18,87fc86a8d1b4d920a7ed277eaea947c6228729ed,True,True,True,True,True,Fix invalid TOML after deleting a nested dotted key in an inline table (#732)
+sdispater/tomlkit,18,c923a4e08755c6fab3f81fe7c374e38b731ec7a3,True,True,True,True,False,Use a spaced separator when adding to a single-entry inline table (#736)
+sdispater/tomlkit,18,cb65540be3e66635ed3b400cb49d9a866e49222e,True,True,True,True,False,Keep the whitespace after a local date inside arrays and inline tables (#738)
+sdispater/tomlkit,18,cb9cb4c4a434463891592479e1c01cabe5d68e06,True,True,True,True,True,fix: write the underlying characters of str subclasses in dumps() (#726)
+sdispater/tomlkit,18,ce90030aad6f76495469a308547111dd3e5c770e,True,True,True,True,True,fix: decode bytes strictly as UTF-8 when parsing (#721)
+sdispater/tomlkit,18,d41d237103c368c28a760bf57ed5b3d5e6b0c504,True,True,True,True,True,Fix array-of-tables slice assignment serialization (#631)
+sdispater/tomlkit,18,f91f20ca955cb526b154cc58fb937c4be68a2bc1,True,True,True,True,True,fix: support out-of-order table header after dotted keys (#632) (#717)

@@ -1,0 +1,11 @@
+diff --git a/planner.py b/planner.py
+index 1dfa2a9..44b43cd 100644
+--- a/planner.py
++++ b/planner.py
+@@ -1,5 +1,5 @@
+ def choose_scan(rows: int, selectivity: float) -> str:
+-    if rows > 1000 and selectivity < 0.15:
++    if rows >= 1000 and selectivity <= 0.15:
+         return 'index_scan'
+     return 'seq_scan'
+ 

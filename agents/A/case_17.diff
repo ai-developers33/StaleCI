@@ -1,0 +1,10 @@
+diff --git a/audit.py b/audit.py
+index 81499d8..6d54e93 100644
+--- a/audit.py
++++ b/audit.py
+@@ -2,4 +2,4 @@ def make_entry(tx_id: str, cents: int) -> dict:
+     return {'tx_id': tx_id, 'cents': cents, 'ok': cents >= 0}
+ 
+ def summarize_entries(entries: list) -> int:
+-    return sum(e['cents'] for e in entries)
++    return sum(e['cents'] for e in entries if e.get('ok'))

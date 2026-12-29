@@ -1,0 +1,68 @@
+name: StaleCI V20 Cross-OS 15-VM Transport Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  cloud-hardware-shard:
+    name: "VM ${{ matrix.shard_id }} (${{ matrix.runner }} ${{ matrix.conc }}x ${{ matrix.cache }})"
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { shard_id: "01_linux_x64_1x_cold",   runner: "ubuntu-24.04",     conc: 1, cache: "cold" }
+          - { shard_id: "02_linux_x64_1x_warm",   runner: "ubuntu-24.04",     conc: 1, cache: "warm" }
+          - { shard_id: "03_linux_x64_2x_cold",   runner: "ubuntu-24.04",     conc: 2, cache: "cold" }
+          - { shard_id: "04_linux_x64_2x_warm",   runner: "ubuntu-24.04",     conc: 2, cache: "warm" }
+          - { shard_id: "05_linux_x64_4x_cold",   runner: "ubuntu-24.04",     conc: 4, cache: "cold" }
+          - { shard_id: "06_linux_x64_4x_warm",   runner: "ubuntu-24.04",     conc: 4, cache: "warm" }
+          - { shard_id: "07_linux_arm64_1x_cold", runner: "ubuntu-24.04-arm", conc: 1, cache: "cold" }
+          - { shard_id: "08_linux_arm64_1x_warm", runner: "ubuntu-24.04-arm", conc: 1, cache: "warm" }
+          - { shard_id: "09_linux_arm64_2x_cold", runner: "ubuntu-24.04-arm", conc: 2, cache: "cold" }
+          - { shard_id: "10_linux_arm64_2x_warm", runner: "ubuntu-24.04-arm", conc: 2, cache: "warm" }
+          - { shard_id: "11_linux_arm64_4x_cold", runner: "ubuntu-24.04-arm", conc: 4, cache: "cold" }
+          - { shard_id: "12_linux_arm64_4x_warm", runner: "ubuntu-24.04-arm", conc: 4, cache: "warm" }
+          - { shard_id: "13_macos_arm64_1x_warm", runner: "macos-15",         conc: 1, cache: "warm" }
+          - { shard_id: "14_macos_arm64_2x_warm", runner: "macos-15",         conc: 2, cache: "warm" }
+          - { shard_id: "15_macos_arm64_4x_cold", runner: "macos-15",         conc: 4, cache: "cold" }
+
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.11"
+      - name: Run isolated 72-episode hardware shard
+        run: |
+          python3 -B code/run_cloud_shard.py \
+            --shard-id "${{ matrix.shard_id }}" \
+            --runner-label "${{ matrix.runner }}" \
+            --concurrency ${{ matrix.conc }} \
+            --cache-mode "${{ matrix.cache }}" \
+            --out-dir shard_out
+      - uses: actions/upload-artifact@v4.5.0
+        with:
+          name: shard-${{ matrix.shard_id }}
+          path: shard_out/
+
+  aggregate-cross-os:
+    name: "Validate & Aggregate Complete 15-VM Matrix (1,080 Observations)"
+    needs: cloud-hardware-shard
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4.1.8
+        with:
+          path: all_shards
+      - name: Validate complete 15-shard matrix & build summary tables
+        run: |
+          python3 -B code/aggregate_cloud_shards.py \
+            --shards-dir all_shards \
+            --out-dir staleci_v8_cloud_results
+      - uses: actions/upload-artifact@v4.5.0
+        with:
+          name: staleci-v8-cross-os-results
+          path: staleci_v8_cloud_results/

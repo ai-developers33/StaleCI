@@ -1,0 +1,31 @@
+panel,repo,exact_trees,comparable,excluded,pass_both,unresolved,new_failure,verified_fixes,fix_patches,fixes_line,fixes_file,fixes_imports,fixes_hybrid,fixes_strict,fixes_method
+core_3repo,pallets/click,74,71,3,18,9,16,28,13,28,12,0,21,7,-1
+core_3repo,psf/requests,55,55,0,45,0,0,10,4,10,10,1,5,4,-1
+core_3repo,pallets/flask,26,10,16,10,0,0,0,0,0,0,0,0,0,-1
+core_subtotal_v8,Core-3 V8 Uncontrolled Subtotal,155,136,19,73,9,16,38,17,38,22,1,26,11,-1
+core_subtotal_16sens,Core-3 Selected-16 Pager Sensitivity,155,136,19,80,9,0,47,20,47,25,2,30,13,-1
+core_subtotal_74unif,Core-3 Uniform-74 Controlled Pager,155,136,19,84,0,3,49,18,49,26,3,31,13,-1
+seen_9repo,pallets/jinja,119,49,70,5,13,0,31,7,31,22,21,31,15,31
+seen_9repo,marshmallow-code/marshmallow,115,115,0,40,0,0,75,18,75,38,32,41,10,55
+seen_9repo,pytest-dev/pluggy,102,79,23,4,0,0,75,20,74,17,24,21,8,54
+seen_9repo,jpadilla/pyjwt,105,105,0,30,0,0,75,16,75,49,38,34,25,57
+seen_9repo,kjd/idna,97,95,2,51,0,0,44,13,43,17,20,23,20,23
+seen_9repo,jawah/charset_normalizer,74,74,0,19,0,0,55,12,50,31,19,25,23,39
+seen_9repo,hukkin/tomli,51,51,0,17,0,0,34,9,32,13,14,25,17,25
+seen_9repo,pallets-eco/blinker,30,30,0,18,0,0,12,4,12,6,10,2,2,12
+seen_9repo,pallets/itsdangerous,26,2,24,2,0,0,0,0,0,0,0,0,0,0
+seen9_subtotal,Seen-9 Subtotal,719,600,119,186,13,0,401,99,392,193,178,202,120,296
+v9_4repo,jmespath/jmespath.py,91,7,84,0,3,0,4,1,4,4,0,4,0,4
+v9_4repo,astanin/python-tabulate,86,86,0,43,7,0,36,9,35,0,35,23,10,23
+v9_4repo,keleshev/schema,60,22,38,11,0,0,11,3,11,0,11,2,0,5
+v9_4repo,more-itertools/more-itertools,21,19,2,3,0,0,16,6,16,7,11,16,16,16
+v9_4repo_subtotal,V9 4-Repo Subtotal,258,134,124,57,10,0,67,19,66,11,57,45,26,48
+v9_4repo_bp_validated,V9 4-Repo Paired B->P Validated,58,58,0,0,3,0,55,16,54,11,46,34,18,37
+v10_4repo_multimodule,andialbrecht/sqlparse,73,68,5,10,0,0,58,14,58,44,40,43,33,47
+v10_4repo_multimodule,facelessuser/soupsieve,20,20,0,5,0,0,15,3,15,2,10,4,1,7
+v10_4repo_multimodule,jd/tenacity,65,13,52,10,0,0,3,1,3,2,0,3,3,3
+v10_4repo_multimodule,sdispater/tomlkit,76,76,0,5,0,0,71,17,71,27,19,20,4,58
+v10_4repo_subtotal,V10 Unseen 4-Repo Multi-Module Subtotal,234,177,57,30,0,0,147,35,147,75,69,70,41,115
+v10_4repo_bp_validated,V10 4-Repo Paired B->P Validated,146,146,0,2,0,0,144,34,144,73,69,67,38,112
+all20_v8base,All-20 Repos (V8 Core Baseline),1366,1047,319,346,32,16,653,170,643,301,305,343,198,-1
+all20_74unif,All-20 Repos (Uniform-74 Controlled Click),1366,1047,319,357,23,3,664,171,654,305,307,348,200,-1

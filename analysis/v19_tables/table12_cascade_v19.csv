@@ -1,0 +1,6 @@
+architecture,all_saved_pct,stale_saved_pct,aborted_count,green_retained,retention_pct,harms,u_0.05,u_0.15,u_0.30,u_0.50
+skip_stale_2stage,59.7,77.2,774,294,46.4,0,20.67,16.64,10.6,2.55
+single_stage_sym_hybrid,0.0,0.0,0,634,100.0,0,43.92,33.92,18.92,-1.08
+raw_traceback_prod_frames_to_sym_hybrid,0.7,0.9,9,634,100.0,0,43.95,34.02,19.13,-0.73
+failing_test_log_ast_callees_to_sym_hybrid,24.9,32.2,323,620,97.8,0,44.09,36.58,25.32,10.3
+simulated_oracle_symbol_to_sym_hybrid,23.8,30.8,309,634,100.0,0,45.11,37.5,26.07,10.84

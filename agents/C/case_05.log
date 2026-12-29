@@ -1,0 +1,88 @@
+test_00 (test_suite.Cases.test_00) ... ok
+test_01 (test_suite.Cases.test_01) ... FAIL
+test_02 (test_suite.Cases.test_02) ... FAIL
+test_03 (test_suite.Cases.test_03) ... FAIL
+test_04 (test_suite.Cases.test_04) ... FAIL
+test_05 (test_suite.Cases.test_05) ... FAIL
+
+======================================================================
+FAIL: test_01 (test_suite.Cases.test_01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 8, in test_01
+    self.assertEqual(sieve(*[2]), [2])
+AssertionError: Lists differ: [] != [2]
+
+Second list contains 1 additional elements.
+First extra element 0:
+2
+
+- []
++ [2]
+?  +
+
+
+======================================================================
+FAIL: test_02 (test_suite.Cases.test_02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 10, in test_02
+    self.assertEqual(sieve(*[4]), [2, 3])
+AssertionError: Lists differ: [] != [2, 3]
+
+Second list contains 2 additional elements.
+First extra element 0:
+2
+
+- []
++ [2, 3]
+
+======================================================================
+FAIL: test_03 (test_suite.Cases.test_03)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 12, in test_03
+    self.assertEqual(sieve(*[7]), [2, 3, 5, 7])
+AssertionError: Lists differ: [] != [2, 3, 5, 7]
+
+Second list contains 4 additional elements.
+First extra element 0:
+2
+
+- []
++ [2, 3, 5, 7]
+
+======================================================================
+FAIL: test_04 (test_suite.Cases.test_04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 14, in test_04
+    self.assertEqual(sieve(*[20]), [2, 3, 5, 7, 11, 13, 17, 19])
+AssertionError: Lists differ: [] != [2, 3, 5, 7, 11, 13, 17, 19]
+
+Second list contains 8 additional elements.
+First extra element 0:
+2
+
+- []
++ [2, 3, 5, 7, 11, 13, 17, 19]
+
+======================================================================
+FAIL: test_05 (test_suite.Cases.test_05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 16, in test_05
+    self.assertEqual(sieve(*[50]), [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47])
+AssertionError: Lists differ: [] != [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+
+Second list contains 15 additional elements.
+First extra element 0:
+2
+
+- []
++ [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+FAILED (failures=5)

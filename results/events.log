@@ -1,0 +1,33 @@
+Audited 301 10453
+timing [('runs', 3777), ('pairs', 3643), ('failed', 264), ('screen', 118), ('late', 69), ('first', 60), ('excluded', 0), ('extra', 14), ('success', 32), ('failure', 28), ('cancelled', 0)]
+Counter({('success', 'success'): 23, ('failure', 'failure'): 18, ('success', 'absent'): 9, ('failure', 'success'): 8, ('failure', 'absent'): 2}) 58 52
+same [(0, Counter({'failure': 1})), (60, Counter({'failure': 2})), (300, Counter({'failure': 7})), (600, Counter({'failure': 13})), (1800, Counter({'failure': 14})), (3600, Counter({'failure': 14})), (86400, Counter({'failure': 14}))]
+any [(0, Counter({'failure': 5})), (60, Counter({'failure': 7})), (300, Counter({'failure': 15})), (600, Counter({'failure': 21})), (1800, Counter({'failure': 23})), (3600, Counter({'failure': 24})), (86400, Counter({'failure': 24}))]
+end [(0, Counter({'failure': 2})), (60, Counter({'failure': 3})), (300, Counter({'failure': 3})), (600, Counter({'failure': 5})), (1800, Counter({'failure': 12})), (3600, Counter({'failure': 15})), (86400, Counter({'failure': 16}))]
+earlier [('runs', 3109), ('pairs', 3050), ('failed', 107), ('screen', 43), ('late', 38), ('first', 27), ('excluded', 1), ('extra', 10), ('success', 18), ('failure', 6), ('cancelled', 2)]
+Counter({('success', 'success'): 17, ('failure', 'failure'): 6, ('cancelled', 'success'): 2, ('success', 'absent'): 1}) 21 23
+same [(0, Counter()), (60, Counter({'failure': 2})), (300, Counter({'failure': 4})), (600, Counter({'failure': 4})), (1800, Counter({'failure': 5})), (3600, Counter({'failure': 5})), (86400, Counter({'failure': 5}))]
+any [(0, Counter()), (60, Counter({'failure': 2})), (300, Counter({'failure': 4})), (600, Counter({'failure': 4})), (1800, Counter({'failure': 5})), (3600, Counter({'failure': 5})), (86400, Counter({'failure': 5}))]
+end [(0, Counter()), (60, Counter({'failure': 1})), (300, Counter({'failure': 2})), (600, Counter({'failure': 3})), (1800, Counter({'failure': 4})), (3600, Counter({'failure': 5})), (86400, Counter({'failure': 5}))]
+both [('runs', 6886), ('pairs', 6693), ('failed', 371), ('screen', 161), ('late', 107), ('first', 87), ('excluded', 1), ('extra', 24), ('success', 50), ('failure', 34), ('cancelled', 2)]
+Counter({('success', 'success'): 40, ('failure', 'failure'): 24, ('success', 'absent'): 10, ('failure', 'success'): 8, ('failure', 'absent'): 2, ('cancelled', 'success'): 2}) 79 75
+same [(0, Counter({'failure': 1})), (60, Counter({'failure': 4})), (300, Counter({'failure': 11})), (600, Counter({'failure': 17})), (1800, Counter({'failure': 19})), (3600, Counter({'failure': 19})), (86400, Counter({'failure': 19}))]
+any [(0, Counter({'failure': 5})), (60, Counter({'failure': 9})), (300, Counter({'failure': 19})), (600, Counter({'failure': 25})), (1800, Counter({'failure': 28})), (3600, Counter({'failure': 29})), (86400, Counter({'failure': 29}))]
+end [(0, Counter({'failure': 2})), (60, Counter({'failure': 4})), (300, Counter({'failure': 5})), (600, Counter({'failure': 8})), (1800, Counter({'failure': 16})), (3600, Counter({'failure': 20})), (86400, Counter({'failure': 21}))]
+by repo
+timing astral-sh/ruff 583 574 6 4 4 4 0 1 4 0 0
+timing huggingface/transformers 600 593 58 22 20 12 0 3 8 4 0
+timing microsoft/vscode 600 594 4 0 0 0 0 0 0 0 0
+timing nodejs/node 600 582 43 9 5 5 0 0 1 4 0
+timing pandas-dev/pandas 342 336 11 7 7 7 0 4 6 1 0
+timing python/cpython 421 415 16 9 7 7 0 3 4 3 0
+timing pytorch/pytorch 600 519 126 67 26 25 0 3 9 16 0
+timing rust-lang/rust 31 30 0 0 0 0 0 0 0 0 0
+earlier astral-sh/ruff 451 447 3 2 2 2 0 0 2 0 0
+earlier huggingface/transformers 600 593 34 12 11 2 0 0 1 1 0
+earlier microsoft/vscode 600 596 1 1 1 0 0 0 0 0 0
+earlier nodejs/node 600 585 15 3 3 3 0 1 2 1 0
+earlier pandas-dev/pandas 408 402 29 18 15 14 1 8 9 3 1
+earlier python/cpython 276 270 14 5 5 5 0 1 4 0 1
+earlier pytorch/pytorch 132 118 11 2 1 1 0 0 0 1 0
+earlier rust-lang/rust 42 39 0 0 0 0 0 0 0 0 0

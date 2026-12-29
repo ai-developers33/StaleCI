@@ -1,0 +1,11 @@
+diff --git a/ratelimit.py b/ratelimit.py
+index f80548c..71a9c32 100644
+--- a/ratelimit.py
++++ b/ratelimit.py
+@@ -1,5 +1,5 @@
+ def allow_request(tokens: int, cost: int = 1) -> tuple:
+-    if tokens > cost:
++    if tokens >= cost:
+         return True, tokens - cost
+     return False, tokens
+ 

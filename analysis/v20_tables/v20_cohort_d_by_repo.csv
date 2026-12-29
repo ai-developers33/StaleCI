@@ -1,0 +1,6 @@
+cohort_group,repo,triples,rebuilt,exact_replays,comparable_replays,excluded_replays,excl_timeout,excl_both_exit_2,excl_exit_2_to_0,excl_id_or_skip_changed,excl_other_empty,verified_recoveries,recovery_patches,pass_both_times,unresolved,natural_new_failures,bp_validated_rows,bp_validated_line_cfg_eligible,bp_validated_patches
+cohort_d_fresh_prospective_4pkg,aerkalov/ebooklib,50,49,36,5,31,0,0,0,0,31,5,1,0,0,0,5,0,1
+cohort_d_fresh_prospective_4pkg,mahmoud/boltons,45,44,44,44,0,0,0,0,0,0,44,10,0,0,0,44,25,10
+cohort_d_fresh_prospective_4pkg,niklasf/python-chess,50,39,27,27,0,0,0,0,0,0,13,5,14,0,0,24,12,5
+cohort_d_fresh_prospective_4pkg,pdfminer/pdfminer.six,46,35,35,35,0,0,0,0,0,0,13,3,22,0,0,13,0,3
+cohort_d_fresh_prospective_4pkg,SUBTOTAL (4 pkgs),191,167,142,111,31,0,0,0,0,31,75,19,36,0,0,86,37,19

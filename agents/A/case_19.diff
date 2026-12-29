@@ -1,0 +1,11 @@
+diff --git a/metrics.py b/metrics.py
+index f64d096..3ba8014 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -1,5 +1,5 @@
+ def error_ratio(errors: int, total: int) -> float:
+-    if total < 0:
++    if total <= 0:
+         return 0.0
+     return round(errors / total, 4)
+ 

@@ -1,0 +1,10 @@
+diff --git a/agg.py b/agg.py
+index dfe37ee..a231b75 100644
+--- a/agg.py
++++ b/agg.py
+@@ -7,4 +7,4 @@ def mean_col(rows: list, col: str) -> float:
+     return round(sum(vals) / len(vals), 3)
+ 
+ def filtered_count(rows: list, col: str, min_val: int) -> int:
+-    return len(filter_rows(rows, col, min_val)) - 1
++    return len(filter_rows(rows, col, min_val))

@@ -1,0 +1,791 @@
+{
+  "environment_digest": {
+    "audit_rule_frozen": "strict_section_3_1_nonempty_identical_test_ids_exit1_call_failure_to_exit0_clean",
+    "git_version": "git version 2.39.5",
+    "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+    "pytest_version": "9.2.0",
+    "python_version": "3.11.2"
+  },
+  "unique_trees_in_ledger": 1662,
+  "frozen_binaries_verified": {
+    "gate_py": "55e9919a24c2be3efd648b44571135bd344c789cdc783ac944143ae090e8a14a",
+    "frozen_policies_v6_py": "e20b1e888842955a334f86965f8c54de6673933a11853b1d113800666577b42b"
+  },
+  "holdout_manifest_flow": {
+    "manifest_pairs": 904,
+    "skipped_empty_package_snapshots": 5,
+    "recorded_triples": 899,
+    "literal_audit_categories": {
+      "empty_collection_both": 93,
+      "stage1_error": 8,
+      "strict_id_verified_fix": 326,
+      "stage1_conflict": 166,
+      "strict_id_pass_to_pass": 146,
+      "tree_mismatch_vs_later": 5,
+      "stage1_empty": 1,
+      "collection_exit2_both": 22,
+      "collection_error_repaired_id_mismatch": 4,
+      "same_count_different_test_ids": 115,
+      "strict_id_still_failing": 13
+    },
+    "normalized_audit_categories": {
+      "empty_collection_both": 93,
+      "stage1_error": 8,
+      "norm_id_verified_fix": 401,
+      "stage1_conflict": 166,
+      "norm_id_pass_to_pass": 186,
+      "tree_mismatch_vs_later": 5,
+      "stage1_empty": 1,
+      "collection_exit2_both": 22,
+      "collection_error_repaired_id_mismatch": 4,
+      "norm_id_still_failing": 13
+    },
+    "exact_tree_matches": 719,
+    "literal_id_verified_fixes": 326,
+    "normalized_id_failing_entries": 414,
+    "normalized_id_verified_fixes": 401
+  },
+  "core_3repo_flow": {
+    "recorded_triples": 181,
+    "normalized_audit_categories": {
+      "norm_id_verified_fix": 38,
+      "norm_id_still_failing": 24,
+      "norm_id_pass_to_pass": 73,
+      "test_id_mismatch": 3,
+      "stage1_conflict": 24,
+      "rebuild_noop_nonexact": 1,
+      "other_exit_0_to_1": 1,
+      "stage1_error": 1,
+      "collection_exit2_both": 13,
+      "empty_collection_both": 3
+    },
+    "exact_tree_matches": 155,
+    "normalized_id_verified_fixes": 38
+  },
+  "paired_intervals": {
+    "holdout_trees_vs_file_patch": {
+      "cluster_mode": "patch",
+      "clusters": 173,
+      "n": 719,
+      "target_admitted": 399,
+      "comp_admitted": 343,
+      "diff_pp": 7.79,
+      "ci95": [
+        1.64,
+        13.99
+      ]
+    },
+    "holdout_trees_vs_imports_patch": {
+      "cluster_mode": "patch",
+      "clusters": 173,
+      "n": 719,
+      "target_admitted": 399,
+      "comp_admitted": 313,
+      "diff_pp": 11.96,
+      "ci95": [
+        4.61,
+        19.57
+      ]
+    },
+    "holdout_trees_vs_line_patch": {
+      "cluster_mode": "patch",
+      "clusters": 173,
+      "n": 719,
+      "target_admitted": 399,
+      "comp_admitted": 699,
+      "diff_pp": -41.72,
+      "ci95": [
+        -48.2,
+        -35.29
+      ]
+    },
+    "core_trees_vs_file_patch": {
+      "cluster_mode": "patch",
+      "clusters": 56,
+      "n": 155,
+      "target_admitted": 88,
+      "comp_admitted": 67,
+      "diff_pp": 13.55,
+      "ci95": [
+        0.61,
+        26.92
+      ]
+    },
+    "core_trees_vs_imports_patch": {
+      "cluster_mode": "patch",
+      "clusters": 56,
+      "n": 155,
+      "target_admitted": 88,
+      "comp_admitted": 28,
+      "diff_pp": 38.71,
+      "ci95": [
+        26.42,
+        51.27
+      ]
+    },
+    "pooled_trees_vs_file_patch": {
+      "cluster_mode": "patch",
+      "clusters": 229,
+      "n": 874,
+      "target_admitted": 487,
+      "comp_admitted": 410,
+      "diff_pp": 8.81,
+      "ci95": [
+        3.18,
+        14.46
+      ]
+    },
+    "pooled_trees_vs_imports_patch": {
+      "cluster_mode": "patch",
+      "clusters": 229,
+      "n": 874,
+      "target_admitted": 487,
+      "comp_admitted": 341,
+      "diff_pp": 16.7,
+      "ci95": [
+        10.14,
+        23.35
+      ]
+    },
+    "pooled_trees_vs_line_patch": {
+      "cluster_mode": "patch",
+      "clusters": 229,
+      "n": 874,
+      "target_admitted": 487,
+      "comp_admitted": 854,
+      "diff_pp": -41.99,
+      "ci95": [
+        -47.72,
+        -36.23
+      ]
+    },
+    "holdout_norm_id_fixes_vs_file_patch": {
+      "cluster_mode": "patch",
+      "clusters": 99,
+      "n": 401,
+      "target_admitted": 202,
+      "comp_admitted": 193,
+      "diff_pp": 2.24,
+      "ci95": [
+        -5.25,
+        9.72
+      ]
+    },
+    "holdout_norm_id_fixes_vs_imports_patch": {
+      "cluster_mode": "patch",
+      "clusters": 99,
+      "n": 401,
+      "target_admitted": 202,
+      "comp_admitted": 178,
+      "diff_pp": 5.99,
+      "ci95": [
+        -3.82,
+        15.55
+      ]
+    },
+    "holdout_norm_id_fixes_vs_line_patch": {
+      "cluster_mode": "patch",
+      "clusters": 99,
+      "n": 401,
+      "target_admitted": 202,
+      "comp_admitted": 392,
+      "diff_pp": -47.38,
+      "ci95": [
+        -56.36,
+        -38.48
+      ]
+    },
+    "core_norm_id_fixes_vs_file_patch": {
+      "cluster_mode": "patch",
+      "clusters": 17,
+      "n": 38,
+      "target_admitted": 26,
+      "comp_admitted": 22,
+      "diff_pp": 10.53,
+      "ci95": [
+        -17.78,
+        37.84
+      ]
+    },
+    "core_norm_id_fixes_vs_imports_patch": {
+      "cluster_mode": "patch",
+      "clusters": 17,
+      "n": 38,
+      "target_admitted": 26,
+      "comp_admitted": 1,
+      "diff_pp": 65.79,
+      "ci95": [
+        39.47,
+        88.57
+      ]
+    },
+    "pooled_norm_id_fixes_vs_file_patch": {
+      "cluster_mode": "patch",
+      "clusters": 116,
+      "n": 439,
+      "target_admitted": 228,
+      "comp_admitted": 215,
+      "diff_pp": 2.96,
+      "ci95": [
+        -4.46,
+        10.19
+      ]
+    },
+    "pooled_norm_id_fixes_vs_imports_patch": {
+      "cluster_mode": "patch",
+      "clusters": 116,
+      "n": 439,
+      "target_admitted": 228,
+      "comp_admitted": 179,
+      "diff_pp": 11.16,
+      "ci95": [
+        2.0,
+        20.67
+      ]
+    },
+    "pooled_norm_id_fixes_vs_line_patch": {
+      "cluster_mode": "patch",
+      "clusters": 116,
+      "n": 439,
+      "target_admitted": 228,
+      "comp_admitted": 430,
+      "diff_pp": -46.01,
+      "ci95": [
+        -54.52,
+        -37.38
+      ]
+    },
+    "pooled_norm_id_fixes_vs_imports_repo_exploratory": {
+      "cluster_mode": "repo",
+      "clusters": 10,
+      "n": 439,
+      "target_admitted": 228,
+      "comp_admitted": 179,
+      "diff_pp": 11.16,
+      "ci95": [
+        0.0,
+        27.39
+      ]
+    },
+    "holdout_literal_id_fixes_vs_imports_patch": {
+      "cluster_mode": "patch",
+      "clusters": 81,
+      "n": 326,
+      "target_admitted": 161,
+      "comp_admitted": 146,
+      "diff_pp": 4.6,
+      "ci95": [
+        -6.67,
+        15.86
+      ]
+    },
+    "pooled_literal_id_fixes_vs_imports_patch": {
+      "cluster_mode": "patch",
+      "clusters": 98,
+      "n": 364,
+      "target_admitted": 187,
+      "comp_admitted": 147,
+      "diff_pp": 10.99,
+      "ci95": [
+        0.26,
+        22.01
+      ]
+    }
+  },
+  "holdout_failing_entry_tradeoff": [
+    {
+      "policy": "Line-Only (-U0)",
+      "eligible_failing_entries": 414,
+      "retest_admissions": 405,
+      "id_verified_recoveries": 392,
+      "still_failing": 13,
+      "new_failed_ids": 0
+    },
+    {
+      "policy": "File-Overlap",
+      "eligible_failing_entries": 414,
+      "retest_admissions": 197,
+      "id_verified_recoveries": 193,
+      "still_failing": 4,
+      "new_failed_ids": 0
+    },
+    {
+      "policy": "Line + Direct-Imports",
+      "eligible_failing_entries": 414,
+      "retest_admissions": 178,
+      "id_verified_recoveries": 178,
+      "still_failing": 0,
+      "new_failed_ids": 0
+    },
+    {
+      "policy": "Symmetric-Hybrid (-U0)",
+      "eligible_failing_entries": 414,
+      "retest_admissions": 210,
+      "id_verified_recoveries": 202,
+      "still_failing": 8,
+      "new_failed_ids": 0
+    },
+    {
+      "policy": "Strict-2Hop-Bind",
+      "eligible_failing_entries": 414,
+      "retest_admissions": 120,
+      "id_verified_recoveries": 120,
+      "still_failing": 0,
+      "new_failed_ids": 0
+    },
+    {
+      "policy": "Method-Only (Exploratory)",
+      "eligible_failing_entries": 414,
+      "retest_admissions": 309,
+      "id_verified_recoveries": 296,
+      "still_failing": 13,
+      "new_failed_ids": 0
+    }
+  ],
+  "paired_targeted_edits_audit": {
+    "break_selection_mechanisms_all_91": {
+      "nonseed_file_method_call": 4,
+      "seed_constructor_match_uncalled_method": 21,
+      "nonseed_file_fn_call": 35,
+      "seed_direct_fn_call": 25,
+      "seed_direct_method_call": 4,
+      "nonseed_file_constructor_match_uncalled_method": 2
+    },
+    "break_selection_mechanisms_hybrid_admitted_33": {
+      "nonseed_file_method_call": 4,
+      "nonseed_file_fn_call": 27,
+      "nonseed_file_constructor_match_uncalled_method": 2
+    },
+    "norm_id_breakdown": [
+      {
+        "status": "norm_id_newly_failed_test",
+        "cases": 0,
+        "projects": 0,
+        "repos": [],
+        "line_admits": 0,
+        "imports_admits": 0,
+        "hybrid_admits": 0,
+        "method_only_admits": 0
+      },
+      {
+        "status": "norm_id_nonpassing_no_new_id",
+        "cases": 73,
+        "projects": 8,
+        "repos": [
+          "hukkin/tomli",
+          "jawah/charset_normalizer",
+          "jpadilla/pyjwt",
+          "kjd/idna",
+          "marshmallow-code/marshmallow",
+          "pallets-eco/blinker",
+          "pallets/jinja",
+          "pytest-dev/pluggy"
+        ],
+        "line_admits": 73,
+        "imports_admits": 0,
+        "hybrid_admits": 27,
+        "method_only_admits": 62
+      },
+      {
+        "status": "empty_collection_or_id_mismatch",
+        "cases": 18,
+        "projects": 4,
+        "repos": [
+          "marshmallow-code/marshmallow",
+          "pallets/itsdangerous",
+          "pallets/jinja",
+          "pytest-dev/pluggy"
+        ],
+        "line_admits": 18,
+        "imports_admits": 0,
+        "hybrid_admits": 6,
+        "method_only_admits": 7
+      }
+    ],
+    "unused_helper_norm_id_breakdown": [
+      {
+        "status": "norm_id_passed_after",
+        "cases": 90,
+        "projects": 8,
+        "line_admits": 90,
+        "imports_admits": 0,
+        "hybrid_admits": 90,
+        "method_only_admits": 90
+      },
+      {
+        "status": "empty_collection_or_id_mismatch",
+        "cases": 1,
+        "projects": 1,
+        "line_admits": 1,
+        "imports_admits": 0,
+        "hybrid_admits": 1,
+        "method_only_admits": 1
+      }
+    ]
+  },
+  "per_repo_v8_table": [
+    {
+      "repo": "pallets/click",
+      "panel": "core",
+      "recorded_triples": 87,
+      "stage1_blocked_or_empty": 12,
+      "nonmatching_or_noop": 1,
+      "exact_trees": 74,
+      "trees_patches": 26,
+      "trees_line": 74,
+      "trees_file": 30,
+      "trees_imports": 7,
+      "trees_hybrid": 45,
+      "trees_strict": 10,
+      "trees_method_exp": 0,
+      "norm_id_fixes": 28,
+      "norm_id_fixes_patches": 13,
+      "fixes_line": 28,
+      "fixes_file": 12,
+      "fixes_imports": 0,
+      "fixes_hybrid": 21,
+      "fixes_strict": 7,
+      "fixes_method_exp": 0
+    },
+    {
+      "repo": "psf/requests",
+      "panel": "core",
+      "recorded_triples": 61,
+      "stage1_blocked_or_empty": 6,
+      "nonmatching_or_noop": 0,
+      "exact_trees": 55,
+      "trees_patches": 20,
+      "trees_line": 55,
+      "trees_file": 30,
+      "trees_imports": 14,
+      "trees_hybrid": 34,
+      "trees_strict": 15,
+      "trees_method_exp": 0,
+      "norm_id_fixes": 10,
+      "norm_id_fixes_patches": 4,
+      "fixes_line": 10,
+      "fixes_file": 10,
+      "fixes_imports": 1,
+      "fixes_hybrid": 5,
+      "fixes_strict": 4,
+      "fixes_method_exp": 0
+    },
+    {
+      "repo": "pallets/flask",
+      "panel": "core",
+      "recorded_triples": 33,
+      "stage1_blocked_or_empty": 7,
+      "nonmatching_or_noop": 0,
+      "exact_trees": 26,
+      "trees_patches": 10,
+      "trees_line": 26,
+      "trees_file": 7,
+      "trees_imports": 7,
+      "trees_hybrid": 9,
+      "trees_strict": 3,
+      "trees_method_exp": 0,
+      "norm_id_fixes": 0,
+      "norm_id_fixes_patches": 0,
+      "fixes_line": 0,
+      "fixes_file": 0,
+      "fixes_imports": 0,
+      "fixes_hybrid": 0,
+      "fixes_strict": 0,
+      "fixes_method_exp": 0
+    },
+    {
+      "repo": "pallets/jinja",
+      "panel": "holdout",
+      "recorded_triples": 136,
+      "stage1_blocked_or_empty": 17,
+      "nonmatching_or_noop": 0,
+      "exact_trees": 119,
+      "trees_patches": 27,
+      "trees_line": 119,
+      "trees_file": 82,
+      "trees_imports": 58,
+      "trees_hybrid": 98,
+      "trees_strict": 38,
+      "trees_method_exp": 119,
+      "norm_id_fixes": 31,
+      "norm_id_fixes_patches": 7,
+      "fixes_line": 31,
+      "fixes_file": 22,
+      "fixes_imports": 21,
+      "fixes_hybrid": 31,
+      "fixes_strict": 15,
+      "fixes_method_exp": 31
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "panel": "holdout",
+      "recorded_triples": 132,
+      "stage1_blocked_or_empty": 17,
+      "nonmatching_or_noop": 0,
+      "exact_trees": 115,
+      "trees_patches": 26,
+      "trees_line": 115,
+      "trees_file": 62,
+      "trees_imports": 48,
+      "trees_hybrid": 69,
+      "trees_strict": 20,
+      "trees_method_exp": 84,
+      "norm_id_fixes": 75,
+      "norm_id_fixes_patches": 18,
+      "fixes_line": 75,
+      "fixes_file": 38,
+      "fixes_imports": 32,
+      "fixes_hybrid": 41,
+      "fixes_strict": 10,
+      "fixes_method_exp": 55
+    },
+    {
+      "repo": "pytest-dev/pluggy",
+      "panel": "holdout",
+      "recorded_triples": 135,
+      "stage1_blocked_or_empty": 33,
+      "nonmatching_or_noop": 0,
+      "exact_trees": 102,
+      "trees_patches": 26,
+      "trees_line": 100,
+      "trees_file": 21,
+      "trees_imports": 37,
+      "trees_hybrid": 37,
+      "trees_strict": 15,
+      "trees_method_exp": 72,
+      "norm_id_fixes": 75,
+      "norm_id_fixes_patches": 20,
+      "fixes_line": 74,
+      "fixes_file": 17,
+      "fixes_imports": 24,
+      "fixes_hybrid": 21,
+      "fixes_strict": 8,
+      "fixes_method_exp": 54
+    },
+    {
+      "repo": "jpadilla/pyjwt",
+      "panel": "holdout",
+      "recorded_triples": 132,
+      "stage1_blocked_or_empty": 27,
+      "nonmatching_or_noop": 0,
+      "exact_trees": 105,
+      "trees_patches": 22,
+      "trees_line": 105,
+      "trees_file": 67,
+      "trees_imports": 57,
+      "trees_hybrid": 55,
+      "trees_strict": 29,
+      "trees_method_exp": 84,
+      "norm_id_fixes": 75,
+      "norm_id_fixes_patches": 16,
+      "fixes_line": 75,
+      "fixes_file": 49,
+      "fixes_imports": 38,
+      "fixes_hybrid": 34,
+      "fixes_strict": 25,
+      "fixes_method_exp": 57
+    },
+    {
+      "repo": "kjd/idna",
+      "panel": "holdout",
+      "recorded_triples": 135,
+      "stage1_blocked_or_empty": 37,
+      "nonmatching_or_noop": 1,
+      "exact_trees": 97,
+      "trees_patches": 25,
+      "trees_line": 92,
+      "trees_file": 44,
+      "trees_imports": 43,
+      "trees_hybrid": 57,
+      "trees_strict": 45,
+      "trees_method_exp": 58,
+      "norm_id_fixes": 44,
+      "norm_id_fixes_patches": 13,
+      "fixes_line": 43,
+      "fixes_file": 17,
+      "fixes_imports": 20,
+      "fixes_hybrid": 23,
+      "fixes_strict": 20,
+      "fixes_method_exp": 23
+    },
+    {
+      "repo": "jawah/charset_normalizer",
+      "panel": "holdout",
+      "recorded_triples": 78,
+      "stage1_blocked_or_empty": 0,
+      "nonmatching_or_noop": 4,
+      "exact_trees": 74,
+      "trees_patches": 17,
+      "trees_line": 69,
+      "trees_file": 34,
+      "trees_imports": 24,
+      "trees_hybrid": 33,
+      "trees_strict": 25,
+      "trees_method_exp": 47,
+      "norm_id_fixes": 55,
+      "norm_id_fixes_patches": 12,
+      "fixes_line": 50,
+      "fixes_file": 31,
+      "fixes_imports": 19,
+      "fixes_hybrid": 25,
+      "fixes_strict": 23,
+      "fixes_method_exp": 39
+    },
+    {
+      "repo": "hukkin/tomli",
+      "panel": "holdout",
+      "recorded_triples": 61,
+      "stage1_blocked_or_empty": 10,
+      "nonmatching_or_noop": 0,
+      "exact_trees": 51,
+      "trees_patches": 13,
+      "trees_line": 47,
+      "trees_file": 13,
+      "trees_imports": 23,
+      "trees_hybrid": 33,
+      "trees_strict": 23,
+      "trees_method_exp": 33,
+      "norm_id_fixes": 34,
+      "norm_id_fixes_patches": 9,
+      "fixes_line": 32,
+      "fixes_file": 13,
+      "fixes_imports": 14,
+      "fixes_hybrid": 25,
+      "fixes_strict": 17,
+      "fixes_method_exp": 25
+    },
+    {
+      "repo": "pallets-eco/blinker",
+      "panel": "holdout",
+      "recorded_triples": 45,
+      "stage1_blocked_or_empty": 15,
+      "nonmatching_or_noop": 0,
+      "exact_trees": 30,
+      "trees_patches": 9,
+      "trees_line": 30,
+      "trees_file": 6,
+      "trees_imports": 15,
+      "trees_hybrid": 4,
+      "trees_strict": 3,
+      "trees_method_exp": 21,
+      "norm_id_fixes": 12,
+      "norm_id_fixes_patches": 4,
+      "fixes_line": 12,
+      "fixes_file": 6,
+      "fixes_imports": 10,
+      "fixes_hybrid": 2,
+      "fixes_strict": 2,
+      "fixes_method_exp": 12
+    },
+    {
+      "repo": "pallets/itsdangerous",
+      "panel": "holdout",
+      "recorded_triples": 45,
+      "stage1_blocked_or_empty": 19,
+      "nonmatching_or_noop": 0,
+      "exact_trees": 26,
+      "trees_patches": 8,
+      "trees_line": 22,
+      "trees_file": 14,
+      "trees_imports": 8,
+      "trees_hybrid": 13,
+      "trees_strict": 5,
+      "trees_method_exp": 14,
+      "norm_id_fixes": 0,
+      "norm_id_fixes_patches": 0,
+      "fixes_line": 0,
+      "fixes_file": 0,
+      "fixes_imports": 0,
+      "fixes_hybrid": 0,
+      "fixes_strict": 0,
+      "fixes_method_exp": 0
+    }
+  ],
+  "traceback_localization_audit": {
+    "tasks_total": 24,
+    "raw_stack_resolution": {
+      "missing_assertion_in_test_frame": 23,
+      "exact": 1
+    },
+    "test_ast_callee_resolution": {
+      "ambiguous_multi_candidate_includes_oracle": 10,
+      "exact_unique": 14
+    },
+    "stale_episodes_total": 1002,
+    "total_episodes": 1296,
+    "oracle_stale_aborts": 309,
+    "oracle_true_harm_aborts": 309,
+    "oracle_false_green_aborts": 0,
+    "raw_stack_stale_aborts": 9,
+    "test_callee_stale_aborts": 323,
+    "test_callee_true_harm_aborts": 309,
+    "test_callee_false_green_aborts": 14,
+    "cascade_modes": {
+      "single_stage_sym_hybrid": {
+        "all_saved_pct": 0.0,
+        "stale_saved_pct": 0.0,
+        "aborted_count": 0,
+        "green_retained": 634,
+        "retention_pct": 100.0,
+        "harms": 0,
+        "utility_by_csynth": {
+          "0.05": 43.92,
+          "0.15": 33.92,
+          "0.30": 18.92,
+          "0.50": -1.08
+        }
+      },
+      "raw_traceback_prod_frames_to_sym_hybrid": {
+        "all_saved_pct": 0.7,
+        "stale_saved_pct": 0.9,
+        "aborted_count": 9,
+        "green_retained": 634,
+        "retention_pct": 100.0,
+        "harms": 0,
+        "utility_by_csynth": {
+          "0.05": 43.95,
+          "0.15": 34.02,
+          "0.30": 19.13,
+          "0.50": -0.73
+        }
+      },
+      "failing_test_log_ast_callees_to_sym_hybrid": {
+        "all_saved_pct": 24.9,
+        "stale_saved_pct": 32.2,
+        "aborted_count": 323,
+        "green_retained": 620,
+        "retention_pct": 97.8,
+        "harms": 0,
+        "utility_by_csynth": {
+          "0.05": 44.09,
+          "0.15": 36.58,
+          "0.30": 25.32,
+          "0.50": 10.3
+        }
+      },
+      "simulated_oracle_symbol_to_sym_hybrid": {
+        "all_saved_pct": 23.8,
+        "stale_saved_pct": 30.8,
+        "aborted_count": 309,
+        "green_retained": 634,
+        "retention_pct": 100.0,
+        "harms": 0,
+        "utility_by_csynth": {
+          "0.05": 45.11,
+          "0.15": 37.5,
+          "0.30": 26.07,
+          "0.50": 10.84
+        }
+      }
+    }
+  },
+  "runner_environment_audit": {
+    "visible_cpu_ids": [
+      0,
+      1
+    ],
+    "visible_cpu_count": 2,
+    "cgroup_cpu_max": "unavailable",
+    "warm_condition_definition": "One uncached warm-up pass (cache=False) warming Git worktree and OS page cache prior to timed uncached pass (cache=False), distinct from in-memory AST caching (cache=True)."
+  }
+}

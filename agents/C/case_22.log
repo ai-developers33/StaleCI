@@ -1,0 +1,19 @@
+test_backoff (test_suite.TestSchedCore.test_backoff) ... ok
+test_dag (test_suite.TestSchedCore.test_dag) ... ok
+test_dispatch (test_suite.TestSchedCore.test_dispatch) ... ok
+test_lease (test_suite.TestSchedCore.test_lease) ... ok
+test_priority (test_suite.TestSchedCore.test_priority) ... FAIL
+test_quota (test_suite.TestSchedCore.test_quota) ... ok
+
+======================================================================
+FAIL: test_priority (test_suite.TestSchedCore.test_priority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 16, in test_priority
+    self.assertEqual(effective_priority(5, 120), 7)
+AssertionError: 9 != 7
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)

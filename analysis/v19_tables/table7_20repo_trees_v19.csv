@@ -1,0 +1,31 @@
+panel,repo,triples,blocked,nonmatch,exact_trees,tree_patches,trees_line,trees_file,trees_imports,trees_hybrid,trees_strict,trees_method
+core_3repo,pallets/click,87,12,1,74,26,74,30,7,45,10,-1
+core_3repo,psf/requests,61,6,0,55,20,55,30,14,34,15,-1
+core_3repo,pallets/flask,33,7,0,26,10,26,7,7,9,3,-1
+core_subtotal_v8,Core-3 V8 Uncontrolled Subtotal,181,25,1,155,56,155,67,28,88,28,-1
+core_subtotal_16sens,Core-3 Selected-16 Pager Sensitivity,181,25,1,155,56,155,67,28,88,28,-1
+core_subtotal_74unif,Core-3 Uniform-74 Controlled Pager,181,25,1,155,56,155,67,28,88,28,-1
+seen_9repo,pallets/jinja,136,17,0,119,27,119,82,58,98,38,119
+seen_9repo,marshmallow-code/marshmallow,132,17,0,115,26,115,62,48,69,20,84
+seen_9repo,pytest-dev/pluggy,135,33,0,102,26,100,21,37,37,15,72
+seen_9repo,jpadilla/pyjwt,132,27,0,105,22,105,67,57,55,29,84
+seen_9repo,kjd/idna,135,37,1,97,25,92,44,43,57,45,58
+seen_9repo,jawah/charset_normalizer,78,0,4,74,17,69,34,24,33,25,47
+seen_9repo,hukkin/tomli,61,10,0,51,13,47,13,23,33,23,33
+seen_9repo,pallets-eco/blinker,45,15,0,30,9,30,6,15,4,3,21
+seen_9repo,pallets/itsdangerous,45,19,0,26,8,22,14,8,13,5,14
+seen9_subtotal,Seen-9 Subtotal,899,175,5,719,173,699,343,313,399,203,532
+v9_4repo,jmespath/jmespath.py,110,19,0,91,22,91,42,27,48,11,81
+v9_4repo,astanin/python-tabulate,108,22,0,86,19,76,0,76,44,17,44
+v9_4repo,keleshev/schema,91,31,0,60,15,39,0,39,10,0,20
+v9_4repo,more-itertools/more-itertools,26,4,1,21,8,21,7,16,21,21,21
+v9_4repo_subtotal,V9 4-Repo Subtotal,335,76,1,258,64,227,49,158,123,49,166
+v9_4repo_bp_validated,V9 4-Repo Paired B->P Validated,71,12,1,58,16,57,11,49,36,19,39
+v10_4repo_multimodule,andialbrecht/sqlparse,81,8,0,73,17,73,54,43,53,43,57
+v10_4repo_multimodule,facelessuser/soupsieve,24,4,0,20,4,20,2,15,4,1,12
+v10_4repo_multimodule,jd/tenacity,87,22,0,65,16,58,21,9,46,32,57
+v10_4repo_multimodule,sdispater/tomlkit,80,4,0,76,18,76,28,19,21,4,63
+v10_4repo_subtotal,V10 Unseen 4-Repo Multi-Module Subtotal,272,38,0,234,55,227,105,86,124,80,189
+v10_4repo_bp_validated,V10 4-Repo Paired B->P Validated,159,13,0,146,35,146,73,69,67,38,114
+all20_v8base,All-20 Repos (V8 Core Baseline),1687,314,7,1366,348,1308,564,585,734,360,-1
+all20_74unif,All-20 Repos (Uniform-74 Controlled Click),1687,314,7,1366,348,1308,564,585,734,360,-1

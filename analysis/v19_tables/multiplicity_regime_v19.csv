@@ -1,0 +1,12 @@
+queue,selection_mode,max_candidates_per_patch,queue_candidates,distinct_patches,mean_candidates_per_patch,total_queue_sec,half_queue_budget_sec,shortest_cases,shortest_patches,five_tier_cases,five_tier_patches,one_pass_cases,one_pass_patches,round_robin_cases,round_robin_patches,strict_cases,strict_patches,one_pass_minus_rr_half_cases,one_pass_minus_shortest_half_patches,fixed180_shortest_cases,fixed180_shortest_patches,fixed180_one_pass_cases,fixed180_one_pass_patches,fixed180_round_robin_cases,fixed180_round_robin_patches,fixed180_one_pass_minus_rr_cases,fixed180_one_pass_minus_shortest_patches,pos_diff_1p_vs_shortest,pos_diff_rrcostrate_vs_shortest,pos_diff_1p_vs_rrshortest
+v10_bp_validated_146,earliest_cap_1,1,35,35,1.0,140.42298,70.21149,29,29,29,29,29,29,29,29,17,17,0,0,34,34,34,34,34,34,0,0,0,32,0
+v10_bp_validated_146,earliest_cap_2,2,68,35,1.94,276.96645,138.48323,57,29,57,29,33,33,33,33,29,19,0,4,61,32,53,34,53,34,0,2,66,63,0
+v10_bp_validated_146,earliest_cap_3,3,98,35,2.8,404.50457,202.25229,85,30,85,30,65,34,61,34,55,34,4,4,77,27,55,34,53,34,2,7,95,96,61
+v10_bp_validated_146,earliest_cap_4,4,123,35,3.51,521.63535,260.81768,109,31,109,31,90,34,65,34,62,34,25,3,83,23,54,34,53,34,1,11,119,120,85
+v10_bp_validated_146,earliest_cap_5,5,146,35,4.17,632.00984,316.00492,129,31,129,31,115,34,84,34,79,34,31,3,87,20,54,34,53,34,1,14,141,144,109
+v15_bp_validated_138,earliest_cap_1,1,35,35,1.0,97.1995,48.59975,27,27,27,27,27,27,27,27,19,19,0,0,34,34,34,34,34,34,0,0,0,17,0
+v15_bp_validated_138,earliest_cap_2,2,66,35,1.89,187.67599,93.838,52,28,52,30,33,33,33,33,33,21,0,5,64,35,64,35,64,35,0,0,64,63,0
+v15_bp_validated_138,earliest_cap_3,3,92,35,2.63,260.97193,130.48596,73,28,72,30,71,35,56,35,49,28,15,7,81,31,80,35,64,35,16,4,90,91,54
+v15_bp_validated_138,earliest_cap_4,4,116,35,3.31,318.12435,159.06217,92,27,92,31,90,35,61,35,59,32,29,8,96,28,94,35,64,35,30,7,114,116,78
+v15_bp_validated_138,earliest_cap_5,5,138,35,3.94,375.06524,187.53262,110,27,109,31,108,35,64,35,73,35,44,8,109,27,107,35,64,35,43,8,136,135,99
+v15_bp_validated_138,latest_lag_1,1,35,35,1.0,102.4327,51.21635,28,28,28,28,28,28,28,28,16,16,0,0,35,35,35,35,35,35,0,0,0,23,0

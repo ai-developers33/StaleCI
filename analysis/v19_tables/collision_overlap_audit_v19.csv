@@ -1,0 +1,7 @@
+added_case,repo,caller_module,caller_symbol,callee_module,callee_symbol,shares_callee_with_primary,shared_callee_primary_cases,new_failed_ids_added,max_overlap_primary_case,new_failed_ids_primary,max_shared_new_failed_ids,jaccard_at_max_overlap,shared_callee_distinct_id
+v13_disj_f2f_sqlparse_01,andialbrecht/sqlparse,sqlparse/engine/grouping.py,group_assignment,sqlparse/sql.py,TokenList.token_next_by,0,none,4,v10_p2f_sqlparse_01,9,0,0.0,none
+v13_disj_f2f_sqlparse_02,andialbrecht/sqlparse,sqlparse/engine/grouping.py,group_comparison,sqlparse/utils.py,imt,1,v10_p2f_sqlparse_03;v10_p2f_sqlparse_04;v11_f2f_sqlparse_03,76,v11_f2f_sqlparse_03,76,11,0.07801,sqlparse/utils.py::imt
+v13_disj_f2f_sqlparse_03,andialbrecht/sqlparse,sqlparse/engine/grouping.py,group_arrays,sqlparse/utils.py,imt,1,v10_p2f_sqlparse_03;v10_p2f_sqlparse_04;v11_f2f_sqlparse_03,7,v11_f2f_sqlparse_03,76,1,0.0122,sqlparse/utils.py::imt
+v13_disj_f2f_tomlkit_01,sdispater/tomlkit,tomlkit/api.py,key,tomlkit/items.py,DottedKey.__init__,0,none,5,v10_p2f_tomlkit_03,29,2,0.0625,none
+v13_disj_f2f_tomlkit_02,sdispater/tomlkit,tomlkit/api.py,value,tomlkit/parser.py,Parser.__init__,1,v10_p2f_tomlkit_01;v11_f2f_tomlkit_01,47,v11_f2f_tomlkit_01,590,6,0.00951,tomlkit/parser.py::Parser.__init__
+v13_disj_f2f_tomlkit_03,sdispater/tomlkit,tomlkit/api.py,key_value,tomlkit/parser.py,Parser.__init__,1,v10_p2f_tomlkit_01;v11_f2f_tomlkit_01,11,v11_f2f_tomlkit_01,590,4,0.0067,tomlkit/parser.py::Parser.__init__

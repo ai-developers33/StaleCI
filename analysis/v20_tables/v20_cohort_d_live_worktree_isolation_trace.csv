@@ -1,0 +1,11 @@
+iso_rank,row_id,repo,execution_mode,queue_entry_sec,alternating_start_sec,wait_before_start_sec,archived_job_cost_sec,alternating_finish_sec,completed_within_180s,live_worktree_wall_sec,apply_status,outcome,new_failure_count,final_disposition
+1,coll_cD_v20d_collision_ebooklib_02,aerkalov/ebooklib,archived_ledger_simulation,0.0,12.3364,12.3364,1.5752,13.9116,True,0.0,changed,new_failure,0,blocked_regression_in_isolation
+2,coll_cD_v20d_collision_ebooklib_01,aerkalov/ebooklib,archived_ledger_simulation,0.0,16.5103,16.5103,2.0665,18.5768,True,0.0,changed,new_failure,0,blocked_regression_in_isolation
+3,v20d_0196,niklasf/python-chess,archived_ledger_simulation,0.0,21.0871,21.0871,2.7812,23.8683,True,0.0,changed,recovery,0,cleared_from_isolation
+4,coll_cD_v20d_collision_boltons_01,mahmoud/boltons,archived_ledger_simulation,0.0,26.7686,26.7686,3.3908,30.1594,True,0.0,changed,new_failure,0,blocked_regression_in_isolation
+5,coll_cD_v20d_collision_python-chess_01,niklasf/python-chess,archived_ledger_simulation,0.0,33.0666,33.0666,3.7483,36.8149,True,0.0,changed,new_failure,0,blocked_regression_in_isolation
+6,coll_cD_v20d_collision_boltons_02,mahmoud/boltons,archived_ledger_simulation,0.0,39.7263,39.7263,3.5678,43.2941,True,0.0,changed,new_failure,0,blocked_regression_in_isolation
+7,coll_cD_v20d_collision_python-chess_02,niklasf/python-chess,archived_ledger_simulation,0.0,46.2722,46.2722,3.5295,49.8017,True,0.0,changed,new_failure,0,blocked_regression_in_isolation
+8,coll_cD_v20d_collision_pdfminer.six_01,pdfminer/pdfminer.six,archived_ledger_simulation,0.0,52.7292,52.7292,5.8222,58.5514,True,0.0,changed,new_failure,0,blocked_regression_in_isolation
+9,coll_cD_v20d_collision_pdfminer.six_02,pdfminer/pdfminer.six,archived_ledger_simulation,0.0,61.5249,61.5249,6.1174,67.6423,True,0.0,changed,new_failure,0,blocked_regression_in_isolation
+10,v20d_0199,niklasf/python-chess,archived_ledger_simulation,0.0,70.599,70.599,2.7612,73.3602,True,0.0,changed,recovery,0,cleared_from_isolation

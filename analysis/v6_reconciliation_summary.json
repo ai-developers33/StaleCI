@@ -1,0 +1,326 @@
+{
+  "elapsed_sec": 184.41,
+  "part_a_line_imports_and_tables": {
+    "line_imports_workloads": {
+      "seeded_stale_3006": {
+        "available_green": 1020,
+        "line_only_green": 1020,
+        "line_imports_green": 1020,
+        "hybrid_green": 1020,
+        "line_imports_balanced": 33.93,
+        "hybrid_balanced": 33.93,
+        "identical_decisions_with_hybrid": 3006
+      },
+      "quixbugs_216": {
+        "available_green": 180,
+        "line_only_green": 180,
+        "line_imports_green": 180,
+        "hybrid_green": 144,
+        "line_imports_balanced": 83.33,
+        "hybrid_balanced": 66.67
+      },
+      "stress_204": {
+        "available_green": 102,
+        "line_only_green": 71,
+        "line_imports_green": 41,
+        "hybrid_green": 41,
+        "identical_decisions_with_hybrid": 204,
+        "admitted_new_failures_both": 3
+      }
+    },
+    "post_trial_vs_hybrid_merge_savings": {
+      "post_trial_merges": 1290,
+      "hybrid_merges": 1020,
+      "fewer_merge_attempts": 270
+    },
+    "table4_pair2_file_vs_skip": {
+      "split_code": "transport_test",
+      "split_label": "Second Repository Pair (SchedCore + QueryVault, Retrospective Cross-Domain Split)",
+      "policy_code": "file",
+      "policy_label": "File-Overlap",
+      "n_opportunities": 648,
+      "available_green": 310,
+      "green": 252,
+      "retained_pct": 81.29,
+      "conflict": 0,
+      "new_failure": 9,
+      "unresolved": 50,
+      "redundant": 0,
+      "balanced": 34.18,
+      "conservative": 31.64,
+      "aggressive": 36.0,
+      "equal_red_wholesuite": 20.68,
+      "delta_vs_skip_est": 9.49,
+      "delta_sess18_ci_low": 6.21,
+      "delta_sess18_ci_high": 12.54,
+      "cluster_unit": "session",
+      "n_clusters": 18,
+      "rng_seed": 2027,
+      "n_resamples": 10000
+    }
+  },
+  "part_b_paired_60_diagnostic": {
+    "total_diagnostic_runs": 60,
+    "kept_separate_from_core_7115": true,
+    "tasks": 10,
+    "sessions": 3,
+    "distinct_patch_hashes": 12,
+    "unused_helper": {
+      "trials": 30,
+      "passed_after": 30,
+      "line_imports_admits": 0,
+      "symmetric_hybrid_admits": 30
+    },
+    "change_called_function": {
+      "trials": 30,
+      "passed_after": 0,
+      "new_failures": 3,
+      "unresolved": 27,
+      "line_imports_admits": 0,
+      "symmetric_hybrid_admits": 0
+    }
+  },
+  "part_c_incremental_latency": {
+    "skipped_doomed_trials_vs_line_only": 300,
+    "recorded_saved_merge_plus_test_sec": 15.317,
+    "breakeven_extra_ms_per_opportunity": 5.096,
+    "same_worker_6x_3006": {
+      "line_only_ms": {
+        "mean_ms": 11.8725,
+        "median_ms": 11.9123,
+        "p95_ms": 16.3422,
+        "total_sec": 35.689
+      },
+      "direct_imports_extra_ms": {
+        "mean_ms": 0.2169,
+        "median_ms": 0.1823,
+        "p95_ms": 0.3074,
+        "total_sec": 0.652
+      },
+      "direct_imports_shortcircuit_extra_ms": {
+        "mean_ms": 0.0966,
+        "median_ms": 0.0,
+        "p95_ms": 0.2769,
+        "total_sec": 0.29
+      },
+      "post_ast_uncond_extra_ms": {
+        "mean_ms": 19.0513,
+        "median_ms": 19.0286,
+        "p95_ms": 24.7996,
+        "total_sec": 57.268
+      },
+      "post_ast_shortcircuit_extra_ms": {
+        "mean_ms": 8.4162,
+        "median_ms": 0.0,
+        "p95_ms": 23.1942,
+        "total_sec": 25.299
+      },
+      "post_ast_cached_uncond_extra_ms": {
+        "mean_ms": 0.2158,
+        "median_ms": 0.0944,
+        "p95_ms": 0.395,
+        "total_sec": 0.649
+      },
+      "post_ast_cached_shortcircuit_extra_ms": {
+        "mean_ms": 0.0912,
+        "median_ms": 0.0,
+        "p95_ms": 0.2777,
+        "total_sec": 0.274
+      }
+    },
+    "net_saved_sec_direct_imports_shortcircuit": 15.027,
+    "net_saved_sec_post_ast_cached_shortcircuit": 15.043,
+    "net_saved_sec_post_ast_uncached_shortcircuit": -9.982
+  },
+  "part_d_oss_v6_and_row_reconciliation": {
+    "total_core_rows": 7115,
+    "executed_candidate_and_runner_rows": 7090,
+    "blocked_stage1_reconstruction_rows": 25,
+    "suite_breakdown": {
+      "3_agent_seeded_main": 3888,
+      "3_agent_stress": 204,
+      "3_agent_quixbugs": 216,
+      "controlled_54_session": 1728,
+      "noisy_boundary_probes": 514,
+      "multidefect_semantic_noncode": 96,
+      "pinned_oss_live_pytest": 181,
+      "runner_contention_12alloc": 288
+    },
+    "posthoc_input_checks": {
+      "seeded": 1440,
+      "quixbugs": 720,
+      "total": 2160
+    },
+    "multidefect_96_accounting": {
+      "total": 96,
+      "available_green": 56,
+      "available_new_failure": 40,
+      "artifact_aware_green_retained": 24,
+      "artifact_aware_benign_config_deferred": 32,
+      "artifact_aware_new_failures_admitted": 0
+    },
+    "oss_v6_policies_and_collections": {
+      "all": {
+        "verified_n": 155,
+        "verified_admit": {
+          "file": 67,
+          "line": 155,
+          "line_imports": 28,
+          "symmetric_hybrid": 88,
+          "strict": 28
+        },
+        "live_fixes_n": 45,
+        "live_fixes_admit": {
+          "file": 24,
+          "line": 45,
+          "line_imports": 3,
+          "symmetric_hybrid": 29,
+          "strict": 13
+        },
+        "collected_tests_median": 433,
+        "line_only_median_ms": 6.59,
+        "post_ast_uncond_extra_median_ms": 329.87,
+        "post_ast_cached_extra_median_ms": 17.11
+      },
+      "pallets/click": {
+        "verified_n": 74,
+        "verified_admit": {
+          "file": 30,
+          "line": 74,
+          "line_imports": 7,
+          "symmetric_hybrid": 45,
+          "strict": 10
+        },
+        "live_fixes_n": 35,
+        "live_fixes_admit": {
+          "file": 14,
+          "line": 35,
+          "line_imports": 2,
+          "symmetric_hybrid": 24,
+          "strict": 9
+        },
+        "collected_tests_median": 535,
+        "line_only_median_ms": 7.61,
+        "post_ast_uncond_extra_median_ms": 448.45,
+        "post_ast_cached_extra_median_ms": 21.19
+      },
+      "psf/requests": {
+        "verified_n": 55,
+        "verified_admit": {
+          "file": 30,
+          "line": 55,
+          "line_imports": 14,
+          "symmetric_hybrid": 34,
+          "strict": 15
+        },
+        "live_fixes_n": 10,
+        "live_fixes_admit": {
+          "file": 10,
+          "line": 10,
+          "line_imports": 1,
+          "symmetric_hybrid": 5,
+          "strict": 4
+        },
+        "collected_tests_median": 263,
+        "line_only_median_ms": 5.03,
+        "post_ast_uncond_extra_median_ms": 232.79,
+        "post_ast_cached_extra_median_ms": 10.01
+      },
+      "pallets/flask": {
+        "verified_n": 26,
+        "verified_admit": {
+          "file": 7,
+          "line": 26,
+          "line_imports": 7,
+          "symmetric_hybrid": 9,
+          "strict": 3
+        },
+        "live_fixes_n": 0,
+        "live_fixes_admit": {
+          "file": 0,
+          "line": 0,
+          "line_imports": 0,
+          "symmetric_hybrid": 0,
+          "strict": 0
+        },
+        "collected_tests_median": 433,
+        "line_only_median_ms": 6.81,
+        "post_ast_uncond_extra_median_ms": 302.47,
+        "post_ast_cached_extra_median_ms": 21.57
+      }
+    }
+  },
+  "part_e_untouched_holdout": {
+    "freeze_metadata": {
+      "freeze_date_utc": "2026-12-26",
+      "gate_py_sha256": "55e9919a24c2be3efd648b44571135bd344c789cdc783ac944143ae090e8a14a",
+      "frozen_policies_v6_py_sha256": "e20b1e888842955a334f86965f8c54de6673933a11853b1d113800666577b42b",
+      "frozen_protocol_md_sha256": "66b85cb44a521963878ddfa35d12acc02b80e321d14b92779d991af2601314c0"
+    },
+    "kept_separate_from_core_7115": true,
+    "untouched_historical_triples": {
+      "total_pairs": 24,
+      "unique_patches": 8,
+      "pinned_blobs_archived": 44,
+      "reconstruction_blocked": 8,
+      "verified_reconstructions": 16,
+      "candidate_conflicts_on_verified": 0,
+      "verified_admit": {
+        "file": 5,
+        "line": 16,
+        "line_imports": 10,
+        "symmetric_hybrid": 3,
+        "strict": 2
+      },
+      "live_fixes_n": 7,
+      "live_fixes_admit": {
+        "file": 5,
+        "line": 7,
+        "line_imports": 6,
+        "symmetric_hybrid": 1,
+        "strict": 1
+      },
+      "per_repo": {
+        "pallets/itsdangerous": {
+          "pairs": 3,
+          "blocked": 3,
+          "verified": 0,
+          "verified_file": 0,
+          "verified_line_imports": 0,
+          "verified_sym_hybrid": 0,
+          "live_fixes": 0,
+          "live_fixes_file": 0,
+          "live_fixes_line_imports": 0,
+          "live_fixes_sym_hybrid": 0
+        },
+        "pallets-eco/blinker": {
+          "pairs": 21,
+          "blocked": 5,
+          "verified": 16,
+          "verified_file": 5,
+          "verified_line_imports": 10,
+          "verified_sym_hybrid": 3,
+          "live_fixes": 7,
+          "live_fixes_file": 5,
+          "live_fixes_line_imports": 6,
+          "live_fixes_sym_hybrid": 1
+        }
+      }
+    },
+    "untouched_paired_imported_edits": {
+      "total_trials": 4,
+      "unused_helper": {
+        "trials": 2,
+        "passed_after": 2,
+        "line_imports_admits": 0,
+        "symmetric_hybrid_admits": 2
+      },
+      "change_called_function": {
+        "trials": 2,
+        "passed_after": 0,
+        "line_imports_admits": 0,
+        "symmetric_hybrid_admits": 0
+      }
+    }
+  }
+}

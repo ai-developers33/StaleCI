@@ -1,0 +1,7 @@
+repo,triples,rebuilt,exact_replays,distinct_pre_trees,distinct_final_trees,comparable_replays,excluded_replays,excl_timeout,excl_both_exit_2,excl_other_empty,excl_exit_2_to_0,excl_id_or_skip_changed,verified_recoveries,recovery_patches,pass_to_pass,unresolved,new_failures,bp_validated_rows,bp_validated_patches,median_base_s,median_post_s,exact_direct_imports,exact_sym_hybrid,exact_v18_selective,exact_v19_ctor_leaf,exact_line_only,fixes_direct_imports,fixes_sym_hybrid,fixes_v18_selective,fixes_v19_ctor_leaf,fixes_line_only
+Kozea/cssselect2,20,16,16,16,12,15,1,0,1,0,0,0,10,2,5,0,0,10,2,0.92,1.1,11,15,15,15,16,7,10,10,10,10
+pyparsing/pyparsing,70,60,60,60,20,51,9,9,0,0,0,0,39,10,9,3,0,41,10,10.68,10.54,19,38,43,43,60,17,28,32,32,39
+pytoolz/toolz,72,59,59,59,46,41,18,0,16,0,0,2,10,2,9,22,0,10,2,0.76,0.75,25,35,39,39,54,9,10,10,10,10
+Textualize/rich,72,67,67,67,35,62,5,5,0,0,0,0,44,9,18,0,0,44,9,5.09,5.11,34,48,49,60,67,20,31,32,38,44
+V18 Fresh Cohort B Subtotal,234,202,202,202,113,169,33,14,17,0,0,2,103,23,41,25,0,105,23,5.03,5.03,89,136,146,157,197,53,79,84,90,103
+V18 Cohort B Paired B->P Validated,105,105,105,105,64,105,0,0,0,0,0,0,103,23,0,2,0,105,23,5.1,5.15,53,79,84,90,105,53,79,84,90,103

@@ -1,0 +1,24 @@
+test_audit (test_suite.TestLedgerFlow.test_audit) ... ok
+test_exporter (test_suite.TestLedgerFlow.test_exporter) ... FAIL
+test_fee (test_suite.TestLedgerFlow.test_fee) ... ok
+test_reconciler (test_suite.TestLedgerFlow.test_reconciler) ... ok
+test_tax (test_suite.TestLedgerFlow.test_tax) ... ok
+test_validator (test_suite.TestLedgerFlow.test_validator) ... ok
+
+======================================================================
+FAIL: test_exporter (test_suite.TestLedgerFlow.test_exporter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 28, in test_exporter
+    self.assertEqual(export_csv_row('T1', 1250), 'T1,12.50')
+AssertionError: 'T1;12.50' != 'T1,12.50'
+- T1;12.50
+?   ^
++ T1,12.50
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)

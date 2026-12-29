@@ -1,0 +1,7 @@
+repo,triples,rebuilt,exact_replays,distinct_pre_trees,distinct_final_trees,comparable_replays,excluded_replays,excl_timeout,excl_both_exit_2,excl_other_empty,excl_exit_2_to_0,excl_id_or_skip_changed,verified_recoveries,recovery_patches,pass_to_pass,unresolved,new_failures,bp_validated_rows,bp_validated_patches,median_base_s,median_post_s,exact_direct_imports,exact_sym_hybrid,exact_v18_selective,exact_v19_ctor_leaf,exact_line_only,fixes_direct_imports,fixes_sym_hybrid,fixes_v18_selective,fixes_v19_ctor_leaf,fixes_line_only
+pypa/packaging,73,67,67,67,38,62,5,0,0,0,5,0,43,9,19,0,0,43,9,15.33,15.26,40,43,48,60,65,26,24,29,41,41
+python-hyper/rfc3986,72,50,50,50,31,50,0,0,0,0,0,0,43,11,7,0,0,43,11,2.47,2.43,34,26,42,42,50,32,23,39,39,43
+python-hyper/wsproto,75,45,45,45,37,45,0,0,0,0,0,0,10,2,9,26,0,10,2,0.6,0.6,17,18,21,21,44,1,0,1,1,10
+theskumar/python-dotenv,68,60,60,60,29,53,7,0,7,0,0,0,29,6,24,0,0,29,6,0.72,0.72,21,48,51,51,58,16,25,28,28,29
+V19 Brand-New Cohort C Subtotal,288,222,222,222,135,210,12,0,7,0,5,0,125,28,59,26,0,125,28,1.82,1.89,112,135,162,174,217,75,72,97,109,123
+V19 Cohort C Paired B->P Validated,125,125,125,125,86,125,0,0,0,0,0,0,125,28,0,0,0,125,28,2.47,2.43,75,72,97,109,123,75,72,97,109,123

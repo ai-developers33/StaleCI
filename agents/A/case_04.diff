@@ -1,0 +1,13 @@
+diff --git a/retry.py b/retry.py
+index e47c3f4..02919ab 100644
+--- a/retry.py
++++ b/retry.py
+@@ -3,7 +3,7 @@ from breaker import should_trip
+ def can_retry(status: int, failures: int, threshold: int = 5) -> bool:
+     if should_trip(failures, threshold):
+         return False
+-    return status in {502, 504}
++    return status in {502, 503, 504}
+ 
+ def max_attempts(idempotent: bool) -> int:
+     return 3 if idempotent else 1

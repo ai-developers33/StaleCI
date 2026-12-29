@@ -1,0 +1,14 @@
+diff --git a/solution.py b/solution.py
+index b48db47..b4f4469 100644
+--- a/solution.py
++++ b/solution.py
+@@ -14,8 +14,8 @@ def rpn_eval(tokens):
+         if isinstance(token, float):
+             stack.append(token)
+         else:
+-            a = stack.pop()
+             b = stack.pop()
++            a = stack.pop()
+             stack.append(
+                 op(token, a, b)
+             )

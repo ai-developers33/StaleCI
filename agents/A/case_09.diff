@@ -1,0 +1,13 @@
+diff --git a/eviction.py b/eviction.py
+index b6a9a2e..a3053ca 100644
+--- a/eviction.py
++++ b/eviction.py
+@@ -1,7 +1,7 @@
+ def select_victims(keys: list, cap: int) -> list:
+     if len(keys) <= cap:
+         return []
+-    return keys[:len(keys) - cap + 1]
++    return keys[:len(keys) - cap]
+ 
+ def needs_eviction(count: int, cap: int) -> bool:
+     return count > cap

@@ -1,0 +1,19 @@
+test_audit (test_suite.TestLedgerFlow.test_audit) ... FAIL
+test_exporter (test_suite.TestLedgerFlow.test_exporter) ... ok
+test_fee (test_suite.TestLedgerFlow.test_fee) ... ok
+test_reconciler (test_suite.TestLedgerFlow.test_reconciler) ... ok
+test_tax (test_suite.TestLedgerFlow.test_tax) ... ok
+test_validator (test_suite.TestLedgerFlow.test_validator) ... ok
+
+======================================================================
+FAIL: test_audit (test_suite.TestLedgerFlow.test_audit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 26, in test_audit
+    self.assertEqual(summarize_entries([e1, e2]), 500)
+AssertionError: 490 != 500
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+FAILED (failures=1)

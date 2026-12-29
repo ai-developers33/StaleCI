@@ -1,0 +1,13 @@
+diff --git a/cache.py b/cache.py
+index d06ff03..5bdafd3 100644
+--- a/cache.py
++++ b/cache.py
+@@ -1,7 +1,7 @@
+ from codec import encode_key
+ 
+ def cache_get(store: dict, ns: str, key: str, default=None):
+-    return store.get(key, default)
++    return store.get(encode_key(ns, key), default)
+ 
+ def cache_size(store: dict) -> int:
+     return len(store)

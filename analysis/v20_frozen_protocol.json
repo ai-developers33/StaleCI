@@ -1,0 +1,158 @@
+{
+  "budgets": {
+    "appendix_seconds": [
+      30,
+      480
+    ],
+    "main_seconds": [
+      60,
+      120,
+      180,
+      300
+    ],
+    "proportional_sensitivity": "Half of the common eligible recorded test workload. Retrospective only.",
+    "threshold_sensitivity_seconds": [
+      179,
+      180,
+      181
+    ]
+  },
+  "design": {
+    "development": "Original 20 packages only (Core-3, Seen-9, V9-4, V10-4)",
+    "eligibility_rule": "First 4 repositories in ordered_candidate_ids with >=3 non-test non-__init__ .py modules, HEAD hermetic pytest exit==0 in <=18s with >=15 executed tests and 0 setup/collection errors (allowing --ignore only on test files failing HEAD --collect-only due to uninstalled optional third-party modules), and >=1 paired B->P base-validated repair within the 80 most recent non-merge commits. Sparse results retained.",
+    "new_cohort_name": "D",
+    "new_cohort_requested": 4,
+    "objective_exclusions_and_replacement_order": "Evaluate ordered_candidate_ids 1..8 strictly sequentially; replace an earlier candidate with the next reserve only on clone failure, <3 non-init modules, HEAD preflight failure/timeout, or 0 B->P base-validated commits in the 80-commit window.",
+    "ordered_candidate_ids": [
+      "grantjenks/python-sortedcontainers",
+      "mahmoud/boltons",
+      "python-humanize/humanize",
+      "rthalley/dnspython",
+      "tartley/colorama",
+      "gsnedders/python-webencodings",
+      "jquast/wcwidth",
+      "pygments/pygments",
+      "PyCQA/pyflakes",
+      "lark-parser/lark",
+      "mozillazg/python-pinyin",
+      "pallets/werkzeug",
+      "pdfminer/pdfminer.six",
+      "py-pdf/pypdf",
+      "tobymao/sqlglot",
+      "tqdm/tqdm",
+      "aerkalov/ebooklib",
+      "annotated-types/annotated-types",
+      "hukkin/tomli-w",
+      "niklasf/python-chess",
+      "python-validators/validators",
+      "tkem/cachetools"
+    ],
+    "per_project_candidate_limits": "Up to 80 recent non-merge commits scanned, max 10 candidate patches per project, max 5 lags per patch (up to 50 triples/project).",
+    "previously_examined": "A (4 pkgs), B (4 pkgs), and C (4 pkgs). All 32 V6-V19 packages treated as historical for V20.",
+    "prospective_collision_and_matched_control_rule": "Enumerate cross-module 1-hop edges (ctor_init[:6] + non_ctor[:18]) deterministically blind to gate predictions; keep first <=2 edges per project where B->P is a verified base recovery, constructing both a failing-tip callee collision arm (H_coll -> new_failure) and a matched harmless sibling-edit control arm on the same (B,P) and callee_module (H_benign -> recovery).",
+    "selection_frame": "Multi-module pure-Python open-source GitHub repositories with pytest/unittest suites runnable hermetically offline without external databases, absent from all 32 V6-V19 packages and forks.",
+    "source_revision_rule": "HEAD at clone time plus up to 10 most recent package-modifying non-merge commits (fix-keyword or test-coedited commits prioritized deterministically) replayed across lags k=1..5 toward HEAD.",
+    "test_commands_and_timeout": "python -B -m pytest -c /dev/null -p no:anyio -W ignore --tb=short --junitxml=<path> <test_rel>, PAGER=cat, TERM=dumb, PYTHONDONTWRITEBYTECODE=1, per-run timeout 22s (HEAD preflight 18s)."
+  },
+  "design_constants": {
+    "base_time_floor_sec": 0.05,
+    "coverage_share": 0.5,
+    "coverage_share_justification": "Dev-20 204-row check (v20_dev20_coverage_fractions.csv): at 60s, shares 0.25/0.50/0.75/1.00 yield 30(11p), 31(20p), 32(26p), 29(29p); at 120s, 60(20p), 59(32p), 54(40p), 45(43p). Retained original 0.50 share prior to Cohort D.",
+    "lag_discount": "1 / (1 + 0.03 * max(0,k - 1))",
+    "machine_and_environment": {
+      "git": "git version 2.39.5",
+      "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+      "python": "3.11.2"
+    },
+    "predeclared_seed_policy": "Fastest eligible lag per (repo, patch) ordered by (d_base, lag, row_id); always admit >=1 seed when queue is non-empty, then admit subsequent seeds while cumulative predicted d_base <= 0.50 * budget_sec.",
+    "prior_cutoff_seconds": 180,
+    "queue_isolation_rule": "Single serial worker alternating 1 mainline job and 1 isolated job, starting with mainline and draining the remaining queue when either empties. Isolated passes reported separately from mainline recoveries.",
+    "ranking_tie_breaks": "Ascending (predicted_base_sec, lag_k, row_id) for Shortest-First and Round-1 seed selection; (-round(score, 8), tier_or_risk, lag_k, row_id) for weighted cost-rate arms.",
+    "screening_schedule_and_cache_order": "5 paired repetitions per policy with randomized policy order per repetition (seed 20261228), separate cold-cache (AST LRU cleared) and warm-cache runs on an otherwise idle single worker.",
+    "time_units": "0.01 ms integer ticks for policy replay. Keep raw timer values.",
+    "timeout_and_job_overrun_rule": "Causal total-cost mode starts the next job whenever remaining budget > 0; if merge + post-test runtime exceeds remaining budget, charge remaining budget to runner_used_sec, mark in_flight_at_deadline=1, and award 0 post-deadline completion credit.",
+    "timing_repeats": 5,
+    "two_tier_weights": [
+      1.0,
+      0.65
+    ],
+    "utility_and_sensitivity_weights": "Reference balanced utility: +1.00 * recovery - 2.00 * new_failure - 0.75 * conflict - 0.25 * other_completed_retest (0 on unused capacity). Vary w_new over {0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0}. Early-stop internal spillover rule (+2.00 new_failure, +0.65 other non-recovery, mean > 0.50 after >=4 spillover trials) kept separate from evaluation utility."
+  },
+  "freeze": {
+    "amendment_log": [
+      {
+        "prior_analysis_sha256": "22386c71393cb189180f0034aadf918d135c429de08de6fca8ccce50f7a1b6b4",
+        "reason": "Technical bugfix before any Cohort D outcomes were written: renamed JUnitXML dict key `total_testcases` -> `total_xml_cases` required by `frozen_adaptive_v9.assess_section_3_1` and added disk tree-run caching. `frozen_v20_policies.py` and `ordered_sample_sha256` unchanged.",
+        "updated_analysis_sha256": "9fd52af8b85be6b2ab58659f2c05be88c3b0340380b962aedf9b3052734372ea",
+        "utc": "2026-12-28T22:25:12Z"
+      },
+      {
+        "prior_analysis_sha256": "9fd52af8b85be6b2ab58659f2c05be88c3b0340380b962aedf9b3052734372ea",
+        "reason": "Reserve-list extension (#9..#16 alphabetical pure-Python packages) after initial 8-repo list yielded 1/4 eligible projects (mahmoud/boltons; 5 failed hermetic HEAD preflight without plugins/network and 2 had 0 B->P repairs in 10 commits). Appended prior to cloning or inspecting #9..#16; all #1..#8 attempts and mahmoud/boltons preserved verbatim; frozen_v20_policies.py unchanged.",
+        "updated_analysis_sha256": "48b6e6cd3df2d7ec8c6d3ab8f89b1d2922af90a59b05e836ee047a4872c02701",
+        "updated_ordered_sample_sha256": "9615a44fd33554757242e4e27e6f49c8adcba32293bcaf13ec5b75a96ef78634",
+        "utc": "2026-12-28T22:36:28Z"
+      },
+      {
+        "prior_analysis_sha256": "48b6e6cd3df2d7ec8c6d3ab8f89b1d2922af90a59b05e836ee047a4872c02701",
+        "reason": "Second alphabetical reserve extension (#17..#22) after #9..#16 yielded 1 additional eligible project (pdfminer/pdfminer.six, bringing total to 2/4). Appended prior to cloning or inspecting #17..#22; frozen_v20_policies.py unchanged.",
+        "updated_analysis_sha256": "0e8aa2d3f696ab7a99dead6014876314ca80632eb17399c418b0740d38b7a4be",
+        "updated_ordered_sample_sha256": "aecac343d79993fbe4deeeb8ca71e6a5a3b328793702d0a4685d4aacc624d051",
+        "utc": "2026-12-28T22:50:21Z"
+      }
+    ],
+    "analysis_sha256": "0e8aa2d3f696ab7a99dead6014876314ca80632eb17399c418b0740d38b7a4be",
+    "commit": "588f78d41ccc78a7521d57d1898455a75863a97a",
+    "external_time_evidence_if_available": "Local Git commit timestamped 2026-12-28T22:15:06Z prior to executing v20_collect_cohort_d.py (no third-party web pre-registration registry entry).",
+    "ordered_sample_sha256": "aecac343d79993fbe4deeeb8ca71e6a5a3b328793702d0a4685d4aacc624d051",
+    "policy_sha256": "5c094e89c9300a5b6d2bdebdd318dcdfb26ee5c1fb68bde37b45e47a2358ee64",
+    "prior_frozen_digests": {
+      "frozen_adaptive_v10.py": "0c2e55535e3511af3f57901237df270de4d7a4f8d05b925096e3ee57a3998bb1",
+      "frozen_adaptive_v9.py": "095397382cf28342ed8da979be94056b093fe703680c76df98e019e3dcd8110d",
+      "frozen_policies_v6.py": "e20b1e888842955a334f86965f8c54de6673933a11853b1d113800666577b42b",
+      "frozen_v15_onepass_holdout.py": "b007b6cb2d52e4c397eb395fd80696f6419dbc55964182a9080a938397d195f3",
+      "frozen_v18_policies.py": "10e17529894c353d5d10b44179dd4b284398efd599e1eeca7dfec4eb8dddae4c",
+      "frozen_v19_policies.py": "7b1bdd7fea57b4a0486002ffb78e83f004c5d253f95c9f15bfcc06a1343d3a53",
+      "gate.py": "55e9919a24c2be3efd648b44571135bd344c789cdc783ac944143ae090e8a14a"
+    },
+    "runner_sha256": "62e3af46ceaaba2f162800cf6b63b1b189fbb8c042ec37ec1d9d8635132a8b81",
+    "utc": "2026-12-28T22:15:06Z"
+  },
+  "inference": {
+    "draws": 10000,
+    "interval": "paired percentile 95% conditional on repositories",
+    "missing_data_plan": "Never count missing or unexecuted collisions as blocked regressions; report exact re-executions, exact-commit temp-path-explained re-executions, and unavailable cases under separate denominators.",
+    "new_comparisons": "resample patch groups within repository, same resampled inputs per policy, rerun scheduling each draw",
+    "primary_family": "One prespecified policy contrast at one budget. All others secondary or exploratory.",
+    "seed": 61026,
+    "stress_units": "resample unique source case groups only if defensible. Keep repeated copies together. Prefer descriptive paired counts for small suites.",
+    "unit": "repository and patch, grouped with all branch states"
+  },
+  "purpose": "Suggested analysis plan. All V19 data are already seen for V20.",
+  "question": "Under fixed runner time, can one pass cover more patches, and which dependencies justify separate validation?",
+  "secondary": [
+    "Retention and safety of the updated screen vs V19, symmetric hybrid and direct import variants",
+    "Risk weights vs duration and lag under identical first-pass conditions",
+    "Gated vs ungated adaptive scheduling with measured charges",
+    "Fresh constructed cases evaluated separately from historical developer changes"
+  ],
+  "status": "FROZEN_BEFORE_COHORT_D_COLLECTION",
+  "suggested_primary": {
+    "always_report_alongside": [
+      "successful replay difference",
+      "admitted regressions",
+      "completed jobs",
+      "uncompleted jobs",
+      "runner time"
+    ],
+    "budget_seconds": 180,
+    "cohort": "D only, if available",
+    "gate": "same line and configuration screen on both arms",
+    "measure": "Difference in distinct patches with at least one successful mainline retest within the budget",
+    "policies": [
+      "queue_scaled_one_pass_with_half_budget_for_distinct_patch_seeds",
+      "shortest_first"
+    ],
+    "queue": "Base-validated, line and configuration eligible at decision time. Include all subsequent outcomes."
+  }
+}

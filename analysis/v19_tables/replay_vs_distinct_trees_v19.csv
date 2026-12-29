@@ -1,0 +1,20 @@
+cohort_id,cohort_label,triples,triple_patches,exact_tree_replays,exact_patches,distinct_pre_patch_trees,distinct_final_trees,distinct_tree_pairs,recovery_replays,recovery_patches,recovery_distinct_pre_trees,recovery_distinct_final_trees
+core_3repo,Core 3 (Click PAGER=cat),181,63,155,56,155,75,155,49,18,49,36
+click_all74_subset,Click All-74 Subset,87,30,74,26,74,31,74,39,14,39,26
+seen_9repo,Seen 9-Repo Replay,899,189,719,173,717,344,717,401,99,400,204
+v9_4repo,V9 4-Repo Replay,335,73,258,64,258,139,258,67,19,67,42
+v9_bp_validated_59,V9 Paired B->P Validated (59),59,16,58,16,58,42,58,55,16,55,40
+v10_4repo_multimodule,V10 4-Repo Multi-Module,272,60,234,55,234,100,234,147,35,147,58
+v10_bp_validated_146,V10 Paired B->P Validated (146),146,35,146,35,146,57,146,144,34,144,55
+all_20_packages,All-20 Packages Subtotal,1687,385,1366,348,1364,658,1364,664,171,663,340
+v15_unseen_4repo,V15 Unseen 4-Repo Holdout,245,56,198,51,198,96,198,137,35,137,79
+v15_bp_validated_138,V15 Paired B->P Validated (138),138,35,138,35,138,80,138,137,35,137,79
+all_24_packages,All-24 Packages Total,1932,441,1564,399,1562,754,1562,801,206,800,419
+v18_fresh_unseen_4repo,V18 Fresh Unseen Cohort B (4-Repo),234,49,202,47,202,113,202,103,23,103,63
+v18_bp_validated_105,V18 Cohort B Paired B->P Validated (105),105,23,105,23,105,64,105,103,23,103,63
+v19_fresh_unseen_4repo,V19 Brand-New Cohort C (4-Repo),288,60,222,53,222,135,222,125,28,125,86
+v19_bp_validated_125,V19 Cohort C Paired B->P Validated (125),125,28,125,28,125,86,125,125,28,125,86
+fresh_unseen_8repo_bc,Fresh Unseen 8-Repo Holdout (Cohort B+C),522,109,424,100,424,248,424,228,51,228,149
+pooled_unseen_12repo_abc,Total Unseen 12-Repo Holdout (Cohort A+B+C),767,165,622,151,622,344,622,365,86,365,228
+all_28_packages,Prior 28 Packages Total (V6-V18),2166,490,1766,446,1764,867,1764,904,229,903,482
+all_32_packages,All-32 Packages Total,2454,550,1988,499,1986,1002,1986,1029,257,1028,568

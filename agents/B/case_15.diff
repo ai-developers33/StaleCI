@@ -1,0 +1,13 @@
+diff --git a/solution.py b/solution.py
+index 882bacb..fd2beea 100644
+--- a/solution.py
++++ b/solution.py
+@@ -7,7 +7,7 @@ def get_factors(n):
+         if n % i == 0:
+             return [i] + get_factors(n // i)
+ 
+-    return []
++    return [n]
+ 
+ 
+ """

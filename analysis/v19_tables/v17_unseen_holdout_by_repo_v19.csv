@@ -1,0 +1,7 @@
+repo,triples,blocked,exact_replays,exact_patches,distinct_pre_trees,distinct_final_trees,replays_line,replays_file,replays_imports,replays_hybrid,replays_strict,bp_validated_replays,bp_validated_patches,verified_recoveries,bp_recoveries,new_failures,median_base_s,median_post_s
+Kozea/tinycss2,46,17,29,9,29,26,29,18,15,20,19,28,8,27,27,0,0.57,0.57
+Python-Markdown/markdown,65,6,59,15,59,16,59,45,43,38,18,41,10,41,41,0,6.05,6.09
+executablebooks/markdown-it-py,65,0,65,15,65,18,65,55,61,51,18,45,10,45,45,0,1.12,1.15
+python-hyper/h11,69,24,45,12,45,36,45,28,32,38,30,24,7,24,24,0,0.45,0.43
+V15 Unseen 4-Repo Subtotal,245,47,198,51,198,96,198,146,151,147,85,138,35,137,137,0,1.11,1.15
+V15 Paired B->P Validated,138,0,138,35,138,80,138,110,101,106,55,138,35,137,137,0,1.12,1.15

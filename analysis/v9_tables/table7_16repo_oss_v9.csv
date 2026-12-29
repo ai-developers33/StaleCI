@@ -1,0 +1,17 @@
+panel,repo,triples,blocked_or_empty,nonmatching_or_noop,exact_trees,trees_patches,trees_line,trees_file,trees_imports,trees_hybrid,trees_strict,trees_method_exp,comparable_tests,excluded_tests,pass_both,unresolved,new_failure,verified_fixes,fixes_patches,fixes_line,fixes_file,fixes_imports,fixes_hybrid,fixes_strict,fixes_method_exp
+core_3repo,pallets/click,87,12,1,74,26,74,30,7,45,10,0,71,3,18,9,16,28,13,28,12,0,21,7,0
+core_3repo,psf/requests,61,6,0,55,20,55,30,14,34,15,0,55,0,45,0,0,10,4,10,10,1,5,4,0
+core_3repo,pallets/flask,33,7,0,26,10,26,7,7,9,3,0,10,16,10,0,0,0,0,0,0,0,0,0,0
+seen_9repo,pallets/jinja,136,17,0,119,27,119,82,58,98,38,119,49,70,5,13,0,31,7,31,22,21,31,15,31
+seen_9repo,marshmallow-code/marshmallow,132,17,0,115,26,115,62,48,69,20,84,115,0,40,0,0,75,18,75,38,32,41,10,55
+seen_9repo,pytest-dev/pluggy,135,33,0,102,26,100,21,37,37,15,72,79,23,4,0,0,75,20,74,17,24,21,8,54
+seen_9repo,jpadilla/pyjwt,132,27,0,105,22,105,67,57,55,29,84,105,0,30,0,0,75,16,75,49,38,34,25,57
+seen_9repo,kjd/idna,135,37,1,97,25,92,44,43,57,45,58,95,2,51,0,0,44,13,43,17,20,23,20,23
+seen_9repo,jawah/charset_normalizer,78,0,4,74,17,69,34,24,33,25,47,74,0,19,0,0,55,12,50,31,19,25,23,39
+seen_9repo,hukkin/tomli,61,10,0,51,13,47,13,23,33,23,33,51,0,17,0,0,34,9,32,13,14,25,17,25
+seen_9repo,pallets-eco/blinker,45,15,0,30,9,30,6,15,4,3,21,30,0,18,0,0,12,4,12,6,10,2,2,12
+seen_9repo,pallets/itsdangerous,45,19,0,26,8,22,14,8,13,5,14,2,24,2,0,0,0,0,0,0,0,0,0,0
+unseen_4repo_v9,jmespath/jmespath.py,110,19,0,91,22,91,42,27,48,11,81,7,84,0,3,0,4,1,4,4,0,4,0,4
+unseen_4repo_v9,astanin/python-tabulate,108,22,0,86,19,76,0,76,44,17,44,86,0,43,7,0,36,9,35,0,35,23,10,23
+unseen_4repo_v9,keleshev/schema,91,31,0,60,15,39,0,39,10,0,20,22,38,11,0,0,11,3,11,0,11,2,0,5
+unseen_4repo_v9,more-itertools/more-itertools,26,4,1,21,8,21,7,16,21,21,21,19,2,3,0,0,16,6,16,7,11,16,16,16

@@ -1,0 +1,15 @@
+diff --git a/tax.py b/tax.py
+index 0e2535e..8ee5e51 100644
+--- a/tax.py
++++ b/tax.py
+@@ -1,8 +1,8 @@
+ from rounding import round_cents
+ 
+ def compute_tax(amount: float, pct: float = 0.08) -> int:
+-    if amount < 0:
+-        return -1
++    if amount <= 0:
++        return 0
+     return round_cents(amount * pct)
+ 
+ def is_tax_exempt(code: str) -> bool:

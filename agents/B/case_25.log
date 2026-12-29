@@ -1,0 +1,26 @@
+test_auth (test_suite.TestRouteMesh.test_auth) ... ok
+test_breaker (test_suite.TestRouteMesh.test_breaker) ... ok
+test_metrics (test_suite.TestRouteMesh.test_metrics) ... ok
+test_ratelimit (test_suite.TestRouteMesh.test_ratelimit) ... FAIL
+test_retry (test_suite.TestRouteMesh.test_retry) ... ok
+test_router (test_suite.TestRouteMesh.test_router) ... ok
+
+======================================================================
+FAIL: test_ratelimit (test_suite.TestRouteMesh.test_ratelimit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 13, in test_ratelimit
+    self.assertEqual(allow_request(1, 1), (True, 0))
+AssertionError: Tuples differ: (False, 1) != (True, 0)
+
+First differing element 0:
+False
+True
+
+- (False, 1)
++ (True, 0)
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)

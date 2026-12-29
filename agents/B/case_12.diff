@@ -1,0 +1,13 @@
+diff --git a/dispatch.py b/dispatch.py
+index 058e65f..baa141d 100644
+--- a/dispatch.py
++++ b/dispatch.py
+@@ -2,7 +2,7 @@ from quota import fits_quota
+ from priority import effective_priority
+ 
+ def select_batch(jobs: list, used: int, limit: int) -> list:
+-    ranked = sorted(jobs, key=lambda j: effective_priority(j['prio'], j['wait']))
++    ranked = sorted(jobs, key=lambda j: effective_priority(j['prio'], j['wait']), reverse=True)
+     chosen, cur = [], used
+     for j in ranked:
+         if fits_quota(cur, j['cpu'], limit):

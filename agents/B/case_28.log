@@ -1,0 +1,92 @@
+test_00 (test_suite.Cases.test_00) ... ok
+test_01 (test_suite.Cases.test_01) ... ok
+test_02 (test_suite.Cases.test_02) ... ok
+test_03 (test_suite.Cases.test_03) ... FAIL
+test_04 (test_suite.Cases.test_04) ... FAIL
+test_05 (test_suite.Cases.test_05) ... FAIL
+test_06 (test_suite.Cases.test_06) ... FAIL
+test_07 (test_suite.Cases.test_07) ... FAIL
+test_08 (test_suite.Cases.test_08) ... FAIL
+test_09 (test_suite.Cases.test_09) ... FAIL
+
+======================================================================
+FAIL: test_03 (test_suite.Cases.test_03)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 12, in test_03
+    self.assertEqual(to_base(*[31, 16]), '1F')
+AssertionError: 'F1' != '1F'
+- F1
++ 1F
+
+
+======================================================================
+FAIL: test_04 (test_suite.Cases.test_04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 14, in test_04
+    self.assertEqual(to_base(*[41, 2]), '101001')
+AssertionError: '100101' != '101001'
+- 100101
++ 101001
+
+
+======================================================================
+FAIL: test_05 (test_suite.Cases.test_05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 16, in test_05
+    self.assertEqual(to_base(*[44, 5]), '134')
+AssertionError: '431' != '134'
+- 431
++ 134
+
+
+======================================================================
+FAIL: test_06 (test_suite.Cases.test_06)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 18, in test_06
+    self.assertEqual(to_base(*[27, 23]), '14')
+AssertionError: '41' != '14'
+- 41
++ 14
+
+
+======================================================================
+FAIL: test_07 (test_suite.Cases.test_07)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 20, in test_07
+    self.assertEqual(to_base(*[56, 23]), '2A')
+AssertionError: 'A2' != '2A'
+- A2
++ 2A
+
+
+======================================================================
+FAIL: test_08 (test_suite.Cases.test_08)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 22, in test_08
+    self.assertEqual(to_base(*[8237, 24]), 'E75')
+AssertionError: '57E' != 'E75'
+- 57E
++ E75
+
+
+======================================================================
+FAIL: test_09 (test_suite.Cases.test_09)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 24, in test_09
+    self.assertEqual(to_base(*[8237, 34]), '749')
+AssertionError: '947' != '749'
+- 947
++ 749
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (failures=7)

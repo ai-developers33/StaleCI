@@ -1,0 +1,11 @@
+diff --git a/dag.py b/dag.py
+index 7359669..35a3844 100644
+--- a/dag.py
++++ b/dag.py
+@@ -1,5 +1,5 @@
+ def ready_tasks(deps: dict, done: set) -> list:
+-    return sorted(t for t, ds in deps.items() if set(ds).issubset(done))
++    return sorted(t for t, ds in deps.items() if t not in done and set(ds).issubset(done))
+ 
+ def leaf_tasks(deps: dict) -> list:
+     return sorted(t for t, ds in deps.items() if not ds)

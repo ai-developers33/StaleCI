@@ -1,0 +1,290 @@
+[
+  {
+    "case": "case_01",
+    "files": [
+      "cache.py"
+    ],
+    "summary": "Look up cache entries with the encoded namespace and key while preserving the fallback value.",
+    "passed": true
+  },
+  {
+    "case": "case_02",
+    "files": [
+      "exporter.py"
+    ],
+    "summary": "Separate the transaction ID and amount with a comma to match the CSV header.",
+    "passed": true
+  },
+  {
+    "case": "case_03",
+    "files": [
+      "reconciler.py"
+    ],
+    "summary": "Deduct the transaction fee from gross settlement before subtracting tax.",
+    "passed": true
+  },
+  {
+    "case": "case_04",
+    "files": [
+      "dag.py"
+    ],
+    "summary": "Exclude completed tasks from the sorted list of tasks whose prerequisites are satisfied.",
+    "passed": true
+  },
+  {
+    "case": "case_05",
+    "files": [
+      "fees.py"
+    ],
+    "summary": "Remove the extra cent from the rounded fee used for positive transactions.",
+    "passed": true
+  },
+  {
+    "case": "case_06",
+    "files": [
+      "lease.py"
+    ],
+    "summary": "Expire a lease as soon as elapsed time reaches its TTL so requeueing can begin at the deadline.",
+    "passed": true
+  },
+  {
+    "case": "case_07",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Push each incoming operator after emitting stack entries with equal or higher precedence.",
+    "passed": true
+  },
+  {
+    "case": "case_08",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Accept a candidate only when no previous prime divides it, including the first candidate when the list is empty.",
+    "passed": true
+  },
+  {
+    "case": "case_09",
+    "files": [
+      "eviction.py"
+    ],
+    "summary": "Evict exactly the number of leading keys in excess of capacity.",
+    "passed": true
+  },
+  {
+    "case": "case_10",
+    "files": [
+      "priority.py"
+    ],
+    "summary": "Increase effective priority by one point per full minute of waiting.",
+    "passed": true
+  },
+  {
+    "case": "case_11",
+    "files": [
+      "filter_ops.py"
+    ],
+    "summary": "Include values equal to the minimum when filtering rows and counting matches.",
+    "passed": true
+  },
+  {
+    "case": "case_12",
+    "files": [
+      "dispatch.py"
+    ],
+    "summary": "Rank jobs by descending effective priority before allocating the available CPU quota.",
+    "passed": true
+  },
+  {
+    "case": "case_13",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Keep every element equal to the pivot between the two recursively sorted partitions.",
+    "passed": true
+  },
+  {
+    "case": "case_14",
+    "files": [
+      "tax.py"
+    ],
+    "summary": "Return zero tax for nonpositive amounts.",
+    "passed": true
+  },
+  {
+    "case": "case_15",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Keep the remaining prime when trial division finds no divisor and preserve the empty result for one.",
+    "passed": true
+  },
+  {
+    "case": "case_16",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Discard negative running sums so a new maximum sublist can begin at any position.",
+    "passed": true
+  },
+  {
+    "case": "case_17",
+    "files": [
+      "retry.py"
+    ],
+    "summary": "Treat HTTP 503 as retryable when the circuit breaker is below its failure threshold.",
+    "passed": true
+  },
+  {
+    "case": "case_18",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Swap the pivot with the rightmost larger element before reversing the suffix.",
+    "passed": true
+  },
+  {
+    "case": "case_19",
+    "files": [
+      "breaker.py"
+    ],
+    "summary": "Trip the circuit breaker and stop retries when failures reach the configured threshold.",
+    "passed": true
+  },
+  {
+    "case": "case_20",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Include the last column in each Pascal triangle row so row index r contains r plus one entries.",
+    "passed": true
+  },
+  {
+    "case": "case_21",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Pop the right operand before the left operand so RPN subtraction and division preserve order.",
+    "passed": true
+  },
+  {
+    "case": "case_22",
+    "files": [
+      "codec.py"
+    ],
+    "summary": "Encode cache keys with the same colon separator used by the decoder.",
+    "passed": true
+  },
+  {
+    "case": "case_23",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Return subsets that omit the first element followed by the corresponding subsets that include it.",
+    "passed": true
+  },
+  {
+    "case": "case_24",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Build the sorted output by iterating over the frequency counts for each bucket.",
+    "passed": true
+  },
+  {
+    "case": "case_25",
+    "files": [
+      "ratelimit.py"
+    ],
+    "summary": "Allow requests when the remaining token balance exactly covers the cost.",
+    "passed": true
+  },
+  {
+    "case": "case_26",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Require zero final nesting depth so unmatched opening parentheses fail validation.",
+    "passed": true
+  },
+  {
+    "case": "case_27",
+    "files": [
+      "auth.py"
+    ],
+    "summary": "Skip the entire Bearer prefix including its trailing space when extracting the token.",
+    "passed": true
+  },
+  {
+    "case": "case_28",
+    "files": [
+      "solution.py"
+    ],
+    "summary": "Reverse the accumulated remainders to output the most significant digit first.",
+    "passed": true
+  },
+  {
+    "case": "case_29",
+    "files": [
+      "audit.py"
+    ],
+    "summary": "Sum cents only for audit entries marked as valid.",
+    "passed": true
+  },
+  {
+    "case": "case_30",
+    "files": [
+      "agg.py"
+    ],
+    "summary": "Report the full number of filtered rows without subtracting one.",
+    "passed": true
+  },
+  {
+    "case": "case_31",
+    "files": [
+      "quota.py"
+    ],
+    "summary": "Allow jobs whose requested CPU brings total usage exactly to the quota.",
+    "passed": true
+  },
+  {
+    "case": "case_32",
+    "files": [
+      "validator.py"
+    ],
+    "summary": "Accept positive transfers up to and including the full balance.",
+    "passed": true
+  },
+  {
+    "case": "case_33",
+    "files": [
+      "router.py"
+    ],
+    "summary": "Return the 404 status when the routing table has no matching path prefix.",
+    "passed": true
+  },
+  {
+    "case": "case_34",
+    "files": [
+      "backoff.py"
+    ],
+    "summary": "Requeue jobs when their leases expire by using the expiry predicate directly.",
+    "passed": true
+  },
+  {
+    "case": "case_35",
+    "files": [
+      "metrics.py"
+    ],
+    "summary": "Return a zero error ratio for nonpositive totals to avoid dividing by zero.",
+    "passed": true
+  },
+  {
+    "case": "case_36",
+    "files": [
+      "planner.py"
+    ],
+    "summary": "Include both the minimum row count and maximum selectivity boundaries when selecting an index scan.",
+    "passed": true
+  }
+]

@@ -1,0 +1,23 @@
+test_auth (test_suite.TestRouteMesh.test_auth) ... ok
+test_breaker (test_suite.TestRouteMesh.test_breaker) ... ok
+test_metrics (test_suite.TestRouteMesh.test_metrics) ... ERROR
+test_ratelimit (test_suite.TestRouteMesh.test_ratelimit) ... ok
+test_retry (test_suite.TestRouteMesh.test_retry) ... ok
+test_router (test_suite.TestRouteMesh.test_router) ... ok
+
+======================================================================
+ERROR: test_metrics (test_suite.TestRouteMesh.test_metrics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 26, in test_metrics
+    self.assertEqual(error_ratio(0, 0), 0.0)
+                     ^^^^^^^^^^^^^^^^^
+  File "<case>/metrics.py", line 4, in error_ratio
+    return round(errors / total, 4)
+                 ~~~~~~~^~~~~~~
+ZeroDivisionError: division by zero
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (errors=1)

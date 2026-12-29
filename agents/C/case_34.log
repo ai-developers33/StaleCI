@@ -1,0 +1,27 @@
+test_agg (test_suite.TestQueryVault.test_agg) ... FAIL
+test_cache (test_suite.TestQueryVault.test_cache) ... ok
+test_codec (test_suite.TestQueryVault.test_codec) ... ok
+test_eviction (test_suite.TestQueryVault.test_eviction) ... ok
+test_filter (test_suite.TestQueryVault.test_filter) ... FAIL
+test_planner (test_suite.TestQueryVault.test_planner) ... ok
+
+======================================================================
+FAIL: test_agg (test_suite.TestQueryVault.test_agg)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 19, in test_agg
+    self.assertEqual(filtered_count([{'v': 2}, {'v': 4}], 'v', 2), 2)
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_filter (test_suite.TestQueryVault.test_filter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 16, in test_filter
+    self.assertEqual(len(filter_rows([{'x': 5}, {'x': 10}], 'x', 5)), 2)
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=2)

@@ -1,0 +1,452 @@
+{
+  "elapsed_sec": 448.58,
+  "oss_live_pytest": {
+    "total_pairs": 181,
+    "unique_source_patches": 63,
+    "stage_breakdown": {
+      "changed|changed|eq=True": 155,
+      "conflict|not_tested|eq=False": 24,
+      "noop|changed|eq=False": 1,
+      "error|not_tested|eq=False": 1
+    },
+    "verified_reconstructions": 155,
+    "verified_admit_totals": {
+      "file": 67,
+      "line_u0": 155,
+      "post_1hop": 88,
+      "legacy_hybrid": 88,
+      "symmetric_hybrid": 88,
+      "strict": 28
+    },
+    "verified_hybrid_vs_file_pp": {
+      "diff_pp": 13.55,
+      "ci95": [
+        0.67,
+        26.97
+      ],
+      "patch_clusters": 56
+    },
+    "transitions_verified_totals": {
+      "nonpass_to_pass": 45,
+      "nonpass_to_nonpass": 29,
+      "pass_to_pass": 79,
+      "pass_to_nonpass": 2
+    },
+    "live_fixes_total": 45,
+    "live_fixes_unique_patches": 19,
+    "live_fixes_admit_totals": {
+      "file": 24,
+      "line_u0": 45,
+      "post_1hop": 29,
+      "legacy_hybrid": 29,
+      "symmetric_hybrid": 29,
+      "strict": 13
+    },
+    "live_fixes_hybrid_vs_file_pp": {
+      "diff_pp": 11.11,
+      "ci95": [
+        -14.29,
+        36.84
+      ],
+      "patch_clusters": 19
+    },
+    "partial_test_recoveries_count": 4,
+    "pass_to_nonpass_count": 2,
+    "screen_uncached_median_ms": 289.97,
+    "screen_uncached_p95_ms": 437.08,
+    "pytest_median_ms": 1082.13,
+    "uncached_speedup_ratio": 3.73,
+    "per_repo": {
+      "pallets/click": {
+        "total_pairs": 87,
+        "reconstruction_blocked": 12,
+        "reconstruction_noop": 1,
+        "verified_reconstructions": 74,
+        "candidate_conflicts": 0,
+        "verified_admit": {
+          "file": 30,
+          "line_u0": 74,
+          "post_1hop": 45,
+          "legacy_hybrid": 45,
+          "symmetric_hybrid": 45,
+          "strict": 10
+        },
+        "transitions_verified": {
+          "nonpass_to_pass": 35,
+          "nonpass_to_nonpass": 13,
+          "pass_to_pass": 24,
+          "pass_to_nonpass": 2
+        },
+        "live_fixes_count": 35,
+        "live_fixes_patches": 15,
+        "live_fixes_admit": {
+          "file": 14,
+          "line_u0": 35,
+          "post_1hop": 24,
+          "legacy_hybrid": 24,
+          "symmetric_hybrid": 24,
+          "strict": 9
+        },
+        "partial_fixes_count": 4,
+        "screen_uncached_median_ms": 421.41,
+        "screen_uncached_p95_ms": 440.51,
+        "pytest_median_ms": 1315.97
+      },
+      "psf/requests": {
+        "total_pairs": 61,
+        "reconstruction_blocked": 6,
+        "reconstruction_noop": 0,
+        "verified_reconstructions": 55,
+        "candidate_conflicts": 0,
+        "verified_admit": {
+          "file": 30,
+          "line_u0": 55,
+          "post_1hop": 34,
+          "legacy_hybrid": 34,
+          "symmetric_hybrid": 34,
+          "strict": 15
+        },
+        "transitions_verified": {
+          "pass_to_pass": 45,
+          "nonpass_to_pass": 10
+        },
+        "live_fixes_count": 10,
+        "live_fixes_patches": 4,
+        "live_fixes_admit": {
+          "file": 10,
+          "line_u0": 10,
+          "post_1hop": 5,
+          "legacy_hybrid": 5,
+          "symmetric_hybrid": 5,
+          "strict": 4
+        },
+        "partial_fixes_count": 0,
+        "screen_uncached_median_ms": 217.57,
+        "screen_uncached_p95_ms": 231.3,
+        "pytest_median_ms": 640.64
+      },
+      "pallets/flask": {
+        "total_pairs": 33,
+        "reconstruction_blocked": 7,
+        "reconstruction_noop": 0,
+        "verified_reconstructions": 26,
+        "candidate_conflicts": 0,
+        "verified_admit": {
+          "file": 7,
+          "line_u0": 26,
+          "post_1hop": 9,
+          "legacy_hybrid": 9,
+          "symmetric_hybrid": 9,
+          "strict": 3
+        },
+        "transitions_verified": {
+          "nonpass_to_nonpass": 16,
+          "pass_to_pass": 10
+        },
+        "live_fixes_count": 0,
+        "live_fixes_patches": 0,
+        "live_fixes_admit": {
+          "file": 0,
+          "line_u0": 0,
+          "post_1hop": 0,
+          "legacy_hybrid": 0,
+          "symmetric_hybrid": 0,
+          "strict": 0
+        },
+        "partial_fixes_count": 0,
+        "screen_uncached_median_ms": 280.52,
+        "screen_uncached_p95_ms": 291.64,
+        "pytest_median_ms": 929.62
+      }
+    }
+  },
+  "multidefect_semantic_noncode": {
+    "total_episodes": 96,
+    "distinct_tasks": 8,
+    "distinct_repos": 4,
+    "available_green": 56,
+    "available_new_failure": 40,
+    "requirements_txt_flagged_as_runtime": true,
+    "policies": {
+      "file_py_admit": {
+        "admitted": 96,
+        "green_retained": 56,
+        "green_available": 56,
+        "retention_pct": 100.0,
+        "new_failures_admitted": 40,
+        "distinct_tasks_with_new_failure": 8,
+        "balanced_utility": -25.0
+      },
+      "line_u0_admit": {
+        "admitted": 96,
+        "green_retained": 56,
+        "green_available": 56,
+        "retention_pct": 100.0,
+        "new_failures_admitted": 40,
+        "distinct_tasks_with_new_failure": 8,
+        "balanced_utility": -25.0
+      },
+      "trial_merge_admit": {
+        "admitted": 96,
+        "green_retained": 56,
+        "green_available": 56,
+        "retention_pct": 100.0,
+        "new_failures_admitted": 40,
+        "distinct_tasks_with_new_failure": 8,
+        "balanced_utility": -25.0
+      },
+      "pre_ast_py_admit": {
+        "admitted": 96,
+        "green_retained": 56,
+        "green_available": 56,
+        "retention_pct": 100.0,
+        "new_failures_admitted": 40,
+        "distinct_tasks_with_new_failure": 8,
+        "balanced_utility": -25.0
+      },
+      "py_only_hybrid_admit": {
+        "admitted": 88,
+        "green_retained": 56,
+        "green_available": 56,
+        "retention_pct": 100.0,
+        "new_failures_admitted": 32,
+        "distinct_tasks_with_new_failure": 8,
+        "balanced_utility": -8.33
+      },
+      "broken_txt_hybrid_admit": {
+        "admitted": 40,
+        "green_retained": 32,
+        "green_available": 56,
+        "retention_pct": 57.14,
+        "new_failures_admitted": 8,
+        "distinct_tasks_with_new_failure": 8,
+        "balanced_utility": 16.67
+      },
+      "artifact_aware_hybrid_admit": {
+        "admitted": 24,
+        "green_retained": 24,
+        "green_available": 56,
+        "retention_pct": 42.86,
+        "new_failures_admitted": 0,
+        "distinct_tasks_with_new_failure": 0,
+        "balanced_utility": 25.0
+      }
+    }
+  },
+  "presynthesis_cascade_leakfree": {
+    "total_episodes": 1296,
+    "stale_episodes": 1002,
+    "window1_nonzero_episodes": 774,
+    "event_visible_in_window1_episodes": 571,
+    "zero_future_leak_verified": true,
+    "architectures": {
+      "skip_stale_2stage": {
+        "modeled_invocations_avoided": 774,
+        "modeled_invocations_avoided_pct": 59.72,
+        "modeled_invocations_avoided_pct_of_stale": 77.25,
+        "invocations_spent": 522,
+        "green_retained": 294,
+        "retention_pct": 46.37,
+        "non_green_admitted": 0,
+        "net_utility_by_csynth": {
+          "0.00": 22.69,
+          "0.05": 20.67,
+          "0.15": 16.64,
+          "0.30": 10.6,
+          "0.50": 2.55
+        }
+      },
+      "single_stage_post_ast": {
+        "modeled_invocations_avoided": 0,
+        "modeled_invocations_avoided_pct": 0.0,
+        "modeled_invocations_avoided_pct_of_stale": 0.0,
+        "invocations_spent": 1296,
+        "green_retained": 634,
+        "retention_pct": 100.0,
+        "non_green_admitted": 90,
+        "net_utility_by_csynth": {
+          "0.00": 43.71,
+          "0.05": 38.71,
+          "0.15": 28.71,
+          "0.30": 13.71,
+          "0.50": -6.29
+        }
+      },
+      "single_stage_sym_hybrid": {
+        "modeled_invocations_avoided": 0,
+        "modeled_invocations_avoided_pct": 0.0,
+        "modeled_invocations_avoided_pct_of_stale": 0.0,
+        "invocations_spent": 1296,
+        "green_retained": 634,
+        "retention_pct": 100.0,
+        "non_green_admitted": 0,
+        "net_utility_by_csynth": {
+          "0.00": 48.92,
+          "0.05": 43.92,
+          "0.15": 33.92,
+          "0.30": 18.92,
+          "0.50": -1.08
+        }
+      },
+      "two_stage_pre_to_post_ast": {
+        "modeled_invocations_avoided": 309,
+        "modeled_invocations_avoided_pct": 23.84,
+        "modeled_invocations_avoided_pct_of_stale": 30.84,
+        "invocations_spent": 987,
+        "green_retained": 634,
+        "retention_pct": 100.0,
+        "non_green_admitted": 90,
+        "net_utility_by_csynth": {
+          "0.00": 43.71,
+          "0.05": 39.9,
+          "0.15": 32.29,
+          "0.30": 20.86,
+          "0.50": 5.63
+        }
+      },
+      "two_stage_pre_to_sym_hybrid": {
+        "modeled_invocations_avoided": 309,
+        "modeled_invocations_avoided_pct": 23.84,
+        "modeled_invocations_avoided_pct_of_stale": 30.84,
+        "invocations_spent": 987,
+        "green_retained": 634,
+        "retention_pct": 100.0,
+        "non_green_admitted": 0,
+        "net_utility_by_csynth": {
+          "0.00": 48.92,
+          "0.05": 45.11,
+          "0.15": 37.5,
+          "0.30": 26.07,
+          "0.50": 10.84
+        }
+      }
+    }
+  },
+  "runner_contention_12alloc": {
+    "total_allocations": 12,
+    "total_episodes": 288,
+    "total_decision_drift": 0,
+    "allocations": [
+      {
+        "allocation": "2vCPU_shared__1x__cold",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 8.65,
+        "screen_p95_ms": 9.27,
+        "screen_max_ms": 9.66,
+        "unittest_median_ms": 40.15,
+        "unittest_p95_ms": 41.08
+      },
+      {
+        "allocation": "2vCPU_shared__1x__warm",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 8.56,
+        "screen_p95_ms": 9.04,
+        "screen_max_ms": 9.61,
+        "unittest_median_ms": 41.97,
+        "unittest_p95_ms": 43.36
+      },
+      {
+        "allocation": "2vCPU_shared__2x__cold",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 9.16,
+        "screen_p95_ms": 9.85,
+        "screen_max_ms": 15.93,
+        "unittest_median_ms": 42.6,
+        "unittest_p95_ms": 43.84
+      },
+      {
+        "allocation": "2vCPU_shared__2x__warm",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 8.94,
+        "screen_p95_ms": 9.15,
+        "screen_max_ms": 9.88,
+        "unittest_median_ms": 42.95,
+        "unittest_p95_ms": 43.77
+      },
+      {
+        "allocation": "2vCPU_shared__4x__cold",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 19.83,
+        "screen_p95_ms": 22.52,
+        "screen_max_ms": 26.53,
+        "unittest_median_ms": 83.83,
+        "unittest_p95_ms": 96.32
+      },
+      {
+        "allocation": "2vCPU_shared__4x__warm",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 20.05,
+        "screen_p95_ms": 24.56,
+        "screen_max_ms": 25.93,
+        "unittest_median_ms": 81.29,
+        "unittest_p95_ms": 96.06
+      },
+      {
+        "allocation": "1vCPU_pinned__1x__cold",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 9.0,
+        "screen_p95_ms": 9.32,
+        "screen_max_ms": 10.25,
+        "unittest_median_ms": 41.37,
+        "unittest_p95_ms": 42.49
+      },
+      {
+        "allocation": "1vCPU_pinned__1x__warm",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 8.75,
+        "screen_p95_ms": 9.06,
+        "screen_max_ms": 9.18,
+        "unittest_median_ms": 41.42,
+        "unittest_p95_ms": 43.02
+      },
+      {
+        "allocation": "1vCPU_pinned__2x__cold",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 18.21,
+        "screen_p95_ms": 20.54,
+        "screen_max_ms": 20.9,
+        "unittest_median_ms": 86.63,
+        "unittest_p95_ms": 89.1
+      },
+      {
+        "allocation": "1vCPU_pinned__2x__warm",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 18.23,
+        "screen_p95_ms": 21.26,
+        "screen_max_ms": 23.77,
+        "unittest_median_ms": 88.76,
+        "unittest_p95_ms": 91.64
+      },
+      {
+        "allocation": "1vCPU_pinned__4x__cold",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 36.56,
+        "screen_p95_ms": 41.48,
+        "screen_max_ms": 44.92,
+        "unittest_median_ms": 180.3,
+        "unittest_p95_ms": 188.73
+      },
+      {
+        "allocation": "1vCPU_pinned__4x__warm",
+        "episodes": 24,
+        "decision_drift": 0,
+        "screen_median_ms": 38.55,
+        "screen_p95_ms": 42.76,
+        "screen_max_ms": 53.84,
+        "unittest_median_ms": 192.95,
+        "unittest_p95_ms": 204.63
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/router.py b/router.py
+index 05dd4c1..e79091d 100644
+--- a/router.py
++++ b/router.py
+@@ -4,7 +4,7 @@ def match_route(path: str, table: dict) -> str:
+     for prefix, target in table.items():
+         if path.startswith(prefix):
+             return target
+-    return '500'
++    return '404'
+ 
+ def canonical_host(host: str) -> str:
+     return normalize_header(host).split(':')[0]

@@ -1,0 +1,19 @@
+test_auth (test_suite.TestRouteMesh.test_auth) ... ok
+test_breaker (test_suite.TestRouteMesh.test_breaker) ... ok
+test_metrics (test_suite.TestRouteMesh.test_metrics) ... ok
+test_ratelimit (test_suite.TestRouteMesh.test_ratelimit) ... ok
+test_retry (test_suite.TestRouteMesh.test_retry) ... FAIL
+test_router (test_suite.TestRouteMesh.test_router) ... ok
+
+======================================================================
+FAIL: test_retry (test_suite.TestRouteMesh.test_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 22, in test_retry
+    self.assertTrue(can_retry(503, 2, 5))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)

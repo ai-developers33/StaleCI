@@ -1,0 +1,13 @@
+diff --git a/exporter.py b/exporter.py
+index b3fcee4..ccc2243 100644
+--- a/exporter.py
++++ b/exporter.py
+@@ -1,7 +1,7 @@
+ from rounding import format_cents
+ 
+ def export_csv_row(tx_id: str, cents: int) -> str:
+-    return f'{tx_id};{format_cents(cents)}'
++    return f'{tx_id},{format_cents(cents)}'
+ 
+ def csv_header() -> str:
+     return 'tx_id,amount'

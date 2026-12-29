@@ -1,0 +1,12 @@
+diff --git a/solution.py b/solution.py
+index 174ac91..5af7773 100644
+--- a/solution.py
++++ b/solution.py
+@@ -15,6 +15,7 @@ def shunting_yard(tokens):
+         else:
+             while opstack and precedence[token] <= precedence[opstack[-1]]:
+                 rpntokens.append(opstack.pop())
++            opstack.append(token)
+ 
+     while opstack:
+         rpntokens.append(opstack.pop())

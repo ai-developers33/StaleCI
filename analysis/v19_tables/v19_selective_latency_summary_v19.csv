@@ -1,0 +1,5 @@
+benchmark,n_records,ast_skipped_count,ast_skipped_pct,selective_median_ms,selective_mean_ms,selective_p95_ms,sym_hybrid_median_ms,sym_hybrid_mean_ms,sym_hybrid_p95_ms,fastpath_median_ms,stage2_invoked_median_ms,median_speedup_ratio
+v19_cohort_c_live_222,222,117,52.7,14.452,44.067,184.233,97.678,238.361,636.636,7.288,48.912,6.76
+v18_cohort_b_live_202,202,94,46.53,60.415,337.645,1322.816,497.812,593.937,1338.037,9.466,527.5,8.24
+fresh_8pkg_bc_live_424,424,211,49.76,27.902,183.932,1295.059,135.744,407.763,1312.983,7.926,114.705,4.87
+v6_seeded_stale_3006,3006,2706,90.02,12.39,13.895,31.147,15.192,20.289,36.338,12.39,15.192,1.23

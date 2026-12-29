@@ -1,0 +1,26 @@
+test_agg (test_suite.TestQueryVault.test_agg) ... ok
+test_cache (test_suite.TestQueryVault.test_cache) ... ok
+test_codec (test_suite.TestQueryVault.test_codec) ... ok
+test_eviction (test_suite.TestQueryVault.test_eviction) ... FAIL
+test_filter (test_suite.TestQueryVault.test_filter) ... ok
+test_planner (test_suite.TestQueryVault.test_planner) ... ok
+
+======================================================================
+FAIL: test_eviction (test_suite.TestQueryVault.test_eviction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 13, in test_eviction
+    self.assertEqual(select_victims(['a', 'b', 'c'], 2), ['a'])
+AssertionError: Lists differ: ['a', 'b'] != ['a']
+
+First list contains 1 additional elements.
+First extra element 1:
+'b'
+
+- ['a', 'b']
++ ['a']
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)

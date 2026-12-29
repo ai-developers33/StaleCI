@@ -1,0 +1,109 @@
+{
+  "frozen_adaptive_v10_py_sha256": "0c2e55535e3511af3f57901237df270de4d7a4f8d05b925096e3ee57a3998bb1",
+  "frozen_adaptive_v9_py_sha256": "095397382cf28342ed8da979be94056b093fe703680c76df98e019e3dcd8110d",
+  "frozen_policies_v6_py_sha256": "e20b1e888842955a334f86965f8c54de6673933a11853b1d113800666577b42b",
+  "frozen_v15_onepass_holdout_py_sha256": "b007b6cb2d52e4c397eb395fd80696f6419dbc55964182a9080a938397d195f3",
+  "frozen_v18_policies_py_sha256": "10e17529894c353d5d10b44179dd4b284398efd599e1eeca7dfec4eb8dddae4c",
+  "frozen_v19_policies_py_sha256": "7b1bdd7fea57b4a0486002ffb78e83f004c5d253f95c9f15bfcc06a1343d3a53",
+  "gate_py_sha256": "55e9919a24c2be3efd648b44571135bd344c789cdc783ac944143ae090e8a14a",
+  "note": "All seven frozen policy binaries match their pre-collection SHA-256 digests; `frozen_v19_policies.py` was tuned exclusively on V6-V10 development data and locked prior to cloning any of the four brand-new V19 Cohort C unseen packages (`pypa/packaging`, `python-hyper/rfc3986`, `python-hyper/wsproto`, `theskumar/python-dotenv`).",
+  "policy_provenance": {
+    "added_posthoc_on_v10_holdout_in_v11_to_v14": [
+      "shortest_first (1/d_base, V11)",
+      "lag_costrate (delta(k)/d_base, V11)",
+      "failing_H_first_shortest (V11)",
+      "hard_hybrid_costrate / hard_direct_imports_costrate (V11-V12)",
+      "round_robin_costrate (1/patch/round, V12)",
+      "one_pass_then_shortest / one_pass_then_costrate / round_robin_shortest (exploratory on V10/V9 in V14)"
+    ],
+    "prefrozen_before_v10_holdout": [
+      "v10_adaptive_stopped (Five-Tier Adaptive-Stop)",
+      "v10_ranking_only / v10_slot_order_ranking (Five-Tier, No Duration)",
+      "v10_costrate_ranking (Five-Tier Cost-Rate)",
+      "v10_costrate_stopped (Five-Tier Cost-Rate + Stop)",
+      "strict_first_costrate (Two-Weight Strict Cost-Rate, w1=1.0, w2..5=0.75)",
+      "strict_first_lag_id (Strict-First, No Duration)",
+      "Monte Carlo 5,000-order random baselines (line_only_random, imports_first_random, hybrid_first_random, strict_first_random)"
+    ],
+    "prefrozen_before_v15_unseen_holdout": [
+      "shortest_first",
+      "five_tier_costrate",
+      "one_pass_then_shortest",
+      "one_pass_then_costrate",
+      "round_robin_costrate",
+      "round_robin_shortest",
+      "strict_first_no_duration"
+    ],
+    "prefrozen_before_v18_fresh_unseen_holdout": [
+      "budget_adaptive_one_pass (alpha_cov=0.50 for B_sec < 180s; exact one_pass_then_shortest for B_sec >= 180s)",
+      "adaptive_selective_hybrid_admit (Stage-1 Direct-Imports fast-path + selective Stage-2 Post-Patch-AST on import overlap)",
+      "two_tier_risk_costrate (w_low=1.00, w_high=0.65 via Adaptive-Selective-Hybrid * delta(k) / d_base)",
+      "two_tier_risk_costrate_stopped (paired 4-trial 0.50 high-risk spillover stop ablation)",
+      "collision_aware_one_pass (pre-execution Adaptive-Selective-Hybrid gating + Budget-Adaptive One-Pass; high-risk deferred to isolated validation)"
+    ],
+    "prefrozen_before_v19_fresh_cohort_c_holdout": [
+      "ctor_leaf_selective_hybrid_admit (Stage-1 Direct-Imports fast-path + selective Stage-2 Constructor-Aware Leaf-Method Production AST)",
+      "budget_adaptive_one_pass (alpha_cov=0.50 for B_sec < 180s; exact one_pass_then_shortest for B_sec >= 180s)",
+      "queue_scaled_adaptive_one_pass (queue-proportional 0.50*B_sec Round-1 seed cap ablation across all budgets)",
+      "two_tier_risk_costrate & two_tier_risk_costrate_stopped (w_low=1.00, w_high=0.65 via Ctor-Leaf-Selective-Hybrid * delta(k) / d_base)",
+      "collision_aware_one_pass (pre-execution Ctor-Leaf-Selective-Hybrid gating + Budget-Adaptive One-Pass; high-risk deferred to isolated validation)"
+    ]
+  },
+  "pre_frozen_constants": {
+    "penalty_new_failure": 2.0,
+    "penalty_non_recovery": 0.65,
+    "stop_mean_penalty_threshold": 0.5,
+    "stop_min_trials": 4,
+    "tier_prior_weight": {
+      "1": 1.0,
+      "2": 0.95,
+      "3": 0.9,
+      "4": 0.78,
+      "5": 0.65,
+      "6": 0.0
+    }
+  },
+  "sha256": "0c2e55535e3511af3f57901237df270de4d7a4f8d05b925096e3ee57a3998bb1",
+  "v18_locked_before_fresh_clones_utc": "2026-12-28T01:34:35Z",
+  "v18_pre_frozen_constants": {
+    "fixed_budgets_sec": [
+      30,
+      60,
+      120,
+      180,
+      300,
+      480
+    ],
+    "fresh_unseen_cohort_b_repos": [
+      "Kozea/cssselect2",
+      "pyparsing/pyparsing",
+      "pytoolz/toolz",
+      "Textualize/rich"
+    ],
+    "short_budget_coverage_fraction": 0.5,
+    "short_budget_cutoff_sec": 180.0,
+    "two_tier_weight_high_risk": 0.65,
+    "two_tier_weight_low_risk": 1.0
+  },
+  "v19_locked_before_cohort_c_clones_utc": "2026-12-28T12:52:10Z",
+  "v19_pre_frozen_constants": {
+    "fixed_budgets_sec": [
+      30,
+      60,
+      120,
+      180,
+      300,
+      480
+    ],
+    "fresh_unseen_cohort_c_repos": [
+      "pypa/packaging",
+      "python-hyper/rfc3986",
+      "python-hyper/wsproto",
+      "theskumar/python-dotenv"
+    ],
+    "short_budget_coverage_fraction": 0.5,
+    "short_budget_cutoff_sec": 180.0,
+    "two_tier_weight_high_risk": 0.65,
+    "two_tier_weight_low_risk": 1.0
+  }
+}

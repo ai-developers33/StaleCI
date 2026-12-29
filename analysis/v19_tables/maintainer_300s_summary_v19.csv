@@ -1,0 +1,5 @@
+policy,label,tests_300s,fixes_300s,patches_300s,elapsed_s,tomlkit_fixes,sqlparse_fixes,soupsieve_fixes,tenacity_fixes,without_soupsieve_fixes_300s,without_soupsieve_patches_300s
+shortest_first,Shortest-First (1/d_base),129,127,30,298.118,71,56,0,0,127,30
+five_tier_costrate,Five-Tier Cost-Rate,129,127,30,298.433,71,56,0,0,127,30
+round_robin_costrate,Round-Robin Cost-Rate (1/patch/round),79,77,34,299.219,43,28,6,0,127,31
+strict_first_no_duration,Strict-First (no duration),74,72,34,299.966,27,39,6,0,127,31

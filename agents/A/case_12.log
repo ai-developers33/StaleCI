@@ -1,0 +1,176 @@
+test_00 (test_suite.Cases.test_00) ... ok
+test_01 (test_suite.Cases.test_01) ... FAIL
+test_02 (test_suite.Cases.test_02) ... FAIL
+test_03 (test_suite.Cases.test_03) ... FAIL
+test_04 (test_suite.Cases.test_04) ... FAIL
+test_05 (test_suite.Cases.test_05) ... FAIL
+test_06 (test_suite.Cases.test_06) ... FAIL
+test_07 (test_suite.Cases.test_07) ... FAIL
+test_08 (test_suite.Cases.test_08) ... FAIL
+test_09 (test_suite.Cases.test_09) ... FAIL
+test_10 (test_suite.Cases.test_10) ... FAIL
+
+======================================================================
+FAIL: test_01 (test_suite.Cases.test_01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 8, in test_01
+    self.assertEqual(get_factors(*[100]), [2, 2, 5, 5])
+AssertionError: Lists differ: [2, 2, 5] != [2, 2, 5, 5]
+
+Second list contains 1 additional elements.
+First extra element 3:
+5
+
+- [2, 2, 5]
++ [2, 2, 5, 5]
+?        +++
+
+
+======================================================================
+FAIL: test_02 (test_suite.Cases.test_02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 10, in test_02
+    self.assertEqual(get_factors(*[101]), [101])
+AssertionError: Lists differ: [] != [101]
+
+Second list contains 1 additional elements.
+First extra element 0:
+101
+
+- []
++ [101]
+
+======================================================================
+FAIL: test_03 (test_suite.Cases.test_03)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 12, in test_03
+    self.assertEqual(get_factors(*[104]), [2, 2, 2, 13])
+AssertionError: Lists differ: [2, 2, 2] != [2, 2, 2, 13]
+
+Second list contains 1 additional elements.
+First extra element 3:
+13
+
+- [2, 2, 2]
++ [2, 2, 2, 13]
+?         ++++
+
+
+======================================================================
+FAIL: test_04 (test_suite.Cases.test_04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 14, in test_04
+    self.assertEqual(get_factors(*[2]), [2])
+AssertionError: Lists differ: [] != [2]
+
+Second list contains 1 additional elements.
+First extra element 0:
+2
+
+- []
++ [2]
+?  +
+
+
+======================================================================
+FAIL: test_05 (test_suite.Cases.test_05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 16, in test_05
+    self.assertEqual(get_factors(*[3]), [3])
+AssertionError: Lists differ: [] != [3]
+
+Second list contains 1 additional elements.
+First extra element 0:
+3
+
+- []
++ [3]
+?  +
+
+
+======================================================================
+FAIL: test_06 (test_suite.Cases.test_06)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 18, in test_06
+    self.assertEqual(get_factors(*[17]), [17])
+AssertionError: Lists differ: [] != [17]
+
+Second list contains 1 additional elements.
+First extra element 0:
+17
+
+- []
++ [17]
+
+======================================================================
+FAIL: test_07 (test_suite.Cases.test_07)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 20, in test_07
+    self.assertEqual(get_factors(*[63]), [3, 3, 7])
+AssertionError: Lists differ: [3, 3] != [3, 3, 7]
+
+Second list contains 1 additional elements.
+First extra element 2:
+7
+
+- [3, 3]
++ [3, 3, 7]
+?      +++
+
+
+======================================================================
+FAIL: test_08 (test_suite.Cases.test_08)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 22, in test_08
+    self.assertEqual(get_factors(*[74]), [2, 37])
+AssertionError: Lists differ: [2] != [2, 37]
+
+Second list contains 1 additional elements.
+First extra element 1:
+37
+
+- [2]
++ [2, 37]
+
+======================================================================
+FAIL: test_09 (test_suite.Cases.test_09)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 24, in test_09
+    self.assertEqual(get_factors(*[73]), [73])
+AssertionError: Lists differ: [] != [73]
+
+Second list contains 1 additional elements.
+First extra element 0:
+73
+
+- []
++ [73]
+
+======================================================================
+FAIL: test_10 (test_suite.Cases.test_10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 26, in test_10
+    self.assertEqual(get_factors(*[9837]), [3, 3, 1093])
+AssertionError: Lists differ: [3, 3] != [3, 3, 1093]
+
+Second list contains 1 additional elements.
+First extra element 2:
+1093
+
+- [3, 3]
++ [3, 3, 1093]
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.002s
+
+FAILED (failures=10)

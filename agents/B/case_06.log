@@ -1,0 +1,27 @@
+test_backoff (test_suite.TestSchedCore.test_backoff) ... FAIL
+test_dag (test_suite.TestSchedCore.test_dag) ... ok
+test_dispatch (test_suite.TestSchedCore.test_dispatch) ... ok
+test_lease (test_suite.TestSchedCore.test_lease) ... FAIL
+test_priority (test_suite.TestSchedCore.test_priority) ... ok
+test_quota (test_suite.TestSchedCore.test_quota) ... ok
+
+======================================================================
+FAIL: test_backoff (test_suite.TestSchedCore.test_backoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 25, in test_backoff
+    self.assertTrue(should_requeue(130, 100, 30))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_lease (test_suite.TestSchedCore.test_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 18, in test_lease
+    self.assertTrue(lease_expired(130, 100, 30))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=2)

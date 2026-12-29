@@ -1,0 +1,17 @@
+diff --git a/auth.py b/auth.py
+index b09b908..c984908 100644
+--- a/auth.py
++++ b/auth.py
+@@ -1,9 +1,10 @@
+ from headers import normalize_header
+ 
+ def extract_bearer(hdrs: dict) -> str:
++    prefix = 'Bearer '
+     for k, v in hdrs.items():
+-        if normalize_header(k) == 'authorization' and v.startswith('Bearer '):
+-            return v[6:]
++        if normalize_header(k) == 'authorization' and v.startswith(prefix):
++            return v[len(prefix):]
+     return ''
+ 
+ def is_admin_scope(scopes: list) -> bool:

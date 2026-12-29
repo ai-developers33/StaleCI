@@ -1,0 +1,378 @@
+{
+  "freeze_metadata": {
+    "freeze_date_utc": "2026-12-26",
+    "gate_py_sha256": "55e9919a24c2be3efd648b44571135bd344c789cdc783ac944143ae090e8a14a",
+    "frozen_policies_v6_py_sha256": "e20b1e888842955a334f86965f8c54de6673933a11853b1d113800666577b42b"
+  },
+  "total_untouched_repositories": 9,
+  "total_untouched_historical_triples": 899,
+  "total_untouched_paired_cross_module_trials": 182,
+  "total_prospective_untouched_observations": 1081,
+  "unique_untouched_patches": 189,
+  "pinned_untouched_blobs_archived": 990,
+  "stage_breakdown": {
+    "blocked": 174,
+    "noop": 0,
+    "verified": 719,
+    "candidate_conflicts_on_verified": 0
+  },
+  "untouched_9repo_verified_admit": {
+    "n": 719,
+    "file": 343,
+    "line": 699,
+    "line_imports": 313,
+    "symmetric_hybrid": 399,
+    "strict": 203,
+    "method_only_hybrid_exploratory": 532,
+    "hybrid_vs_file_ci": {
+      "diff_pp": 7.79,
+      "ci95": [
+        1.64,
+        13.99
+      ],
+      "patch_clusters": 173,
+      "n": 719
+    },
+    "hybrid_vs_line_imports_ci": {
+      "diff_pp": 11.96,
+      "ci95": [
+        4.61,
+        19.57
+      ],
+      "patch_clusters": 173,
+      "n": 719
+    },
+    "method_hybrid_vs_file_ci": {
+      "diff_pp": 26.29,
+      "ci95": [
+        19.56,
+        33.09
+      ],
+      "patch_clusters": 173,
+      "n": 719
+    }
+  },
+  "untouched_9repo_live_fixes": {
+    "n": 405,
+    "file": 197,
+    "line": 396,
+    "line_imports": 182,
+    "symmetric_hybrid": 206,
+    "strict": 122,
+    "method_only_hybrid_exploratory": 300,
+    "hybrid_vs_file_ci": {
+      "diff_pp": 2.22,
+      "ci95": [
+        -5.14,
+        9.77
+      ],
+      "patch_clusters": 100,
+      "n": 405
+    },
+    "hybrid_vs_line_imports_ci": {
+      "diff_pp": 5.93,
+      "ci95": [
+        -3.69,
+        15.52
+      ],
+      "patch_clusters": 100,
+      "n": 405
+    },
+    "method_hybrid_vs_file_ci": {
+      "diff_pp": 25.43,
+      "ci95": [
+        16.62,
+        34.26
+      ],
+      "patch_clusters": 100,
+      "n": 405
+    }
+  },
+  "pooled_12repo_oss_totals": {
+    "verified_n": 874,
+    "verified_hybrid_vs_file_ci": {
+      "diff_pp": 8.81,
+      "ci95": [
+        3.18,
+        14.46
+      ],
+      "patch_clusters": 229,
+      "n": 874
+    },
+    "verified_hybrid_vs_line_imports_ci": {
+      "diff_pp": 16.7,
+      "ci95": [
+        10.14,
+        23.35
+      ],
+      "patch_clusters": 229,
+      "n": 874
+    },
+    "live_fixes_n": 450,
+    "live_fixes_file": 221,
+    "live_fixes_line_imports": 185,
+    "live_fixes_symmetric_hybrid": 235,
+    "live_fixes_hybrid_vs_file_ci": {
+      "diff_pp": 3.11,
+      "ci95": [
+        -3.92,
+        10.02
+      ],
+      "patch_clusters": 119,
+      "n": 450
+    },
+    "live_fixes_hybrid_vs_line_imports_ci": {
+      "diff_pp": 11.11,
+      "ci95": [
+        1.9,
+        20.32
+      ],
+      "patch_clusters": 119,
+      "n": 450
+    }
+  },
+  "untouched_paired_cross_module_summary": {
+    "total_trials": 182,
+    "passing_unused_helper": {
+      "n": 91,
+      "line_imports_admits": 0,
+      "symmetric_hybrid_admits": 91,
+      "method_only_hybrid_admits": 91
+    },
+    "breaking_change_called_function": {
+      "n": 91,
+      "passed_after": 0,
+      "line_only_admits": 91,
+      "line_imports_admits": 0,
+      "symmetric_hybrid_admits": 33,
+      "method_only_hybrid_admits": 69
+    }
+  },
+  "per_repo": {
+    "pytest-dev/pluggy": {
+      "pairs": 135,
+      "patches": 28,
+      "blocked": 33,
+      "noop": 0,
+      "verified": 102,
+      "collected_median": 196,
+      "verified_admit": {
+        "file": 21,
+        "line": 100,
+        "line_imports": 37,
+        "symmetric_hybrid": 37,
+        "strict": 15,
+        "method_only_hybrid_exploratory": 72
+      },
+      "live_fixes_n": 75,
+      "live_fixes_admit": {
+        "file": 17,
+        "line": 74,
+        "line_imports": 24,
+        "symmetric_hybrid": 21,
+        "strict": 8,
+        "method_only_hybrid_exploratory": 54
+      }
+    },
+    "hukkin/tomli": {
+      "pairs": 61,
+      "patches": 13,
+      "blocked": 10,
+      "noop": 0,
+      "verified": 51,
+      "collected_median": 16,
+      "verified_admit": {
+        "file": 13,
+        "line": 47,
+        "line_imports": 23,
+        "symmetric_hybrid": 33,
+        "strict": 23,
+        "method_only_hybrid_exploratory": 33
+      },
+      "live_fixes_n": 34,
+      "live_fixes_admit": {
+        "file": 13,
+        "line": 32,
+        "line_imports": 14,
+        "symmetric_hybrid": 25,
+        "strict": 17,
+        "method_only_hybrid_exploratory": 25
+      }
+    },
+    "kjd/idna": {
+      "pairs": 135,
+      "patches": 28,
+      "blocked": 36,
+      "noop": 0,
+      "verified": 97,
+      "collected_median": 25,
+      "verified_admit": {
+        "file": 44,
+        "line": 92,
+        "line_imports": 43,
+        "symmetric_hybrid": 57,
+        "strict": 45,
+        "method_only_hybrid_exploratory": 58
+      },
+      "live_fixes_n": 44,
+      "live_fixes_admit": {
+        "file": 17,
+        "line": 43,
+        "line_imports": 20,
+        "symmetric_hybrid": 23,
+        "strict": 20,
+        "method_only_hybrid_exploratory": 23
+      }
+    },
+    "pallets/itsdangerous": {
+      "pairs": 45,
+      "patches": 10,
+      "blocked": 19,
+      "noop": 0,
+      "verified": 26,
+      "collected_median": 1,
+      "verified_admit": {
+        "file": 14,
+        "line": 22,
+        "line_imports": 8,
+        "symmetric_hybrid": 13,
+        "strict": 5,
+        "method_only_hybrid_exploratory": 14
+      },
+      "live_fixes_n": 4,
+      "live_fixes_admit": {
+        "file": 4,
+        "line": 4,
+        "line_imports": 4,
+        "symmetric_hybrid": 4,
+        "strict": 2,
+        "method_only_hybrid_exploratory": 4
+      }
+    },
+    "pallets-eco/blinker": {
+      "pairs": 45,
+      "patches": 9,
+      "blocked": 15,
+      "noop": 0,
+      "verified": 30,
+      "collected_median": 31,
+      "verified_admit": {
+        "file": 6,
+        "line": 30,
+        "line_imports": 15,
+        "symmetric_hybrid": 4,
+        "strict": 3,
+        "method_only_hybrid_exploratory": 21
+      },
+      "live_fixes_n": 12,
+      "live_fixes_admit": {
+        "file": 6,
+        "line": 12,
+        "line_imports": 10,
+        "symmetric_hybrid": 2,
+        "strict": 2,
+        "method_only_hybrid_exploratory": 12
+      }
+    },
+    "marshmallow-code/marshmallow": {
+      "pairs": 132,
+      "patches": 28,
+      "blocked": 17,
+      "noop": 0,
+      "verified": 115,
+      "collected_median": 1149,
+      "verified_admit": {
+        "file": 62,
+        "line": 115,
+        "line_imports": 48,
+        "symmetric_hybrid": 69,
+        "strict": 20,
+        "method_only_hybrid_exploratory": 84
+      },
+      "live_fixes_n": 75,
+      "live_fixes_admit": {
+        "file": 38,
+        "line": 75,
+        "line_imports": 32,
+        "symmetric_hybrid": 41,
+        "strict": 10,
+        "method_only_hybrid_exploratory": 55
+      }
+    },
+    "pallets/jinja": {
+      "pairs": 136,
+      "patches": 28,
+      "blocked": 17,
+      "noop": 0,
+      "verified": 119,
+      "collected_median": 841,
+      "verified_admit": {
+        "file": 82,
+        "line": 119,
+        "line_imports": 58,
+        "symmetric_hybrid": 98,
+        "strict": 38,
+        "method_only_hybrid_exploratory": 119
+      },
+      "live_fixes_n": 31,
+      "live_fixes_admit": {
+        "file": 22,
+        "line": 31,
+        "line_imports": 21,
+        "symmetric_hybrid": 31,
+        "strict": 15,
+        "method_only_hybrid_exploratory": 31
+      }
+    },
+    "jpadilla/pyjwt": {
+      "pairs": 132,
+      "patches": 28,
+      "blocked": 27,
+      "noop": 0,
+      "verified": 105,
+      "collected_median": 386,
+      "verified_admit": {
+        "file": 67,
+        "line": 105,
+        "line_imports": 57,
+        "symmetric_hybrid": 55,
+        "strict": 29,
+        "method_only_hybrid_exploratory": 84
+      },
+      "live_fixes_n": 75,
+      "live_fixes_admit": {
+        "file": 49,
+        "line": 75,
+        "line_imports": 38,
+        "symmetric_hybrid": 34,
+        "strict": 25,
+        "method_only_hybrid_exploratory": 57
+      }
+    },
+    "jawah/charset_normalizer": {
+      "pairs": 78,
+      "patches": 17,
+      "blocked": 0,
+      "noop": 0,
+      "verified": 74,
+      "collected_median": 323,
+      "verified_admit": {
+        "file": 34,
+        "line": 69,
+        "line_imports": 24,
+        "symmetric_hybrid": 33,
+        "strict": 25,
+        "method_only_hybrid_exploratory": 47
+      },
+      "live_fixes_n": 55,
+      "live_fixes_admit": {
+        "file": 31,
+        "line": 50,
+        "line_imports": 19,
+        "symmetric_hybrid": 25,
+        "strict": 23,
+        "method_only_hybrid_exploratory": 39
+      }
+    }
+  }
+}

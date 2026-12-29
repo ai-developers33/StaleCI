@@ -1,0 +1,30 @@
+test_backoff (test_suite.TestSchedCore.test_backoff) ... ok
+test_dag (test_suite.TestSchedCore.test_dag) ... FAIL
+test_dispatch (test_suite.TestSchedCore.test_dispatch) ... ok
+test_lease (test_suite.TestSchedCore.test_lease) ... ok
+test_priority (test_suite.TestSchedCore.test_priority) ... ok
+test_quota (test_suite.TestSchedCore.test_quota) ... ok
+
+======================================================================
+FAIL: test_dag (test_suite.TestSchedCore.test_dag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 14, in test_dag
+    self.assertEqual(ready_tasks({'a': [], 'b': ['a']}, {'a'}), ['b'])
+AssertionError: Lists differ: ['a', 'b'] != ['b']
+
+First differing element 0:
+'a'
+'b'
+
+First list contains 1 additional elements.
+First extra element 1:
+'b'
+
+- ['a', 'b']
++ ['b']
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)

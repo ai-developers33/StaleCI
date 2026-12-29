@@ -1,0 +1,13 @@
+diff --git a/validator.py b/validator.py
+index b3021a4..1ff6839 100644
+--- a/validator.py
++++ b/validator.py
+@@ -1,7 +1,7 @@
+ def validate_transfer(amount: float, balance: float) -> bool:
+     if amount <= 0:
+         return False
+-    return amount < balance
++    return amount <= balance
+ 
+ def validate_account_id(acc_id: str) -> bool:
+     return bool(acc_id) and acc_id.startswith('ACC-')

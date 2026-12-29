@@ -1,0 +1,13 @@
+group,operation,n,median,p95,over10
+main,screen_ms,3006,10.377950,17.008825,1739
+main,merge_ms,3006,6.806500,14.846975,684
+main,tip_ms,3006,40.796000,53.408250,3006
+main,after_ms,2175,40.496000,53.755120,2175
+controlled_variance,screen_ms,144,10.017600,16.019390,73
+controlled_variance,merge_ms,144,6.987750,15.102295,30
+controlled_variance,tip_ms,144,40.570000,52.259235,144
+controlled_variance,after_ms,113,39.365400,51.368220,113
+public,screen_ms,216,8.435800,15.196700,60
+public,merge_ms,216,6.639350,12.654600,35
+public,tip_ms,216,40.753400,54.893725,216
+public,after_ms,202,39.284050,53.502880,202

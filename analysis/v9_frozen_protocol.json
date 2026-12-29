@@ -1,0 +1,7 @@
+{
+  "frozen_module": "code/frozen_adaptive_v9.py",
+  "sha256": "095397382cf28342ed8da979be94056b093fe703680c76df98e019e3dcd8110d",
+  "gate_py_sha256": "55e9919a24c2be3efd648b44571135bd344c789cdc783ac944143ae090e8a14a",
+  "frozen_policies_v6_py_sha256": "e20b1e888842955a334f86965f8c54de6673933a11853b1d113800666577b42b",
+  "note": "Locked prior to inspecting or selecting any commits in V9 unseen holdout repositories."
+}

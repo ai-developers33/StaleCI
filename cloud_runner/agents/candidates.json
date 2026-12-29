@@ -1,0 +1,764 @@
+{
+  "A": {
+    "lf_audit_ok": {
+      "case": "case_17",
+      "sha256": "b1f9e47fd1190c3c1a103f4bbec219ec1d07c41d499a9154912220a9090b7666",
+      "sources": {
+        "audit.py": "def make_entry(tx_id: str, cents: int) -> dict:\n    return {'tx_id': tx_id, 'cents': cents, 'ok': cents >= 0}\n\ndef summarize_entries(entries: list) -> int:\n    return sum(e['cents'] for e in entries if e.get('ok'))\n"
+      }
+    },
+    "lf_exp_fmt": {
+      "case": "case_24",
+      "sha256": "84b7d5a1c74d1200a24dd7b7417f52f917b4116d68716fcf6ff43367ec98042a",
+      "sources": {
+        "exporter.py": "from rounding import format_cents\n\ndef export_csv_row(tx_id: str, cents: int) -> str:\n    return f'{tx_id},{format_cents(cents)}'\n\ndef csv_header() -> str:\n    return 'tx_id,amount'\n"
+      }
+    },
+    "lf_fee_neg": {
+      "case": "case_31",
+      "sha256": "728fd984ab722b5fca22328a7a12c1c53eb53604bb41a7cf4896d9e5f1d24d0a",
+      "sources": {
+        "fees.py": "from rounding import round_cents\n\ndef compute_fee(amount: float, rate: float = 0.025) -> int:\n    if amount <= 0:\n        return 0\n    return round_cents(amount * rate)\n\ndef flat_surcharge(tier: str) -> int:\n    return 50 if tier == 'express' else 0\n"
+      }
+    },
+    "lf_recon_sub": {
+      "case": "case_20",
+      "sha256": "0e9cd8aa4c5e3d5565581a8e46542153ff90da2d1660d017a74a6e58df023e5c",
+      "sources": {
+        "reconciler.py": "from fees import compute_fee\nfrom tax import compute_tax\nfrom rounding import round_cents\n\ndef net_settlement_cents(amount: float, rate: float = 0.025, tax_pct: float = 0.08) -> int:\n    gross = round_cents(amount)\n    return gross - compute_fee(amount, rate) - compute_tax(amount, tax_pct)\n\ndef batch_total(amounts: list) -> int:\n    return sum(round_cents(a) for a in amounts if a > 0)\n"
+      }
+    },
+    "lf_tax_sign": {
+      "case": "case_02",
+      "sha256": "c027d872e04aba07e70361cb51db8a3313b816e8b02c09f068084c1d17e40a90",
+      "sources": {
+        "tax.py": "from rounding import round_cents\n\ndef compute_tax(amount: float, pct: float = 0.08) -> int:\n    if amount <= 0:\n        return 0\n    return round_cents(amount * pct)\n\ndef is_tax_exempt(code: str) -> bool:\n    return code in {'EDU', 'NONPROFIT'}\n"
+      }
+    },
+    "lf_val_bound": {
+      "case": "case_05",
+      "sha256": "95527cdd6873ea1864bcb68ddacbe3ef481e72be6d6031f6682cfded0b329210",
+      "sources": {
+        "validator.py": "def validate_transfer(amount: float, balance: float) -> bool:\n    if amount <= 0:\n        return False\n    return amount <= balance\n\ndef validate_account_id(acc_id: str) -> bool:\n    return bool(acc_id) and acc_id.startswith('ACC-')\n"
+      }
+    },
+    "qb_bucketsort": {
+      "case": "case_21",
+      "sha256": "cd2915ac43cabc900316f4c15fde43b8f2270b6832d8ff12341dc11477dbea1f",
+      "sources": {
+        "solution.py": "def bucketsort(arr, k):\n    counts = [0] * k\n    for x in arr:\n        counts[x] += 1\n\n    sorted_arr = []\n    for i, count in enumerate(counts):\n        sorted_arr.extend([i] * count)\n\n    return sorted_arr\n\n\n\n\"\"\"\nBucket Sort\n\n\nInput:\n    arr: A list of small ints\n    k: Upper bound of the size of the ints in arr (not inclusive)\n\nPrecondition:\n    all(isinstance(x, int) and 0 <= x < k for x in arr)\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n"
+      }
+    },
+    "qb_get_factors": {
+      "case": "case_12",
+      "sha256": "7c1c25d12657f8889c4b97495f9a68201fadca097521728c531fc8a2f6f28741",
+      "sources": {
+        "solution.py": "\ndef get_factors(n):\n    if n == 1:\n        return []\n\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n\n    return [n]\n\n\n\"\"\"\nPrime Factorization\n\n\nFactors an int using naive trial division.\n\nInput:\n    n: An int to factor\n\nOutput:\n    A list of the prime factors of n in sorted order with repetition\n\nPrecondition:\n    n >= 1\n\nExamples:\n    >>> get_factors(1)\n    []\n    >>> get_factors(100)\n    [2, 2, 5, 5]\n    >>> get_factors(101)\n    [101]\n\"\"\"\n"
+      }
+    },
+    "qb_is_valid_parenthesization": {
+      "case": "case_01",
+      "sha256": "a0af7584956610dff40bc36721a598e350db9837f1ecb480c10e5dc86a3b0f06",
+      "sources": {
+        "solution.py": "\ndef is_valid_parenthesization(parens):\n    depth = 0\n    for paren in parens:\n        if paren == '(':\n            depth += 1\n        else:\n            depth -= 1\n            if depth < 0:\n                return False\n\n    return depth == 0\n\n\n\"\"\"\nNested Parens\nInput:\n    parens: A string of parentheses\n\nPrecondition:\n    all(paren in '()' for paren in parens)\n\nOutput:\n    Whether the parentheses are properly nested\n\nExamples:\n    >>> is_valid_parenthesization('((()()))()')\n    True\n    >>> is_valid_parenthesization(')()(')\n    False\n\"\"\"\n"
+      }
+    },
+    "qb_max_sublist_sum": {
+      "case": "case_15",
+      "sha256": "776059812a221e964f936a371dc82a7d83abcc329c9b87012d6854c9487f90d2",
+      "sources": {
+        "solution.py": "\ndef max_sublist_sum(arr):\n    max_ending_here = 0\n    max_so_far = 0\n\n    for x in arr:\n        max_ending_here = max(0, max_ending_here + x)\n        max_so_far = max(max_so_far, max_ending_here)\n\n    return max_so_far\n\n\n\"\"\"\nMax Sublist Sum\nmax-sublist-sum\n\nEfficient equivalent to max(sum(arr[i:j]) for 0 <= i <= j <= len(arr))\n\nAlgorithm source: WordAligned.org by Thomas Guest\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The maximum sublist sum\n\nExample:\n    >>> max_sublist_sum([4, -5, 2, 1, -1, 3])\n    5\n\"\"\"\n"
+      }
+    },
+    "qb_next_permutation": {
+      "case": "case_14",
+      "sha256": "0dd99fded915e3b63656d41e5725902d2727234faa6cbe31893c9f0231d5347c",
+      "sources": {
+        "solution.py": "\ndef next_permutation(perm):\n    for i in range(len(perm) - 2, -1, -1):\n        if perm[i] < perm[i + 1]:\n            for j in range(len(perm) - 1, i, -1):\n                if perm[j] > perm[i]:\n                    next_perm = list(perm)\n                    next_perm[i], next_perm[j] = perm[j], perm[i]\n                    next_perm[i + 1:] = reversed(next_perm[i + 1:])\n                    return next_perm\n\n\n\n\"\"\"\nNext Permutation\nnext-perm\n\n\nInput:\n    perm: A list of unique ints\n\nPrecondition:\n    perm is not sorted in reverse order\n\nOutput:\n    The lexicographically next permutation of the elements of perm\n\nExample:\n    >>> next_permutation([3, 2, 4, 1])\n    [3, 4, 1, 2]\n\"\"\"\n"
+      }
+    },
+    "qb_pascal": {
+      "case": "case_06",
+      "sha256": "bd9eeec62815825227356ad578f94d8e9380519eeb67623f3755516cee98f7d7",
+      "sources": {
+        "solution.py": "\ndef pascal(n):\n    rows = [[1]]\n    for r in range(1, n):\n        row = []\n        for c in range(r + 1):\n            upleft = rows[r - 1][c - 1] if c > 0 else 0\n            upright = rows[r - 1][c] if c < r else 0\n            row.append(upleft + upright)\n        rows.append(row)\n\n    return rows\n\n\n\"\"\"\nPascal's Triangle\npascal\n\n\n\nInput:\n    n: The number of rows to return\n\nPrecondition:\n    n >= 1\n\nOutput:\n    The first n rows of Pascal's triangle as a list of n lists\n\nExample:\n    >>> pascal(5)\n    [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]]\n\"\"\"\n"
+      }
+    },
+    "qb_powerset": {
+      "case": "case_03",
+      "sha256": "4e7a9144d9d36c94a230c1f8d3e8592d4ac41ae12b594a1b91b74a447b1b814f",
+      "sources": {
+        "solution.py": "\ndef powerset(arr):\n    if arr:\n        first, *rest = arr #python3 just like car and cdr (in this case anyway..)\n        rest_subsets = powerset(rest)\n        return rest_subsets + [[first] + subset for subset in rest_subsets]\n    else:\n        return [[]]\n\n\n\"\"\"\nPower Set\n\nInput:\n    arr: A list\n\nPrecondition:\n    arr has no duplicate elements\n\nOutput:\n    A list of lists, each representing a different subset of arr. The empty set is always a subset of arr, and arr is always a subset of arr.\n\nExample:\n    >>> powerset(['a', 'b', 'c'])\n    [[], ['c'], ['b'], ['b', 'c'], ['a'], ['a', 'c'], ['a', 'b'], ['a', 'b', 'c']]\n\"\"\"\n"
+      }
+    },
+    "qb_quicksort": {
+      "case": "case_16",
+      "sha256": "a8c3209e71dc10adba0f8fb469c74b75491d34c4f99041662c80c1226f79697a",
+      "sources": {
+        "solution.py": "def quicksort(arr):\n    if not arr:\n        return []\n\n    pivot = arr[0]\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\n    greater = quicksort([x for x in arr[1:] if x > pivot])\n    equal = [x for x in arr if x == pivot]\n    return lesser + equal + greater\n\n\"\"\"\nQuickSort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n"
+      }
+    },
+    "qb_rpn_eval": {
+      "case": "case_36",
+      "sha256": "bd0389313b4f359055f5250eb456db6c785f307e4267aa208d2ddc114ed02f52",
+      "sources": {
+        "solution.py": "\ndef rpn_eval(tokens):\n    def op(symbol, a, b):\n        return {\n            '+': lambda a, b: a + b,\n            '-': lambda a, b: a - b,\n            '*': lambda a, b: a * b,\n            '/': lambda a, b: a / b\n        }[symbol](a, b)\n\n    stack = []\n\n    for token in tokens:\n        if isinstance(token, float):\n            stack.append(token)\n        else:\n            b = stack.pop()\n            a = stack.pop()\n            stack.append(\n                op(token, a, b)\n            )\n\n    return stack.pop()\n\n\n\n\"\"\"\nReverse Polish Notation\n\nFour-function calculator with input given in Reverse Polish Notation (RPN).\n\nInput:\n    A list of values and operators encoded as floats and strings\n\nPrecondition:\n    all(\n        isinstance(token, float) or token in ('+', '-', '*', '/') for token in tokens\n    )\n\nExample:\n    >>> rpn_eval([3.0, 5.0, '+', 2.0, '/'])\n    4.0\n\"\"\"\n"
+      }
+    },
+    "qb_shunting_yard": {
+      "case": "case_23",
+      "sha256": "d2eb28e82df4279bc71b53e53123e8ee423308972e56fbea0626687fa45c2956",
+      "sources": {
+        "solution.py": "\ndef shunting_yard(tokens):\n    precedence = {\n        '+': 1,\n        '-': 1,\n        '*': 2,\n        '/': 2\n    }\n\n    rpntokens = []\n    opstack = []\n    for token in tokens:\n        if isinstance(token, int):\n            rpntokens.append(token)\n        else:\n            while opstack and precedence[token] <= precedence[opstack[-1]]:\n                rpntokens.append(opstack.pop())\n            opstack.append(token)\n\n    while opstack:\n        rpntokens.append(opstack.pop())\n\n    return rpntokens\n\n\n\"\"\"\nInfix to RPN Conversion\nshunting-yard\n\n\nUses Dijkstra's shunting-yard algorithm to transform infix notation into equivalent Reverse Polish Notation.\n\nInput:\n    tokens: A list of tokens in infix notation\n\nPrecondition:\n    all(isinstance(token, int) or token in '+-*/' for token in tokens)\n\nOutput:\n    The input tokens reordered into Reverse Polish Notation\n\nExamples:\n    >>> shunting_yard([10, '-', 5, '-', 2])\n    [10, 5, '-', 2, '-']\n    >>> shunting_yard([34, '-', 12, '/', 5])\n    [34, 12, 5, '/' ,'-']\n    >>> shunting_yard([4, '+', 9, '*', 9, '-', 10, '+', 13])\n    [4, 9, 9, '*', '+', 10, '-', 13, '+']\n\"\"\"\n"
+      }
+    },
+    "qb_sieve": {
+      "case": "case_30",
+      "sha256": "3241286cdaaf123cb145b878f4c518fc05970bbd35b64280060fd385c18dd68b",
+      "sources": {
+        "solution.py": "def sieve(max):\n    primes = []\n    for n in range(2, max + 1):\n        if all(n % p > 0 for p in primes):\n            primes.append(n)\n    return primes\n\n\"\"\"\nSieve of Eratosthenes\nprime-sieve\n\nInput:\n    max: A positive int representing an upper bound.\n\nOutput:\n    A list containing all primes up to and including max\n\"\"\"\n"
+      }
+    },
+    "qb_to_base": {
+      "case": "case_13",
+      "sha256": "4671e71ca5db8f2c38997a2519a6f679b3355f79bf99da1fe004f065b287ddef",
+      "sources": {
+        "solution.py": "\nimport string\ndef to_base(num, b):\n    result = ''\n    alphabet = string.digits + string.ascii_uppercase\n    while num > 0:\n        i = num % b\n        num = num // b\n        result = alphabet[i] + result\n    return result\n\n\n\n\"\"\"\nInteger Base Conversion\nbase-conversion\n\n\nInput:\n    num: A base-10 integer to convert.\n    b: The target base to convert it to.\n\nPrecondition:\n    num > 0, 2 <= b <= 36.\n\nOutput:\n    A string representing the value of num in base b.\n\nExample:\n    >>> to_base(31, 16)\n    '1F'\n\"\"\"\n"
+      }
+    },
+    "qv_agg_filt": {
+      "case": "case_29",
+      "sha256": "84215959c63745d73b97ab74775c3bef882f2e0e1f8dcf3364b68b730c902abf",
+      "sources": {
+        "agg.py": "from filter_ops import filter_rows\n\ndef mean_col(rows: list, col: str) -> float:\n    vals = [r[col] for r in rows if col in r]\n    if not vals:\n        return 0.0\n    return round(sum(vals) / len(vals), 3)\n\ndef filtered_count(rows: list, col: str, min_val: int) -> int:\n    return len(filter_rows(rows, col, min_val))\n"
+      }
+    },
+    "qv_cache_def": {
+      "case": "case_27",
+      "sha256": "969bf113d2ec52b9e60f0cf7fdc50270ca9e8f7982177218d216b6a0b8798867",
+      "sources": {
+        "cache.py": "from codec import encode_key\n\ndef cache_get(store: dict, ns: str, key: str, default=None):\n    return store.get(encode_key(ns, key), default)\n\ndef cache_size(store: dict) -> int:\n    return len(store)\n"
+      }
+    },
+    "qv_codec_sep": {
+      "case": "case_33",
+      "sha256": "7b7a28ab80bb0da1c04c1e3edc85277f99cbdebfde42fd64bae37db4f2c5e7b2",
+      "sources": {
+        "codec.py": "def encode_key(ns: str, key: str) -> str:\n    return f'{ns}:{key}'\n\ndef decode_key(raw: str) -> tuple:\n    ns, key = raw.split(':', 1)\n    return ns, key\n"
+      }
+    },
+    "qv_evict_cnt": {
+      "case": "case_09",
+      "sha256": "61577c59d133796332bea60d23391069bf53761e2b5eda70bfb53db2b410f5a1",
+      "sources": {
+        "eviction.py": "def select_victims(keys: list, cap: int) -> list:\n    if len(keys) <= cap:\n        return []\n    return keys[:len(keys) - cap]\n\ndef needs_eviction(count: int, cap: int) -> bool:\n    return count > cap\n"
+      }
+    },
+    "qv_filt_eq": {
+      "case": "case_32",
+      "sha256": "612bb1a1a506bea4929ef30d33229768f0e686213764899e88687a9c024cdaa8",
+      "sources": {
+        "filter_ops.py": "def filter_rows(rows: list, col: str, min_val: int) -> list:\n    return [r for r in rows if r.get(col, 0) >= min_val]\n\ndef project_cols(rows: list, cols: list) -> list:\n    return [{c: r.get(c) for c in cols} for r in rows]\n"
+      }
+    },
+    "qv_plan_eq": {
+      "case": "case_28",
+      "sha256": "33dfe49634cdf000174a8f9b595869412bf8a24da40cedfd8e9218953fafdca1",
+      "sources": {
+        "planner.py": "def choose_scan(rows: int, selectivity: float) -> str:\n    if rows >= 1000 and selectivity <= 0.15:\n        return 'index_scan'\n    return 'seq_scan'\n\ndef estimate_cost(rows: int, factor: float = 1.0) -> float:\n    return round(rows * factor, 2)\n"
+      }
+    },
+    "rm_auth_slice": {
+      "case": "case_25",
+      "sha256": "7ee04b6bd7627a40b47a5370f89e36a5fe0a6a11d6c0d7d31c26392cc9674c06",
+      "sources": {
+        "auth.py": "from headers import normalize_header\n\ndef extract_bearer(hdrs: dict) -> str:\n    prefix = 'Bearer '\n    for k, v in hdrs.items():\n        if normalize_header(k) == 'authorization' and v.startswith(prefix):\n            return v[len(prefix):]\n    return ''\n\ndef is_admin_scope(scopes: list) -> bool:\n    return 'admin' in scopes\n"
+      }
+    },
+    "rm_brk_thresh": {
+      "case": "case_18",
+      "sha256": "6d0f21c849f308403da943ba51a8475116d0010a0dafe0aeffca79431c5f994d",
+      "sources": {
+        "breaker.py": "def should_trip(failures: int, threshold: int = 5) -> bool:\n    return failures >= threshold\n\ndef cooldown_ms(attempt: int) -> int:\n    return min(30000, 1000 * (2 ** attempt))\n"
+      }
+    },
+    "rm_met_zero": {
+      "case": "case_19",
+      "sha256": "7ae61ec830dcb9336a6240d88bb61ec6df049d9ae944ab5d99cb68289727f2e9",
+      "sources": {
+        "metrics.py": "def error_ratio(errors: int, total: int) -> float:\n    if total <= 0:\n        return 0.0\n    return round(errors / total, 4)\n\ndef p99_budget_ok(p99_ms: float, slo_ms: float) -> bool:\n    return p99_ms <= slo_ms\n"
+      }
+    },
+    "rm_ret_503": {
+      "case": "case_04",
+      "sha256": "1cc0c504e2d17601e8df6a26cc9f658aae9d6e8f6304f0f2bb9cf163d73a4a32",
+      "sources": {
+        "retry.py": "from breaker import should_trip\n\ndef can_retry(status: int, failures: int, threshold: int = 5) -> bool:\n    if should_trip(failures, threshold):\n        return False\n    return status in {502, 503, 504}\n\ndef max_attempts(idempotent: bool) -> int:\n    return 3 if idempotent else 1\n"
+      }
+    },
+    "rm_rl_bound": {
+      "case": "case_10",
+      "sha256": "c77500ad68db6c31d7aebb618dbf1097c6ef53b5d6a471415617fc86eb844056",
+      "sources": {
+        "ratelimit.py": "def allow_request(tokens: int, cost: int = 1) -> tuple:\n    if tokens >= cost:\n        return True, tokens - cost\n    return False, tokens\n\ndef refill_tokens(current: int, added: int, cap: int) -> int:\n    return min(cap, current + added)\n"
+      }
+    },
+    "rm_rtr_404": {
+      "case": "case_35",
+      "sha256": "eeb4b7791bd4e375cd4b45d23bbf485559aff272bcc317a26c0680e2aae00c85",
+      "sources": {
+        "router.py": "from headers import normalize_header\n\ndef match_route(path: str, table: dict) -> str:\n    for prefix, target in table.items():\n        if path.startswith(prefix):\n            return target\n    return '404'\n\ndef canonical_host(host: str) -> str:\n    return normalize_header(host).split(':')[0]\n"
+      }
+    },
+    "sc_dag_sub": {
+      "case": "case_08",
+      "sha256": "2ceaff8408ff1204d43e5ce3f0aeb5ae88caf5fcdc7cbfbdbff0c7eed37c5784",
+      "sources": {
+        "dag.py": "def ready_tasks(deps: dict, done: set) -> list:\n    return sorted(t for t, ds in deps.items() if t not in done and set(ds).issubset(done))\n\ndef leaf_tasks(deps: dict) -> list:\n    return sorted(t for t, ds in deps.items() if not ds)\n"
+      }
+    },
+    "sc_disp_sort": {
+      "case": "case_11",
+      "sha256": "71de2cbc4f96d7537b4c2c34cfaa1fc8968a598dac711242372cd31bd7bfb95f",
+      "sources": {
+        "dispatch.py": "from quota import fits_quota\nfrom priority import effective_priority\n\ndef select_batch(jobs: list, used: int, limit: int) -> list:\n    ranked = sorted(jobs, key=lambda j: effective_priority(j['prio'], j['wait']), reverse=True)\n    chosen, cur = [], used\n    for j in ranked:\n        if fits_quota(cur, j['cpu'], limit):\n            chosen.append(j['id'])\n            cur += j['cpu']\n    return chosen\n\ndef count_pending(jobs: list) -> int:\n    return len(jobs)\n"
+      }
+    },
+    "sc_lease_eq": {
+      "case": "case_34",
+      "sha256": "f6336abb9c81d61de5b5491682a1176e7a8165f0838b02032939794617414f35",
+      "sources": {
+        "lease.py": "def lease_expired(now_s: int, issued_s: int, ttl_s: int = 30) -> bool:\n    return (now_s - issued_s) >= ttl_s\n\ndef renew_deadline(now_s: int, ttl_s: int = 30) -> int:\n    return now_s + ttl_s\n"
+      }
+    },
+    "sc_prio_div": {
+      "case": "case_26",
+      "sha256": "e7a540c3f8c72c63a2c3f659f4ad244d39e3dd366bf417972c78a3f55bf194e0",
+      "sources": {
+        "priority.py": "def effective_priority(base: int, wait_s: int) -> int:\n    return base + (wait_s // 60)\n\ndef is_urgent(score: int) -> bool:\n    return score >= 10\n"
+      }
+    },
+    "sc_quota_eq": {
+      "case": "case_22",
+      "sha256": "6a3ac374bae8fa04c08373938a2b6bb1dab88977ac16d9c4078b1f40de83e99c",
+      "sources": {
+        "quota.py": "def fits_quota(used: int, req: int, limit: int) -> bool:\n    return used + req <= limit\n\ndef headroom(used: int, limit: int) -> int:\n    return max(0, limit - used)\n"
+      }
+    },
+    "sc_requeue_ttl": {
+      "case": "case_07",
+      "sha256": "c90da4ca7df8e29cbaf9fe887cb7977c6c1d3ccf88f46145e9fb2bc46979df56",
+      "sources": {
+        "backoff.py": "from lease import lease_expired\n\ndef next_delay_s(retries: int, base_s: int = 2) -> int:\n    return min(60, base_s * (2 ** retries))\n\ndef should_requeue(now_s: int, issued_s: int, ttl_s: int = 30) -> bool:\n    return lease_expired(now_s, issued_s, ttl_s)\n"
+      }
+    }
+  },
+  "B": {
+    "lf_audit_ok": {
+      "case": "case_29",
+      "sha256": "b1f9e47fd1190c3c1a103f4bbec219ec1d07c41d499a9154912220a9090b7666",
+      "sources": {
+        "audit.py": "def make_entry(tx_id: str, cents: int) -> dict:\n    return {'tx_id': tx_id, 'cents': cents, 'ok': cents >= 0}\n\ndef summarize_entries(entries: list) -> int:\n    return sum(e['cents'] for e in entries if e.get('ok'))\n"
+      }
+    },
+    "lf_exp_fmt": {
+      "case": "case_02",
+      "sha256": "84b7d5a1c74d1200a24dd7b7417f52f917b4116d68716fcf6ff43367ec98042a",
+      "sources": {
+        "exporter.py": "from rounding import format_cents\n\ndef export_csv_row(tx_id: str, cents: int) -> str:\n    return f'{tx_id},{format_cents(cents)}'\n\ndef csv_header() -> str:\n    return 'tx_id,amount'\n"
+      }
+    },
+    "lf_fee_neg": {
+      "case": "case_05",
+      "sha256": "728fd984ab722b5fca22328a7a12c1c53eb53604bb41a7cf4896d9e5f1d24d0a",
+      "sources": {
+        "fees.py": "from rounding import round_cents\n\ndef compute_fee(amount: float, rate: float = 0.025) -> int:\n    if amount <= 0:\n        return 0\n    return round_cents(amount * rate)\n\ndef flat_surcharge(tier: str) -> int:\n    return 50 if tier == 'express' else 0\n"
+      }
+    },
+    "lf_recon_sub": {
+      "case": "case_03",
+      "sha256": "0e9cd8aa4c5e3d5565581a8e46542153ff90da2d1660d017a74a6e58df023e5c",
+      "sources": {
+        "reconciler.py": "from fees import compute_fee\nfrom tax import compute_tax\nfrom rounding import round_cents\n\ndef net_settlement_cents(amount: float, rate: float = 0.025, tax_pct: float = 0.08) -> int:\n    gross = round_cents(amount)\n    return gross - compute_fee(amount, rate) - compute_tax(amount, tax_pct)\n\ndef batch_total(amounts: list) -> int:\n    return sum(round_cents(a) for a in amounts if a > 0)\n"
+      }
+    },
+    "lf_tax_sign": {
+      "case": "case_14",
+      "sha256": "c027d872e04aba07e70361cb51db8a3313b816e8b02c09f068084c1d17e40a90",
+      "sources": {
+        "tax.py": "from rounding import round_cents\n\ndef compute_tax(amount: float, pct: float = 0.08) -> int:\n    if amount <= 0:\n        return 0\n    return round_cents(amount * pct)\n\ndef is_tax_exempt(code: str) -> bool:\n    return code in {'EDU', 'NONPROFIT'}\n"
+      }
+    },
+    "lf_val_bound": {
+      "case": "case_32",
+      "sha256": "95527cdd6873ea1864bcb68ddacbe3ef481e72be6d6031f6682cfded0b329210",
+      "sources": {
+        "validator.py": "def validate_transfer(amount: float, balance: float) -> bool:\n    if amount <= 0:\n        return False\n    return amount <= balance\n\ndef validate_account_id(acc_id: str) -> bool:\n    return bool(acc_id) and acc_id.startswith('ACC-')\n"
+      }
+    },
+    "qb_bucketsort": {
+      "case": "case_24",
+      "sha256": "cd2915ac43cabc900316f4c15fde43b8f2270b6832d8ff12341dc11477dbea1f",
+      "sources": {
+        "solution.py": "def bucketsort(arr, k):\n    counts = [0] * k\n    for x in arr:\n        counts[x] += 1\n\n    sorted_arr = []\n    for i, count in enumerate(counts):\n        sorted_arr.extend([i] * count)\n\n    return sorted_arr\n\n\n\n\"\"\"\nBucket Sort\n\n\nInput:\n    arr: A list of small ints\n    k: Upper bound of the size of the ints in arr (not inclusive)\n\nPrecondition:\n    all(isinstance(x, int) and 0 <= x < k for x in arr)\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n"
+      }
+    },
+    "qb_get_factors": {
+      "case": "case_15",
+      "sha256": "7c1c25d12657f8889c4b97495f9a68201fadca097521728c531fc8a2f6f28741",
+      "sources": {
+        "solution.py": "\ndef get_factors(n):\n    if n == 1:\n        return []\n\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n\n    return [n]\n\n\n\"\"\"\nPrime Factorization\n\n\nFactors an int using naive trial division.\n\nInput:\n    n: An int to factor\n\nOutput:\n    A list of the prime factors of n in sorted order with repetition\n\nPrecondition:\n    n >= 1\n\nExamples:\n    >>> get_factors(1)\n    []\n    >>> get_factors(100)\n    [2, 2, 5, 5]\n    >>> get_factors(101)\n    [101]\n\"\"\"\n"
+      }
+    },
+    "qb_is_valid_parenthesization": {
+      "case": "case_26",
+      "sha256": "a0af7584956610dff40bc36721a598e350db9837f1ecb480c10e5dc86a3b0f06",
+      "sources": {
+        "solution.py": "\ndef is_valid_parenthesization(parens):\n    depth = 0\n    for paren in parens:\n        if paren == '(':\n            depth += 1\n        else:\n            depth -= 1\n            if depth < 0:\n                return False\n\n    return depth == 0\n\n\n\"\"\"\nNested Parens\nInput:\n    parens: A string of parentheses\n\nPrecondition:\n    all(paren in '()' for paren in parens)\n\nOutput:\n    Whether the parentheses are properly nested\n\nExamples:\n    >>> is_valid_parenthesization('((()()))()')\n    True\n    >>> is_valid_parenthesization(')()(')\n    False\n\"\"\"\n"
+      }
+    },
+    "qb_max_sublist_sum": {
+      "case": "case_16",
+      "sha256": "776059812a221e964f936a371dc82a7d83abcc329c9b87012d6854c9487f90d2",
+      "sources": {
+        "solution.py": "\ndef max_sublist_sum(arr):\n    max_ending_here = 0\n    max_so_far = 0\n\n    for x in arr:\n        max_ending_here = max(0, max_ending_here + x)\n        max_so_far = max(max_so_far, max_ending_here)\n\n    return max_so_far\n\n\n\"\"\"\nMax Sublist Sum\nmax-sublist-sum\n\nEfficient equivalent to max(sum(arr[i:j]) for 0 <= i <= j <= len(arr))\n\nAlgorithm source: WordAligned.org by Thomas Guest\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The maximum sublist sum\n\nExample:\n    >>> max_sublist_sum([4, -5, 2, 1, -1, 3])\n    5\n\"\"\"\n"
+      }
+    },
+    "qb_next_permutation": {
+      "case": "case_18",
+      "sha256": "0dd99fded915e3b63656d41e5725902d2727234faa6cbe31893c9f0231d5347c",
+      "sources": {
+        "solution.py": "\ndef next_permutation(perm):\n    for i in range(len(perm) - 2, -1, -1):\n        if perm[i] < perm[i + 1]:\n            for j in range(len(perm) - 1, i, -1):\n                if perm[j] > perm[i]:\n                    next_perm = list(perm)\n                    next_perm[i], next_perm[j] = perm[j], perm[i]\n                    next_perm[i + 1:] = reversed(next_perm[i + 1:])\n                    return next_perm\n\n\n\n\"\"\"\nNext Permutation\nnext-perm\n\n\nInput:\n    perm: A list of unique ints\n\nPrecondition:\n    perm is not sorted in reverse order\n\nOutput:\n    The lexicographically next permutation of the elements of perm\n\nExample:\n    >>> next_permutation([3, 2, 4, 1])\n    [3, 4, 1, 2]\n\"\"\"\n"
+      }
+    },
+    "qb_pascal": {
+      "case": "case_20",
+      "sha256": "b8bbdca97b65bc8b329b12d5903b2deeed96bee55cf6e92c173666594b8bb112",
+      "sources": {
+        "solution.py": "\ndef pascal(n):\n    rows = [[1]]\n    for r in range(1, n):\n        row = []\n        for c in range(0, r + 1):\n            upleft = rows[r - 1][c - 1] if c > 0 else 0\n            upright = rows[r - 1][c] if c < r else 0\n            row.append(upleft + upright)\n        rows.append(row)\n\n    return rows\n\n\n\"\"\"\nPascal's Triangle\npascal\n\n\n\nInput:\n    n: The number of rows to return\n\nPrecondition:\n    n >= 1\n\nOutput:\n    The first n rows of Pascal's triangle as a list of n lists\n\nExample:\n    >>> pascal(5)\n    [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]]\n\"\"\"\n"
+      }
+    },
+    "qb_powerset": {
+      "case": "case_23",
+      "sha256": "4e7a9144d9d36c94a230c1f8d3e8592d4ac41ae12b594a1b91b74a447b1b814f",
+      "sources": {
+        "solution.py": "\ndef powerset(arr):\n    if arr:\n        first, *rest = arr #python3 just like car and cdr (in this case anyway..)\n        rest_subsets = powerset(rest)\n        return rest_subsets + [[first] + subset for subset in rest_subsets]\n    else:\n        return [[]]\n\n\n\"\"\"\nPower Set\n\nInput:\n    arr: A list\n\nPrecondition:\n    arr has no duplicate elements\n\nOutput:\n    A list of lists, each representing a different subset of arr. The empty set is always a subset of arr, and arr is always a subset of arr.\n\nExample:\n    >>> powerset(['a', 'b', 'c'])\n    [[], ['c'], ['b'], ['b', 'c'], ['a'], ['a', 'c'], ['a', 'b'], ['a', 'b', 'c']]\n\"\"\"\n"
+      }
+    },
+    "qb_quicksort": {
+      "case": "case_13",
+      "sha256": "a8c3209e71dc10adba0f8fb469c74b75491d34c4f99041662c80c1226f79697a",
+      "sources": {
+        "solution.py": "def quicksort(arr):\n    if not arr:\n        return []\n\n    pivot = arr[0]\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\n    greater = quicksort([x for x in arr[1:] if x > pivot])\n    equal = [x for x in arr if x == pivot]\n    return lesser + equal + greater\n\n\"\"\"\nQuickSort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n"
+      }
+    },
+    "qb_rpn_eval": {
+      "case": "case_21",
+      "sha256": "bd0389313b4f359055f5250eb456db6c785f307e4267aa208d2ddc114ed02f52",
+      "sources": {
+        "solution.py": "\ndef rpn_eval(tokens):\n    def op(symbol, a, b):\n        return {\n            '+': lambda a, b: a + b,\n            '-': lambda a, b: a - b,\n            '*': lambda a, b: a * b,\n            '/': lambda a, b: a / b\n        }[symbol](a, b)\n\n    stack = []\n\n    for token in tokens:\n        if isinstance(token, float):\n            stack.append(token)\n        else:\n            b = stack.pop()\n            a = stack.pop()\n            stack.append(\n                op(token, a, b)\n            )\n\n    return stack.pop()\n\n\n\n\"\"\"\nReverse Polish Notation\n\nFour-function calculator with input given in Reverse Polish Notation (RPN).\n\nInput:\n    A list of values and operators encoded as floats and strings\n\nPrecondition:\n    all(\n        isinstance(token, float) or token in ('+', '-', '*', '/') for token in tokens\n    )\n\nExample:\n    >>> rpn_eval([3.0, 5.0, '+', 2.0, '/'])\n    4.0\n\"\"\"\n"
+      }
+    },
+    "qb_shunting_yard": {
+      "case": "case_07",
+      "sha256": "d2eb28e82df4279bc71b53e53123e8ee423308972e56fbea0626687fa45c2956",
+      "sources": {
+        "solution.py": "\ndef shunting_yard(tokens):\n    precedence = {\n        '+': 1,\n        '-': 1,\n        '*': 2,\n        '/': 2\n    }\n\n    rpntokens = []\n    opstack = []\n    for token in tokens:\n        if isinstance(token, int):\n            rpntokens.append(token)\n        else:\n            while opstack and precedence[token] <= precedence[opstack[-1]]:\n                rpntokens.append(opstack.pop())\n            opstack.append(token)\n\n    while opstack:\n        rpntokens.append(opstack.pop())\n\n    return rpntokens\n\n\n\"\"\"\nInfix to RPN Conversion\nshunting-yard\n\n\nUses Dijkstra's shunting-yard algorithm to transform infix notation into equivalent Reverse Polish Notation.\n\nInput:\n    tokens: A list of tokens in infix notation\n\nPrecondition:\n    all(isinstance(token, int) or token in '+-*/' for token in tokens)\n\nOutput:\n    The input tokens reordered into Reverse Polish Notation\n\nExamples:\n    >>> shunting_yard([10, '-', 5, '-', 2])\n    [10, 5, '-', 2, '-']\n    >>> shunting_yard([34, '-', 12, '/', 5])\n    [34, 12, 5, '/' ,'-']\n    >>> shunting_yard([4, '+', 9, '*', 9, '-', 10, '+', 13])\n    [4, 9, 9, '*', '+', 10, '-', 13, '+']\n\"\"\"\n"
+      }
+    },
+    "qb_sieve": {
+      "case": "case_08",
+      "sha256": "3241286cdaaf123cb145b878f4c518fc05970bbd35b64280060fd385c18dd68b",
+      "sources": {
+        "solution.py": "def sieve(max):\n    primes = []\n    for n in range(2, max + 1):\n        if all(n % p > 0 for p in primes):\n            primes.append(n)\n    return primes\n\n\"\"\"\nSieve of Eratosthenes\nprime-sieve\n\nInput:\n    max: A positive int representing an upper bound.\n\nOutput:\n    A list containing all primes up to and including max\n\"\"\"\n"
+      }
+    },
+    "qb_to_base": {
+      "case": "case_28",
+      "sha256": "bc783a61aa020b693dcea580815fd8f9ad5ec1f97fc55880a582f206826b597f",
+      "sources": {
+        "solution.py": "\nimport string\ndef to_base(num, b):\n    result = ''\n    alphabet = string.digits + string.ascii_uppercase\n    while num > 0:\n        i = num % b\n        num = num // b\n        result = result + alphabet[i]\n    return result[::-1]\n\n\n\n\"\"\"\nInteger Base Conversion\nbase-conversion\n\n\nInput:\n    num: A base-10 integer to convert.\n    b: The target base to convert it to.\n\nPrecondition:\n    num > 0, 2 <= b <= 36.\n\nOutput:\n    A string representing the value of num in base b.\n\nExample:\n    >>> to_base(31, 16)\n    '1F'\n\"\"\"\n"
+      }
+    },
+    "qv_agg_filt": {
+      "case": "case_30",
+      "sha256": "84215959c63745d73b97ab74775c3bef882f2e0e1f8dcf3364b68b730c902abf",
+      "sources": {
+        "agg.py": "from filter_ops import filter_rows\n\ndef mean_col(rows: list, col: str) -> float:\n    vals = [r[col] for r in rows if col in r]\n    if not vals:\n        return 0.0\n    return round(sum(vals) / len(vals), 3)\n\ndef filtered_count(rows: list, col: str, min_val: int) -> int:\n    return len(filter_rows(rows, col, min_val))\n"
+      }
+    },
+    "qv_cache_def": {
+      "case": "case_01",
+      "sha256": "969bf113d2ec52b9e60f0cf7fdc50270ca9e8f7982177218d216b6a0b8798867",
+      "sources": {
+        "cache.py": "from codec import encode_key\n\ndef cache_get(store: dict, ns: str, key: str, default=None):\n    return store.get(encode_key(ns, key), default)\n\ndef cache_size(store: dict) -> int:\n    return len(store)\n"
+      }
+    },
+    "qv_codec_sep": {
+      "case": "case_22",
+      "sha256": "7b7a28ab80bb0da1c04c1e3edc85277f99cbdebfde42fd64bae37db4f2c5e7b2",
+      "sources": {
+        "codec.py": "def encode_key(ns: str, key: str) -> str:\n    return f'{ns}:{key}'\n\ndef decode_key(raw: str) -> tuple:\n    ns, key = raw.split(':', 1)\n    return ns, key\n"
+      }
+    },
+    "qv_evict_cnt": {
+      "case": "case_09",
+      "sha256": "61577c59d133796332bea60d23391069bf53761e2b5eda70bfb53db2b410f5a1",
+      "sources": {
+        "eviction.py": "def select_victims(keys: list, cap: int) -> list:\n    if len(keys) <= cap:\n        return []\n    return keys[:len(keys) - cap]\n\ndef needs_eviction(count: int, cap: int) -> bool:\n    return count > cap\n"
+      }
+    },
+    "qv_filt_eq": {
+      "case": "case_11",
+      "sha256": "612bb1a1a506bea4929ef30d33229768f0e686213764899e88687a9c024cdaa8",
+      "sources": {
+        "filter_ops.py": "def filter_rows(rows: list, col: str, min_val: int) -> list:\n    return [r for r in rows if r.get(col, 0) >= min_val]\n\ndef project_cols(rows: list, cols: list) -> list:\n    return [{c: r.get(c) for c in cols} for r in rows]\n"
+      }
+    },
+    "qv_plan_eq": {
+      "case": "case_36",
+      "sha256": "33dfe49634cdf000174a8f9b595869412bf8a24da40cedfd8e9218953fafdca1",
+      "sources": {
+        "planner.py": "def choose_scan(rows: int, selectivity: float) -> str:\n    if rows >= 1000 and selectivity <= 0.15:\n        return 'index_scan'\n    return 'seq_scan'\n\ndef estimate_cost(rows: int, factor: float = 1.0) -> float:\n    return round(rows * factor, 2)\n"
+      }
+    },
+    "rm_auth_slice": {
+      "case": "case_27",
+      "sha256": "cac2b991da718c51d722242826a77f4b6b445c9082c184a5fef8eef97d7494cc",
+      "sources": {
+        "auth.py": "from headers import normalize_header\n\ndef extract_bearer(hdrs: dict) -> str:\n    for k, v in hdrs.items():\n        if normalize_header(k) == 'authorization' and v.startswith('Bearer '):\n            return v[len('Bearer '):]\n    return ''\n\ndef is_admin_scope(scopes: list) -> bool:\n    return 'admin' in scopes\n"
+      }
+    },
+    "rm_brk_thresh": {
+      "case": "case_19",
+      "sha256": "6d0f21c849f308403da943ba51a8475116d0010a0dafe0aeffca79431c5f994d",
+      "sources": {
+        "breaker.py": "def should_trip(failures: int, threshold: int = 5) -> bool:\n    return failures >= threshold\n\ndef cooldown_ms(attempt: int) -> int:\n    return min(30000, 1000 * (2 ** attempt))\n"
+      }
+    },
+    "rm_met_zero": {
+      "case": "case_35",
+      "sha256": "7ae61ec830dcb9336a6240d88bb61ec6df049d9ae944ab5d99cb68289727f2e9",
+      "sources": {
+        "metrics.py": "def error_ratio(errors: int, total: int) -> float:\n    if total <= 0:\n        return 0.0\n    return round(errors / total, 4)\n\ndef p99_budget_ok(p99_ms: float, slo_ms: float) -> bool:\n    return p99_ms <= slo_ms\n"
+      }
+    },
+    "rm_ret_503": {
+      "case": "case_17",
+      "sha256": "1cc0c504e2d17601e8df6a26cc9f658aae9d6e8f6304f0f2bb9cf163d73a4a32",
+      "sources": {
+        "retry.py": "from breaker import should_trip\n\ndef can_retry(status: int, failures: int, threshold: int = 5) -> bool:\n    if should_trip(failures, threshold):\n        return False\n    return status in {502, 503, 504}\n\ndef max_attempts(idempotent: bool) -> int:\n    return 3 if idempotent else 1\n"
+      }
+    },
+    "rm_rl_bound": {
+      "case": "case_25",
+      "sha256": "c77500ad68db6c31d7aebb618dbf1097c6ef53b5d6a471415617fc86eb844056",
+      "sources": {
+        "ratelimit.py": "def allow_request(tokens: int, cost: int = 1) -> tuple:\n    if tokens >= cost:\n        return True, tokens - cost\n    return False, tokens\n\ndef refill_tokens(current: int, added: int, cap: int) -> int:\n    return min(cap, current + added)\n"
+      }
+    },
+    "rm_rtr_404": {
+      "case": "case_33",
+      "sha256": "eeb4b7791bd4e375cd4b45d23bbf485559aff272bcc317a26c0680e2aae00c85",
+      "sources": {
+        "router.py": "from headers import normalize_header\n\ndef match_route(path: str, table: dict) -> str:\n    for prefix, target in table.items():\n        if path.startswith(prefix):\n            return target\n    return '404'\n\ndef canonical_host(host: str) -> str:\n    return normalize_header(host).split(':')[0]\n"
+      }
+    },
+    "sc_dag_sub": {
+      "case": "case_04",
+      "sha256": "2ceaff8408ff1204d43e5ce3f0aeb5ae88caf5fcdc7cbfbdbff0c7eed37c5784",
+      "sources": {
+        "dag.py": "def ready_tasks(deps: dict, done: set) -> list:\n    return sorted(t for t, ds in deps.items() if t not in done and set(ds).issubset(done))\n\ndef leaf_tasks(deps: dict) -> list:\n    return sorted(t for t, ds in deps.items() if not ds)\n"
+      }
+    },
+    "sc_disp_sort": {
+      "case": "case_12",
+      "sha256": "71de2cbc4f96d7537b4c2c34cfaa1fc8968a598dac711242372cd31bd7bfb95f",
+      "sources": {
+        "dispatch.py": "from quota import fits_quota\nfrom priority import effective_priority\n\ndef select_batch(jobs: list, used: int, limit: int) -> list:\n    ranked = sorted(jobs, key=lambda j: effective_priority(j['prio'], j['wait']), reverse=True)\n    chosen, cur = [], used\n    for j in ranked:\n        if fits_quota(cur, j['cpu'], limit):\n            chosen.append(j['id'])\n            cur += j['cpu']\n    return chosen\n\ndef count_pending(jobs: list) -> int:\n    return len(jobs)\n"
+      }
+    },
+    "sc_lease_eq": {
+      "case": "case_06",
+      "sha256": "f6336abb9c81d61de5b5491682a1176e7a8165f0838b02032939794617414f35",
+      "sources": {
+        "lease.py": "def lease_expired(now_s: int, issued_s: int, ttl_s: int = 30) -> bool:\n    return (now_s - issued_s) >= ttl_s\n\ndef renew_deadline(now_s: int, ttl_s: int = 30) -> int:\n    return now_s + ttl_s\n"
+      }
+    },
+    "sc_prio_div": {
+      "case": "case_10",
+      "sha256": "e7a540c3f8c72c63a2c3f659f4ad244d39e3dd366bf417972c78a3f55bf194e0",
+      "sources": {
+        "priority.py": "def effective_priority(base: int, wait_s: int) -> int:\n    return base + (wait_s // 60)\n\ndef is_urgent(score: int) -> bool:\n    return score >= 10\n"
+      }
+    },
+    "sc_quota_eq": {
+      "case": "case_31",
+      "sha256": "6a3ac374bae8fa04c08373938a2b6bb1dab88977ac16d9c4078b1f40de83e99c",
+      "sources": {
+        "quota.py": "def fits_quota(used: int, req: int, limit: int) -> bool:\n    return used + req <= limit\n\ndef headroom(used: int, limit: int) -> int:\n    return max(0, limit - used)\n"
+      }
+    },
+    "sc_requeue_ttl": {
+      "case": "case_34",
+      "sha256": "c90da4ca7df8e29cbaf9fe887cb7977c6c1d3ccf88f46145e9fb2bc46979df56",
+      "sources": {
+        "backoff.py": "from lease import lease_expired\n\ndef next_delay_s(retries: int, base_s: int = 2) -> int:\n    return min(60, base_s * (2 ** retries))\n\ndef should_requeue(now_s: int, issued_s: int, ttl_s: int = 30) -> bool:\n    return lease_expired(now_s, issued_s, ttl_s)\n"
+      }
+    }
+  },
+  "C": {
+    "lf_audit_ok": {
+      "case": "case_33",
+      "sha256": "b1f9e47fd1190c3c1a103f4bbec219ec1d07c41d499a9154912220a9090b7666",
+      "sources": {
+        "audit.py": "def make_entry(tx_id: str, cents: int) -> dict:\n    return {'tx_id': tx_id, 'cents': cents, 'ok': cents >= 0}\n\ndef summarize_entries(entries: list) -> int:\n    return sum(e['cents'] for e in entries if e.get('ok'))\n"
+      }
+    },
+    "lf_exp_fmt": {
+      "case": "case_32",
+      "sha256": "84b7d5a1c74d1200a24dd7b7417f52f917b4116d68716fcf6ff43367ec98042a",
+      "sources": {
+        "exporter.py": "from rounding import format_cents\n\ndef export_csv_row(tx_id: str, cents: int) -> str:\n    return f'{tx_id},{format_cents(cents)}'\n\ndef csv_header() -> str:\n    return 'tx_id,amount'\n"
+      }
+    },
+    "lf_fee_neg": {
+      "case": "case_07",
+      "sha256": "728fd984ab722b5fca22328a7a12c1c53eb53604bb41a7cf4896d9e5f1d24d0a",
+      "sources": {
+        "fees.py": "from rounding import round_cents\n\ndef compute_fee(amount: float, rate: float = 0.025) -> int:\n    if amount <= 0:\n        return 0\n    return round_cents(amount * rate)\n\ndef flat_surcharge(tier: str) -> int:\n    return 50 if tier == 'express' else 0\n"
+      }
+    },
+    "lf_recon_sub": {
+      "case": "case_20",
+      "sha256": "0e9cd8aa4c5e3d5565581a8e46542153ff90da2d1660d017a74a6e58df023e5c",
+      "sources": {
+        "reconciler.py": "from fees import compute_fee\nfrom tax import compute_tax\nfrom rounding import round_cents\n\ndef net_settlement_cents(amount: float, rate: float = 0.025, tax_pct: float = 0.08) -> int:\n    gross = round_cents(amount)\n    return gross - compute_fee(amount, rate) - compute_tax(amount, tax_pct)\n\ndef batch_total(amounts: list) -> int:\n    return sum(round_cents(a) for a in amounts if a > 0)\n"
+      }
+    },
+    "lf_tax_sign": {
+      "case": "case_06",
+      "sha256": "c027d872e04aba07e70361cb51db8a3313b816e8b02c09f068084c1d17e40a90",
+      "sources": {
+        "tax.py": "from rounding import round_cents\n\ndef compute_tax(amount: float, pct: float = 0.08) -> int:\n    if amount <= 0:\n        return 0\n    return round_cents(amount * pct)\n\ndef is_tax_exempt(code: str) -> bool:\n    return code in {'EDU', 'NONPROFIT'}\n"
+      }
+    },
+    "lf_val_bound": {
+      "case": "case_03",
+      "sha256": "95527cdd6873ea1864bcb68ddacbe3ef481e72be6d6031f6682cfded0b329210",
+      "sources": {
+        "validator.py": "def validate_transfer(amount: float, balance: float) -> bool:\n    if amount <= 0:\n        return False\n    return amount <= balance\n\ndef validate_account_id(acc_id: str) -> bool:\n    return bool(acc_id) and acc_id.startswith('ACC-')\n"
+      }
+    },
+    "qb_bucketsort": {
+      "case": "case_10",
+      "sha256": "cd2915ac43cabc900316f4c15fde43b8f2270b6832d8ff12341dc11477dbea1f",
+      "sources": {
+        "solution.py": "def bucketsort(arr, k):\n    counts = [0] * k\n    for x in arr:\n        counts[x] += 1\n\n    sorted_arr = []\n    for i, count in enumerate(counts):\n        sorted_arr.extend([i] * count)\n\n    return sorted_arr\n\n\n\n\"\"\"\nBucket Sort\n\n\nInput:\n    arr: A list of small ints\n    k: Upper bound of the size of the ints in arr (not inclusive)\n\nPrecondition:\n    all(isinstance(x, int) and 0 <= x < k for x in arr)\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n"
+      }
+    },
+    "qb_get_factors": {
+      "case": "case_01",
+      "sha256": "7c1c25d12657f8889c4b97495f9a68201fadca097521728c531fc8a2f6f28741",
+      "sources": {
+        "solution.py": "\ndef get_factors(n):\n    if n == 1:\n        return []\n\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n\n    return [n]\n\n\n\"\"\"\nPrime Factorization\n\n\nFactors an int using naive trial division.\n\nInput:\n    n: An int to factor\n\nOutput:\n    A list of the prime factors of n in sorted order with repetition\n\nPrecondition:\n    n >= 1\n\nExamples:\n    >>> get_factors(1)\n    []\n    >>> get_factors(100)\n    [2, 2, 5, 5]\n    >>> get_factors(101)\n    [101]\n\"\"\"\n"
+      }
+    },
+    "qb_is_valid_parenthesization": {
+      "case": "case_17",
+      "sha256": "a0af7584956610dff40bc36721a598e350db9837f1ecb480c10e5dc86a3b0f06",
+      "sources": {
+        "solution.py": "\ndef is_valid_parenthesization(parens):\n    depth = 0\n    for paren in parens:\n        if paren == '(':\n            depth += 1\n        else:\n            depth -= 1\n            if depth < 0:\n                return False\n\n    return depth == 0\n\n\n\"\"\"\nNested Parens\nInput:\n    parens: A string of parentheses\n\nPrecondition:\n    all(paren in '()' for paren in parens)\n\nOutput:\n    Whether the parentheses are properly nested\n\nExamples:\n    >>> is_valid_parenthesization('((()()))()')\n    True\n    >>> is_valid_parenthesization(')()(')\n    False\n\"\"\"\n"
+      }
+    },
+    "qb_max_sublist_sum": {
+      "case": "case_30",
+      "sha256": "776059812a221e964f936a371dc82a7d83abcc329c9b87012d6854c9487f90d2",
+      "sources": {
+        "solution.py": "\ndef max_sublist_sum(arr):\n    max_ending_here = 0\n    max_so_far = 0\n\n    for x in arr:\n        max_ending_here = max(0, max_ending_here + x)\n        max_so_far = max(max_so_far, max_ending_here)\n\n    return max_so_far\n\n\n\"\"\"\nMax Sublist Sum\nmax-sublist-sum\n\nEfficient equivalent to max(sum(arr[i:j]) for 0 <= i <= j <= len(arr))\n\nAlgorithm source: WordAligned.org by Thomas Guest\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The maximum sublist sum\n\nExample:\n    >>> max_sublist_sum([4, -5, 2, 1, -1, 3])\n    5\n\"\"\"\n"
+      }
+    },
+    "qb_next_permutation": {
+      "case": "case_35",
+      "sha256": "0dd99fded915e3b63656d41e5725902d2727234faa6cbe31893c9f0231d5347c",
+      "sources": {
+        "solution.py": "\ndef next_permutation(perm):\n    for i in range(len(perm) - 2, -1, -1):\n        if perm[i] < perm[i + 1]:\n            for j in range(len(perm) - 1, i, -1):\n                if perm[j] > perm[i]:\n                    next_perm = list(perm)\n                    next_perm[i], next_perm[j] = perm[j], perm[i]\n                    next_perm[i + 1:] = reversed(next_perm[i + 1:])\n                    return next_perm\n\n\n\n\"\"\"\nNext Permutation\nnext-perm\n\n\nInput:\n    perm: A list of unique ints\n\nPrecondition:\n    perm is not sorted in reverse order\n\nOutput:\n    The lexicographically next permutation of the elements of perm\n\nExample:\n    >>> next_permutation([3, 2, 4, 1])\n    [3, 4, 1, 2]\n\"\"\"\n"
+      }
+    },
+    "qb_pascal": {
+      "case": "case_08",
+      "sha256": "b8bbdca97b65bc8b329b12d5903b2deeed96bee55cf6e92c173666594b8bb112",
+      "sources": {
+        "solution.py": "\ndef pascal(n):\n    rows = [[1]]\n    for r in range(1, n):\n        row = []\n        for c in range(0, r + 1):\n            upleft = rows[r - 1][c - 1] if c > 0 else 0\n            upright = rows[r - 1][c] if c < r else 0\n            row.append(upleft + upright)\n        rows.append(row)\n\n    return rows\n\n\n\"\"\"\nPascal's Triangle\npascal\n\n\n\nInput:\n    n: The number of rows to return\n\nPrecondition:\n    n >= 1\n\nOutput:\n    The first n rows of Pascal's triangle as a list of n lists\n\nExample:\n    >>> pascal(5)\n    [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]]\n\"\"\"\n"
+      }
+    },
+    "qb_powerset": {
+      "case": "case_09",
+      "sha256": "4e7a9144d9d36c94a230c1f8d3e8592d4ac41ae12b594a1b91b74a447b1b814f",
+      "sources": {
+        "solution.py": "\ndef powerset(arr):\n    if arr:\n        first, *rest = arr #python3 just like car and cdr (in this case anyway..)\n        rest_subsets = powerset(rest)\n        return rest_subsets + [[first] + subset for subset in rest_subsets]\n    else:\n        return [[]]\n\n\n\"\"\"\nPower Set\n\nInput:\n    arr: A list\n\nPrecondition:\n    arr has no duplicate elements\n\nOutput:\n    A list of lists, each representing a different subset of arr. The empty set is always a subset of arr, and arr is always a subset of arr.\n\nExample:\n    >>> powerset(['a', 'b', 'c'])\n    [[], ['c'], ['b'], ['b', 'c'], ['a'], ['a', 'c'], ['a', 'b'], ['a', 'b', 'c']]\n\"\"\"\n"
+      }
+    },
+    "qb_quicksort": {
+      "case": "case_31",
+      "sha256": "dcb561e78b6c80e6db665d6a66c75dabedf4ef3c534a7060481018bcffdaf4ea",
+      "sources": {
+        "solution.py": "def quicksort(arr):\n    if not arr:\n        return []\n\n    pivot = arr[0]\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\n    greater = quicksort([x for x in arr[1:] if x > pivot])\n    return lesser + [x for x in arr if x == pivot] + greater\n\n\"\"\"\nQuickSort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n"
+      }
+    },
+    "qb_rpn_eval": {
+      "case": "case_13",
+      "sha256": "bd0389313b4f359055f5250eb456db6c785f307e4267aa208d2ddc114ed02f52",
+      "sources": {
+        "solution.py": "\ndef rpn_eval(tokens):\n    def op(symbol, a, b):\n        return {\n            '+': lambda a, b: a + b,\n            '-': lambda a, b: a - b,\n            '*': lambda a, b: a * b,\n            '/': lambda a, b: a / b\n        }[symbol](a, b)\n\n    stack = []\n\n    for token in tokens:\n        if isinstance(token, float):\n            stack.append(token)\n        else:\n            b = stack.pop()\n            a = stack.pop()\n            stack.append(\n                op(token, a, b)\n            )\n\n    return stack.pop()\n\n\n\n\"\"\"\nReverse Polish Notation\n\nFour-function calculator with input given in Reverse Polish Notation (RPN).\n\nInput:\n    A list of values and operators encoded as floats and strings\n\nPrecondition:\n    all(\n        isinstance(token, float) or token in ('+', '-', '*', '/') for token in tokens\n    )\n\nExample:\n    >>> rpn_eval([3.0, 5.0, '+', 2.0, '/'])\n    4.0\n\"\"\"\n"
+      }
+    },
+    "qb_shunting_yard": {
+      "case": "case_02",
+      "sha256": "d2eb28e82df4279bc71b53e53123e8ee423308972e56fbea0626687fa45c2956",
+      "sources": {
+        "solution.py": "\ndef shunting_yard(tokens):\n    precedence = {\n        '+': 1,\n        '-': 1,\n        '*': 2,\n        '/': 2\n    }\n\n    rpntokens = []\n    opstack = []\n    for token in tokens:\n        if isinstance(token, int):\n            rpntokens.append(token)\n        else:\n            while opstack and precedence[token] <= precedence[opstack[-1]]:\n                rpntokens.append(opstack.pop())\n            opstack.append(token)\n\n    while opstack:\n        rpntokens.append(opstack.pop())\n\n    return rpntokens\n\n\n\"\"\"\nInfix to RPN Conversion\nshunting-yard\n\n\nUses Dijkstra's shunting-yard algorithm to transform infix notation into equivalent Reverse Polish Notation.\n\nInput:\n    tokens: A list of tokens in infix notation\n\nPrecondition:\n    all(isinstance(token, int) or token in '+-*/' for token in tokens)\n\nOutput:\n    The input tokens reordered into Reverse Polish Notation\n\nExamples:\n    >>> shunting_yard([10, '-', 5, '-', 2])\n    [10, 5, '-', 2, '-']\n    >>> shunting_yard([34, '-', 12, '/', 5])\n    [34, 12, 5, '/' ,'-']\n    >>> shunting_yard([4, '+', 9, '*', 9, '-', 10, '+', 13])\n    [4, 9, 9, '*', '+', 10, '-', 13, '+']\n\"\"\"\n"
+      }
+    },
+    "qb_sieve": {
+      "case": "case_05",
+      "sha256": "3241286cdaaf123cb145b878f4c518fc05970bbd35b64280060fd385c18dd68b",
+      "sources": {
+        "solution.py": "def sieve(max):\n    primes = []\n    for n in range(2, max + 1):\n        if all(n % p > 0 for p in primes):\n            primes.append(n)\n    return primes\n\n\"\"\"\nSieve of Eratosthenes\nprime-sieve\n\nInput:\n    max: A positive int representing an upper bound.\n\nOutput:\n    A list containing all primes up to and including max\n\"\"\"\n"
+      }
+    },
+    "qb_to_base": {
+      "case": "case_14",
+      "sha256": "4671e71ca5db8f2c38997a2519a6f679b3355f79bf99da1fe004f065b287ddef",
+      "sources": {
+        "solution.py": "\nimport string\ndef to_base(num, b):\n    result = ''\n    alphabet = string.digits + string.ascii_uppercase\n    while num > 0:\n        i = num % b\n        num = num // b\n        result = alphabet[i] + result\n    return result\n\n\n\n\"\"\"\nInteger Base Conversion\nbase-conversion\n\n\nInput:\n    num: A base-10 integer to convert.\n    b: The target base to convert it to.\n\nPrecondition:\n    num > 0, 2 <= b <= 36.\n\nOutput:\n    A string representing the value of num in base b.\n\nExample:\n    >>> to_base(31, 16)\n    '1F'\n\"\"\"\n"
+      }
+    },
+    "qv_agg_filt": {
+      "case": "case_24",
+      "sha256": "84215959c63745d73b97ab74775c3bef882f2e0e1f8dcf3364b68b730c902abf",
+      "sources": {
+        "agg.py": "from filter_ops import filter_rows\n\ndef mean_col(rows: list, col: str) -> float:\n    vals = [r[col] for r in rows if col in r]\n    if not vals:\n        return 0.0\n    return round(sum(vals) / len(vals), 3)\n\ndef filtered_count(rows: list, col: str, min_val: int) -> int:\n    return len(filter_rows(rows, col, min_val))\n"
+      }
+    },
+    "qv_cache_def": {
+      "case": "case_29",
+      "sha256": "969bf113d2ec52b9e60f0cf7fdc50270ca9e8f7982177218d216b6a0b8798867",
+      "sources": {
+        "cache.py": "from codec import encode_key\n\ndef cache_get(store: dict, ns: str, key: str, default=None):\n    return store.get(encode_key(ns, key), default)\n\ndef cache_size(store: dict) -> int:\n    return len(store)\n"
+      }
+    },
+    "qv_codec_sep": {
+      "case": "case_19",
+      "sha256": "7b7a28ab80bb0da1c04c1e3edc85277f99cbdebfde42fd64bae37db4f2c5e7b2",
+      "sources": {
+        "codec.py": "def encode_key(ns: str, key: str) -> str:\n    return f'{ns}:{key}'\n\ndef decode_key(raw: str) -> tuple:\n    ns, key = raw.split(':', 1)\n    return ns, key\n"
+      }
+    },
+    "qv_evict_cnt": {
+      "case": "case_18",
+      "sha256": "61577c59d133796332bea60d23391069bf53761e2b5eda70bfb53db2b410f5a1",
+      "sources": {
+        "eviction.py": "def select_victims(keys: list, cap: int) -> list:\n    if len(keys) <= cap:\n        return []\n    return keys[:len(keys) - cap]\n\ndef needs_eviction(count: int, cap: int) -> bool:\n    return count > cap\n"
+      }
+    },
+    "qv_filt_eq": {
+      "case": "case_34",
+      "sha256": "612bb1a1a506bea4929ef30d33229768f0e686213764899e88687a9c024cdaa8",
+      "sources": {
+        "filter_ops.py": "def filter_rows(rows: list, col: str, min_val: int) -> list:\n    return [r for r in rows if r.get(col, 0) >= min_val]\n\ndef project_cols(rows: list, cols: list) -> list:\n    return [{c: r.get(c) for c in cols} for r in rows]\n"
+      }
+    },
+    "qv_plan_eq": {
+      "case": "case_36",
+      "sha256": "33dfe49634cdf000174a8f9b595869412bf8a24da40cedfd8e9218953fafdca1",
+      "sources": {
+        "planner.py": "def choose_scan(rows: int, selectivity: float) -> str:\n    if rows >= 1000 and selectivity <= 0.15:\n        return 'index_scan'\n    return 'seq_scan'\n\ndef estimate_cost(rows: int, factor: float = 1.0) -> float:\n    return round(rows * factor, 2)\n"
+      }
+    },
+    "rm_auth_slice": {
+      "case": "case_23",
+      "sha256": "89e6fcce27c9f63f331330492e68e2de3ee2ad0ba7f2942ac37da5720e33236a",
+      "sources": {
+        "auth.py": "from headers import normalize_header\n\ndef extract_bearer(hdrs: dict) -> str:\n    for k, v in hdrs.items():\n        if normalize_header(k) == 'authorization' and v.startswith('Bearer '):\n            return v[7:]\n    return ''\n\ndef is_admin_scope(scopes: list) -> bool:\n    return 'admin' in scopes\n"
+      }
+    },
+    "rm_brk_thresh": {
+      "case": "case_15",
+      "sha256": "6d0f21c849f308403da943ba51a8475116d0010a0dafe0aeffca79431c5f994d",
+      "sources": {
+        "breaker.py": "def should_trip(failures: int, threshold: int = 5) -> bool:\n    return failures >= threshold\n\ndef cooldown_ms(attempt: int) -> int:\n    return min(30000, 1000 * (2 ** attempt))\n"
+      }
+    },
+    "rm_met_zero": {
+      "case": "case_28",
+      "sha256": "7ae61ec830dcb9336a6240d88bb61ec6df049d9ae944ab5d99cb68289727f2e9",
+      "sources": {
+        "metrics.py": "def error_ratio(errors: int, total: int) -> float:\n    if total <= 0:\n        return 0.0\n    return round(errors / total, 4)\n\ndef p99_budget_ok(p99_ms: float, slo_ms: float) -> bool:\n    return p99_ms <= slo_ms\n"
+      }
+    },
+    "rm_ret_503": {
+      "case": "case_27",
+      "sha256": "1cc0c504e2d17601e8df6a26cc9f658aae9d6e8f6304f0f2bb9cf163d73a4a32",
+      "sources": {
+        "retry.py": "from breaker import should_trip\n\ndef can_retry(status: int, failures: int, threshold: int = 5) -> bool:\n    if should_trip(failures, threshold):\n        return False\n    return status in {502, 503, 504}\n\ndef max_attempts(idempotent: bool) -> int:\n    return 3 if idempotent else 1\n"
+      }
+    },
+    "rm_rl_bound": {
+      "case": "case_12",
+      "sha256": "c77500ad68db6c31d7aebb618dbf1097c6ef53b5d6a471415617fc86eb844056",
+      "sources": {
+        "ratelimit.py": "def allow_request(tokens: int, cost: int = 1) -> tuple:\n    if tokens >= cost:\n        return True, tokens - cost\n    return False, tokens\n\ndef refill_tokens(current: int, added: int, cap: int) -> int:\n    return min(cap, current + added)\n"
+      }
+    },
+    "rm_rtr_404": {
+      "case": "case_26",
+      "sha256": "eeb4b7791bd4e375cd4b45d23bbf485559aff272bcc317a26c0680e2aae00c85",
+      "sources": {
+        "router.py": "from headers import normalize_header\n\ndef match_route(path: str, table: dict) -> str:\n    for prefix, target in table.items():\n        if path.startswith(prefix):\n            return target\n    return '404'\n\ndef canonical_host(host: str) -> str:\n    return normalize_header(host).split(':')[0]\n"
+      }
+    },
+    "sc_dag_sub": {
+      "case": "case_04",
+      "sha256": "2ceaff8408ff1204d43e5ce3f0aeb5ae88caf5fcdc7cbfbdbff0c7eed37c5784",
+      "sources": {
+        "dag.py": "def ready_tasks(deps: dict, done: set) -> list:\n    return sorted(t for t, ds in deps.items() if t not in done and set(ds).issubset(done))\n\ndef leaf_tasks(deps: dict) -> list:\n    return sorted(t for t, ds in deps.items() if not ds)\n"
+      }
+    },
+    "sc_disp_sort": {
+      "case": "case_21",
+      "sha256": "71de2cbc4f96d7537b4c2c34cfaa1fc8968a598dac711242372cd31bd7bfb95f",
+      "sources": {
+        "dispatch.py": "from quota import fits_quota\nfrom priority import effective_priority\n\ndef select_batch(jobs: list, used: int, limit: int) -> list:\n    ranked = sorted(jobs, key=lambda j: effective_priority(j['prio'], j['wait']), reverse=True)\n    chosen, cur = [], used\n    for j in ranked:\n        if fits_quota(cur, j['cpu'], limit):\n            chosen.append(j['id'])\n            cur += j['cpu']\n    return chosen\n\ndef count_pending(jobs: list) -> int:\n    return len(jobs)\n"
+      }
+    },
+    "sc_lease_eq": {
+      "case": "case_11",
+      "sha256": "f6336abb9c81d61de5b5491682a1176e7a8165f0838b02032939794617414f35",
+      "sources": {
+        "lease.py": "def lease_expired(now_s: int, issued_s: int, ttl_s: int = 30) -> bool:\n    return (now_s - issued_s) >= ttl_s\n\ndef renew_deadline(now_s: int, ttl_s: int = 30) -> int:\n    return now_s + ttl_s\n"
+      }
+    },
+    "sc_prio_div": {
+      "case": "case_22",
+      "sha256": "e7a540c3f8c72c63a2c3f659f4ad244d39e3dd366bf417972c78a3f55bf194e0",
+      "sources": {
+        "priority.py": "def effective_priority(base: int, wait_s: int) -> int:\n    return base + (wait_s // 60)\n\ndef is_urgent(score: int) -> bool:\n    return score >= 10\n"
+      }
+    },
+    "sc_quota_eq": {
+      "case": "case_25",
+      "sha256": "6a3ac374bae8fa04c08373938a2b6bb1dab88977ac16d9c4078b1f40de83e99c",
+      "sources": {
+        "quota.py": "def fits_quota(used: int, req: int, limit: int) -> bool:\n    return used + req <= limit\n\ndef headroom(used: int, limit: int) -> int:\n    return max(0, limit - used)\n"
+      }
+    },
+    "sc_requeue_ttl": {
+      "case": "case_16",
+      "sha256": "c90da4ca7df8e29cbaf9fe887cb7977c6c1d3ccf88f46145e9fb2bc46979df56",
+      "sources": {
+        "backoff.py": "from lease import lease_expired\n\ndef next_delay_s(retries: int, base_s: int = 2) -> int:\n    return min(60, base_s * (2 ** retries))\n\ndef should_requeue(now_s: int, issued_s: int, ttl_s: int = 30) -> bool:\n    return lease_expired(now_s, issued_s, ttl_s)\n"
+      }
+    }
+  }
+}

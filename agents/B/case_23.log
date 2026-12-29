@@ -1,0 +1,107 @@
+test_00 (test_suite.Cases.test_00) ... FAIL
+test_01 (test_suite.Cases.test_01) ... FAIL
+test_02 (test_suite.Cases.test_02) ... FAIL
+test_03 (test_suite.Cases.test_03) ... ok
+test_04 (test_suite.Cases.test_04) ... FAIL
+
+======================================================================
+FAIL: test_00 (test_suite.Cases.test_00)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 6, in test_00
+    self.assertEqual(powerset(*[['a', 'b', 'c']]), [[], ['c'], ['b'], ['b', 'c'], ['a'], ['a', 'c'], ['a', 'b'], ['a', 'b', 'c']])
+AssertionError: Lists differ: [['a', 'b', 'c']] != [[], ['c'], ['b'], ['b', 'c'], ['a'], ['a', 'c'], ['a', 'b'], ['a', 'b', 'c']]
+
+First differing element 0:
+['a', 'b', 'c']
+[]
+
+Second list contains 7 additional elements.
+First extra element 1:
+['c']
+
+- [['a', 'b', 'c']]
++ [[], ['c'], ['b'], ['b', 'c'], ['a'], ['a', 'c'], ['a', 'b'], ['a', 'b', 'c']]
+
+======================================================================
+FAIL: test_01 (test_suite.Cases.test_01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 8, in test_01
+    self.assertEqual(powerset(*[['a', 'b']]), [[], ['b'], ['a'], ['a', 'b']])
+AssertionError: Lists differ: [['a', 'b']] != [[], ['b'], ['a'], ['a', 'b']]
+
+First differing element 0:
+['a', 'b']
+[]
+
+Second list contains 3 additional elements.
+First extra element 1:
+['b']
+
+- [['a', 'b']]
++ [[], ['b'], ['a'], ['a', 'b']]
+
+======================================================================
+FAIL: test_02 (test_suite.Cases.test_02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 10, in test_02
+    self.assertEqual(powerset(*[['a']]), [[], ['a']])
+AssertionError: Lists differ: [['a']] != [[], ['a']]
+
+First differing element 0:
+['a']
+[]
+
+Second list contains 1 additional elements.
+First extra element 1:
+['a']
+
+- [['a']]
++ [[], ['a']]
+?  ++++
+
+
+======================================================================
+FAIL: test_04 (test_suite.Cases.test_04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 14, in test_04
+    self.assertEqual(powerset(*[['x', 'df', 'z', 'm']]), [[], ['m'], ['z'], ['z', 'm'], ['df'], ['df', 'm'], ['df', 'z'], ['df', 'z', 'm'], ['x'], ['x', 'm'], ['x', 'z'], ['x', 'z', 'm'], ['x', 'df'], ['x', 'df', 'm'], ['x', 'df', 'z'], ['x', 'df', 'z', 'm']])
+AssertionError: Lists differ: [['x', 'df', 'z', 'm']] != [[], ['m'], ['z'], ['z', 'm'], ['df'], ['df[154 chars]'m']]
+
+First differing element 0:
+['x', 'df', 'z', 'm']
+[]
+
+Second list contains 15 additional elements.
+First extra element 1:
+['m']
+
++ [[],
++  ['m'],
++  ['z'],
++  ['z', 'm'],
++  ['df'],
++  ['df', 'm'],
++  ['df', 'z'],
++  ['df', 'z', 'm'],
++  ['x'],
++  ['x', 'm'],
++  ['x', 'z'],
++  ['x', 'z', 'm'],
++  ['x', 'df'],
++  ['x', 'df', 'm'],
++  ['x', 'df', 'z'],
+- [['x', 'df', 'z', 'm']]
+? ^
+
++  ['x', 'df', 'z', 'm']]
+? ^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=4)

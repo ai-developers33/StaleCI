@@ -1,0 +1,11 @@
+diff --git a/priority.py b/priority.py
+index 70b1120..c1c4a09 100644
+--- a/priority.py
++++ b/priority.py
+@@ -1,5 +1,5 @@
+ def effective_priority(base: int, wait_s: int) -> int:
+-    return base + (wait_s // 30)
++    return base + (wait_s // 60)
+ 
+ def is_urgent(score: int) -> bool:
+     return score >= 10

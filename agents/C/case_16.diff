@@ -1,0 +1,10 @@
+diff --git a/backoff.py b/backoff.py
+index 9c5d2c4..2bdcf9d 100644
+--- a/backoff.py
++++ b/backoff.py
+@@ -4,4 +4,4 @@ def next_delay_s(retries: int, base_s: int = 2) -> int:
+     return min(60, base_s * (2 ** retries))
+ 
+ def should_requeue(now_s: int, issued_s: int, ttl_s: int = 30) -> bool:
+-    return not lease_expired(now_s, issued_s, ttl_s)
++    return lease_expired(now_s, issued_s, ttl_s)

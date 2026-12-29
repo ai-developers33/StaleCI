@@ -1,0 +1,5 @@
+repo,total,sources,conflicts,errors,noop,valid,distinct_valid,matches,file,line,post,hybrid,legacy,strict,parse_error
+all,181,63,24,1,1,155,56,155,67,155,88,88,88,28,0
+pallets/click,87,30,12,0,1,74,26,74,30,74,45,45,45,10,0
+pallets/flask,33,12,7,0,0,26,10,26,7,26,9,9,9,3,0
+psf/requests,61,21,5,1,0,55,20,55,30,55,34,34,34,15,0

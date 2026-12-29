@@ -1,0 +1,34 @@
+test_backoff (test_suite.TestSchedCore.test_backoff) ... ok
+test_dag (test_suite.TestSchedCore.test_dag) ... ok
+test_dispatch (test_suite.TestSchedCore.test_dispatch) ... FAIL
+test_lease (test_suite.TestSchedCore.test_lease) ... ok
+test_priority (test_suite.TestSchedCore.test_priority) ... ok
+test_quota (test_suite.TestSchedCore.test_quota) ... FAIL
+
+======================================================================
+FAIL: test_dispatch (test_suite.TestSchedCore.test_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 22, in test_dispatch
+    self.assertEqual(select_batch(jobs, 0, 4), ['j2'])
+AssertionError: Lists differ: [] != ['j2']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'j2'
+
+- []
++ ['j2']
+
+======================================================================
+FAIL: test_quota (test_suite.TestSchedCore.test_quota)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 11, in test_quota
+    self.assertTrue(fits_quota(4, 4, 8))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=2)

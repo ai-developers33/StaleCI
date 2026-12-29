@@ -1,0 +1,5 @@
+repo,max_patches,selected_test_only,exact_tree_patches,selected_with_subject_regex,overlap_patches,exact_tree_overlap_patches,added_without_test_edit
+andialbrecht/sqlparse,18,18,17,18,15,14,3
+facelessuser/soupsieve,6,6,4,6,6,4,0
+jd/tenacity,18,18,16,18,16,14,2
+sdispater/tomlkit,18,18,18,18,18,18,0

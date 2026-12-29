@@ -1,0 +1,19 @@
+test_audit (test_suite.TestLedgerFlow.test_audit) ... ok
+test_exporter (test_suite.TestLedgerFlow.test_exporter) ... ok
+test_fee (test_suite.TestLedgerFlow.test_fee) ... ok
+test_reconciler (test_suite.TestLedgerFlow.test_reconciler) ... ok
+test_tax (test_suite.TestLedgerFlow.test_tax) ... FAIL
+test_validator (test_suite.TestLedgerFlow.test_validator) ... ok
+
+======================================================================
+FAIL: test_tax (test_suite.TestLedgerFlow.test_tax)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<case>/test_suite.py", line 16, in test_tax
+    self.assertEqual(compute_tax(-5.0), 0)
+AssertionError: -1 != 0
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+FAILED (failures=1)

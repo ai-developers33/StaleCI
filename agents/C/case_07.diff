@@ -1,0 +1,13 @@
+diff --git a/fees.py b/fees.py
+index 4d6b2d4..6796bf7 100644
+--- a/fees.py
++++ b/fees.py
+@@ -3,7 +3,7 @@ from rounding import round_cents
+ def compute_fee(amount: float, rate: float = 0.025) -> int:
+     if amount <= 0:
+         return 0
+-    return round_cents(amount * rate) + 1
++    return round_cents(amount * rate)
+ 
+ def flat_surcharge(tier: str) -> int:
+     return 50 if tier == 'express' else 0

@@ -1,0 +1,23 @@
+{
+  "validation_scope": "single_local_shard_only_cross_platform_unverified",
+  "shard_id": "02_linux_x64_1x_warm",
+  "episodes_verified": 72,
+  "meta": {
+    "shard_id": "02_linux_x64_1x_warm",
+    "runner_label": "local-linux-vm",
+    "os_system": "Linux",
+    "isa": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C",
+    "python_version": "3.11.2",
+    "git_version": "git version 2.39.5",
+    "concurrency": 1,
+    "cache_mode": "warm",
+    "episodes": 72,
+    "wall_sec": 4.933,
+    "line_only_median_ms": 3.408,
+    "cached_ast_extra_mean_ms": 0.0285,
+    "uncached_ast_extra_mean_ms": 1.9924,
+    "v20_screen_median_ms": 3.367,
+    "unittest_median_ms": 36.384
+  }
+}

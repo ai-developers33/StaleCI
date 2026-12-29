@@ -1,0 +1,5 @@
+repo,cases,recoverable,recoverable_patches,shortest_first_300s,five_tier_costrate_300s,round_robin_costrate_300s,strict_first_no_dur_300s
+sdispater/tomlkit,71,71,17,71,71,43,27
+andialbrecht/sqlparse,58,58,14,56,56,28,39
+facelessuser/soupsieve,15,15,3,0,0,6,6
+jd/tenacity,2,0,0,0,0,0,0

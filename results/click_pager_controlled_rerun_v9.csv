@@ -1,0 +1,17 @@
+row_id,patch,later,lag,symmetric_hybrid_admit,v8_uncontrolled_new_count,v8_uncontrolled_new_ids,pager_cat_outcome,pager_cat_new_count,pager_cat_new_ids,excl_pager_outcome,excl_pager_new_count
+oss_0015,0d69b6ce8b25fe31ea580c608adb8e45df3805bb,fde47b4b4f978f179b9dff34583cb2b99021f482,3,True,1,tests.test_utils::test_echo_via_pager[test5],pass_to_pass,0,,pass_to_pass,0
+oss_0019,fde47b4b4f978f179b9dff34583cb2b99021f482,5961d31fb566f089ad468a5b26a32f1ebfa7f63e,1,True,1,tests.test_utils::test_echo_via_pager[test6],pass_to_pass,0,,pass_to_pass,0
+oss_0020,fde47b4b4f978f179b9dff34583cb2b99021f482,88328fc8743d43566081d9f17acad5f5552f5a87,2,True,1,tests.test_utils::test_echo_via_pager[test6],pass_to_pass,0,,pass_to_pass,0
+oss_0023,5961d31fb566f089ad468a5b26a32f1ebfa7f63e,b5464b7e065bdfd952b1532880941f1be07e4e2b,2,False,1,tests.test_utils::test_echo_via_pager[test6],recovery,0,,recovery,0
+oss_0025,88328fc8743d43566081d9f17acad5f5552f5a87,b5464b7e065bdfd952b1532880941f1be07e4e2b,1,True,1,tests.test_utils::test_echo_via_pager[test6],recovery,0,,recovery,0
+oss_0028,b5464b7e065bdfd952b1532880941f1be07e4e2b,4ffa1ef3b6d23208f65ac54f688f02856aa0d660,1,True,1,tests.test_utils::test_echo_via_pager[test5],recovery,0,,recovery,0
+oss_0033,4ffa1ef3b6d23208f65ac54f688f02856aa0d660,f14b75063fb36b9208b13a920326926363616b39,3,False,2,tests.test_utils::test_echo_via_pager[test5-cat]|tests.test_utils::test_echo_via_pager[test5-less],pass_to_pass,0,,pass_to_pass,0
+oss_0037,4ece17a107d7b2e8bc3bd14356c2b53038fe41cf,f14b75063fb36b9208b13a920326926363616b39,1,False,4,tests.test_utils::test_echo_via_pager[test5-cat ]|tests.test_utils::test_echo_via_pager[test5-cat]|tests.test_utils::test_echo_via_pager[test5-less]|tests.test_utils::test_echo_via_pager[test6-cat ],recovery,0,,recovery,0
+oss_0038,4ece17a107d7b2e8bc3bd14356c2b53038fe41cf,d1a80aa95cc207f50da1c438af742b7edad02267,2,False,3,tests.test_utils::test_echo_via_pager[test5- less]|tests.test_utils::test_echo_via_pager[test5-cat]|tests.test_utils::test_echo_via_pager[test6-cat],recovery,0,,recovery,0
+oss_0039,4ece17a107d7b2e8bc3bd14356c2b53038fe41cf,a1235aacb1be55dc66ddcfefbf64dec44b6ab54d,3,False,2,tests.test_utils::test_echo_via_pager[test5- cat ]|tests.test_utils::test_echo_via_pager[test6- less ],recovery,0,,recovery,0
+oss_0043,d1a80aa95cc207f50da1c438af742b7edad02267,a1235aacb1be55dc66ddcfefbf64dec44b6ab54d,1,True,1,tests.test_utils::test_echo_via_pager[test6- less ],pass_to_pass,0,,pass_to_pass,0
+oss_0044,d1a80aa95cc207f50da1c438af742b7edad02267,701b313160be12752e49b3f7cea32402c0969a69,2,False,2,tests.test_utils::test_echo_via_pager[test5-cat ]|tests.test_utils::test_echo_via_pager[test5-cat],pass_to_pass,0,,pass_to_pass,0
+oss_0046,a1235aacb1be55dc66ddcfefbf64dec44b6ab54d,701b313160be12752e49b3f7cea32402c0969a69,1,True,1,tests.test_utils::test_echo_via_pager[test5-cat ],recovery,0,,recovery,0
+oss_0075,19fd4d6e18bc9fce451f92f422696b11169faa57,5b9630f50fde938b72ad8c99542efe3a6f5717e2,3,True,1,tests.test_utils::test_echo_via_pager[test5-cat],recovery,0,,recovery,0
+oss_0077,831c8f0948af519e45b90801d7430ff25451f972,5b9630f50fde938b72ad8c99542efe3a6f5717e2,2,False,1,tests.test_utils::test_echo_via_pager[test5-cat],recovery,0,,recovery,0
+oss_0079,73e155006526575548d143ef519995f540547e52,5b9630f50fde938b72ad8c99542efe3a6f5717e2,1,False,1,tests.test_utils::test_echo_via_pager[test5-cat],pass_to_pass,0,,pass_to_pass,0
